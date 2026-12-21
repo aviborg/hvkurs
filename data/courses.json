@@ -1108,7 +1108,7 @@
     },
     "ger_behorighet_till": [
       {
-        "canonical_kurskod": "HVT422FKB04",
+        "canonical_kurskod": "MAHFK2011226",
         "kursbenamning": "Bataljonchefskurs 3",
         "villkor": "Behörighet för bataljonchef/stf att söka kursen."
       }
@@ -1155,77 +1155,6 @@
       "Utveckla indirekt ledarskap och beskriva bataljonchefens ansvar samt beslutens konsekvenser ur moraliskt och etiskt perspektiv."
     ],
     "ovrigt": "Kursen kan delvis ske som distansutbildning. Del av utbildningen till bataljonchef; Bataljonchefskurs 3 är fördjupning."
-  },
-  {
-    "canonical_kurskod": "HVT422FKB04",
-    "raw_kurskoder": [
-      "HVT422FKB04"
-    ],
-    "kursbenamning": "Bataljonchefskurs 3",
-    "kursgrupp": "Övrigt",
-    "har_kursplan": true,
-    "aktiv": true,
-    "alternativa_kurskoder": [],
-    "befattningstaggar": [
-      "Bataljonchef",
-      "Ställföreträdande bataljonchef"
-    ],
-    "forkunskapskrav_strukturerad": {
-      "kurser": [
-        {
-          "typ": "AND",
-          "alternativ": [
-            {
-              "canonical_kurskod": "MAHFK2011218",
-              "kursbenamning": "Bataljonchefskurs 2"
-            }
-          ]
-        }
-      ],
-      "ovriga_krav": [
-        "Tjänstgjort i befattning minst 3 år"
-      ],
-      "raw_text": "Bataljonchefskurs 2 samt tjänstgjort i befattning minst 3 år."
-    },
-    "ger_behorighet_till": [],
-    "omfattning": {
-      "dagar": 10.0,
-      "timmar": 88.0,
-      "raw_text": "10 dagar om totalt 88 timmar."
-    },
-    "kursansvarig": "HvSS",
-    "faststallande_datum": "2022-06-15",
-    "katalogdatum": null,
-    "kallor": [
-      "hvss-kurskatalog-2023.pdf",
-      "hvss-kurskatalog-2025.pdf"
-    ],
-    "needs_human_review": true,
-    "review_note": "Kursgruppen anges som Kompani/Bataljon och har därför klassats som Övrigt.; Kan inte fastställa vilken kursplan som är nyast för alla källor.",
-    "innehall": "Fördjupad bataljonchefsutbildning med föreläsningar, seminarier och grupparbeten. Lärarledda lektioner, redovisningar och spel på framtagna planer.",
-    "urval_raw": "Avsedd för dig som är i befattning som bataljonchef, stf bataljonchef.",
-    "genomforande_skola": "Hemvärnets Stridsskola",
-    "examination": "Relevanta och tillämpbara slutsatser redovisas efter seminarier och föreläsningar. Kunskapskontroll av hemstudier. Godkänt kräver aktivt deltagande och minst 90 procents närvaro.",
-    "kurslitteratur": [
-      "AH Ledning 2016",
-      "Metodhandbok ledning bataljon 2007",
-      "Handbok Hemvärnsbataljon (remissutgåva)",
-      "Handbok Markstrid – Motståndaren 2016",
-      "Reglemente armé taktik 2013",
-      "Handbok IKFN 2016"
-    ],
-    "syfte": "Få en fördjupad färdighet i bataljonchefsbefattningen.",
-    "slutmal": "Ge ökade kunskaper och färdigheter syftande mot djupare kompetens i bataljonchefsnivån.",
-    "delmal": [
-      "Omsätta kunskaper från lektioner och seminarier.",
-      "Öka förmågan att samordna och samverka mellan militära och civila aktörer.",
-      "Beskriva bataljonens försvar av knutpunkt mot luftlandsatt motståndare.",
-      "Förklara hur insatsregler påverkar bataljonchefens agerande.",
-      "Utveckla och fördjupa indirekt ledarskap.",
-      "Öka kunskaperna i Försvarsmaktens kommunikationstjänst.",
-      "Beskriva bataljonchefens ansvar och beslutens konsekvenser ur moraliskt och etiskt perspektiv."
-    ],
-    "ovrigt": "Kursen kan delvis ske som distansutbildning. Kan även nyttjas som repetitionskurs för erfarna bataljonchefer som inte genomfört HvSS-kurs på 5–10 år."
   },
   {
     "canonical_kurskod": "MAHGK119KB00",
@@ -5825,55 +5754,6 @@
     "ovrigt": null
   },
   {
-    "canonical_kurskod": "FORBANDSPLATS_NY",
-    "raw_kurskoder": [
-      "FORBANDSPLATS_NY"
-    ],
-    "kursbenamning": "Förbandsplats ny Hemvärnet, materialutbildning",
-    "kursgrupp": "Sjukvårdsutbildningar",
-    "har_kursplan": true,
-    "aktiv": true,
-    "alternativa_kurskoder": [],
-    "befattningstaggar": [
-      "Hemvärnssjukvårdare",
-      "Sjuksköterska"
-    ],
-    "forkunskapskrav_strukturerad": {
-      "kurser": [],
-      "ovriga_krav": [
-        "Ingår i en sjukvårdsgrupp"
-      ],
-      "raw_text": "Ingå i en sjukvårdsgrupp"
-    },
-    "ger_behorighet_till": [],
-    "omfattning": {
-      "dagar": 4.0,
-      "timmar": null,
-      "raw_text": "Fyra dagar"
-    },
-    "kursansvarig": "MR M",
-    "faststallande_datum": null,
-    "katalogdatum": null,
-    "kallor": [
-      "mr-m-utbildningskatalog-2026-a1.pdf"
-    ],
-    "needs_human_review": true,
-    "review_note": "Kursöversikten anger ingen kurskod. Den kanoniska beteckningen är en intern markör, inte en uppgiven kurskod.",
-    "innehall": "Baskunskap om upprättande av förbandsplats ny, inklusive materialkännedom, elsäkerhet och vård av materiel.",
-    "urval_raw": "Hemvärnssjukvårdare/sjuksköterska.",
-    "genomforande_skola": null,
-    "examination": null,
-    "kurslitteratur": [],
-    "syfte": "Ge baskunskap kring upprättandet av förbandsplats ny.",
-    "slutmal": "Efter kursen ska kursdeltagaren kunna upprätta en förbandsplats och vara orienterad om satsernas innehåll.",
-    "delmal": [
-      "Materialkännedom.",
-      "Elsäkerhet.",
-      "Vård av materiel."
-    ],
-    "ovrigt": null
-  },
-  {
     "canonical_kurskod": "TCCC-CLS",
     "raw_kurskoder": [
       "TCCC-CLS"
@@ -6131,13 +6011,18 @@
   {
     "canonical_kurskod": "LOGGK4061104",
     "raw_kurskoder": [
+      "FORBANDSPLATS_NY",
+      "LOG424F1104",
       "LOGGK4061104"
     ],
     "kursbenamning": "FMFG 1000P",
     "kursgrupp": "Funktionsutbildningar",
     "har_kursplan": true,
     "aktiv": true,
-    "alternativa_kurskoder": [],
+    "alternativa_kurskoder": [
+      "FORBANDSPLATS_NY",
+      "LOG424F1104"
+    ],
     "befattningstaggar": [
       "Förare"
     ],
@@ -6156,18 +6041,24 @@
     "faststallande_datum": null,
     "katalogdatum": null,
     "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf",
+      "mr-m-utbildningskatalog-2026-a1.pdf",
       "utbildningskatalog-mr-m-2025.pdf"
     ],
     "needs_human_review": false,
     "review_note": null,
-    "innehall": null,
+    "innehall": "Baskunskap om upprättande av förbandsplats ny, inklusive materialkännedom, elsäkerhet och vård av materiel.",
     "urval_raw": "Fordonsförare",
     "genomforande_skola": null,
     "examination": null,
     "kurslitteratur": [],
     "syfte": "Ge fordonsförare kompetens att transportera farligt gods upp till 1000 poäng.",
-    "slutmal": null,
-    "delmal": [],
+    "slutmal": "Efter kursen ska kursdeltagaren kunna upprätta en förbandsplats och vara orienterad om satsernas innehåll.",
+    "delmal": [
+      "Materialkännedom.",
+      "Elsäkerhet.",
+      "Vård av materiel."
+    ],
     "ovrigt": null
   },
   {
@@ -6579,14 +6470,20 @@
   {
     "canonical_kurskod": "MAHFK2011226",
     "raw_kurskoder": [
+      "HVT422FKB04",
       "MAHFK2011226"
     ],
     "kursbenamning": "Bataljonchefskurs 3",
     "kursgrupp": "Övrigt",
     "har_kursplan": false,
     "aktiv": true,
-    "alternativa_kurskoder": [],
-    "befattningstaggar": [],
+    "alternativa_kurskoder": [
+      "HVT422FKB04"
+    ],
+    "befattningstaggar": [
+      "Bataljonchef",
+      "Ställföreträdande bataljonchef"
+    ],
     "forkunskapskrav_strukturerad": {
       "kurser": [],
       "ovriga_krav": [],
@@ -6602,19 +6499,36 @@
     "faststallande_datum": null,
     "katalogdatum": null,
     "kallor": [
-      "SK Hv Gemensam kurskatalog_2027.pdf"
+      "SK Hv Gemensam kurskatalog_2027.pdf",
+      "hvss-kurskatalog-2023.pdf",
+      "hvss-kurskatalog-2025.pdf"
     ],
     "needs_human_review": false,
     "review_note": null,
-    "innehall": null,
-    "urval_raw": null,
-    "genomforande_skola": null,
-    "examination": null,
-    "kurslitteratur": [],
-    "syfte": null,
-    "slutmal": null,
-    "delmal": [],
-    "ovrigt": null
+    "innehall": "Fördjupad bataljonchefsutbildning med föreläsningar, seminarier och grupparbeten. Lärarledda lektioner, redovisningar och spel på framtagna planer.",
+    "urval_raw": "Avsedd för dig som är i befattning som bataljonchef, stf bataljonchef.",
+    "genomforande_skola": "Hemvärnets Stridsskola",
+    "examination": "Relevanta och tillämpbara slutsatser redovisas efter seminarier och föreläsningar. Kunskapskontroll av hemstudier. Godkänt kräver aktivt deltagande och minst 90 procents närvaro.",
+    "kurslitteratur": [
+      "AH Ledning 2016",
+      "Metodhandbok ledning bataljon 2007",
+      "Handbok Hemvärnsbataljon (remissutgåva)",
+      "Handbok Markstrid – Motståndaren 2016",
+      "Reglemente armé taktik 2013",
+      "Handbok IKFN 2016"
+    ],
+    "syfte": "Få en fördjupad färdighet i bataljonchefsbefattningen.",
+    "slutmal": "Ge ökade kunskaper och färdigheter syftande mot djupare kompetens i bataljonchefsnivån.",
+    "delmal": [
+      "Omsätta kunskaper från lektioner och seminarier.",
+      "Öka förmågan att samordna och samverka mellan militära och civila aktörer.",
+      "Beskriva bataljonens försvar av knutpunkt mot luftlandsatt motståndare.",
+      "Förklara hur insatsregler påverkar bataljonchefens agerande.",
+      "Utveckla och fördjupa indirekt ledarskap.",
+      "Öka kunskaperna i Försvarsmaktens kommunikationstjänst.",
+      "Beskriva bataljonchefens ansvar och beslutens konsekvenser ur moraliskt och etiskt perspektiv."
+    ],
+    "ovrigt": "Kursen kan delvis ske som distansutbildning. Kan även nyttjas som repetitionskurs för erfarna bataljonchefer som inte genomfört HvSS-kurs på 5–10 år."
   },
   {
     "canonical_kurskod": "MAHGK2111121",
@@ -6622,46 +6536,6 @@
       "MAHGK2111121"
     ],
     "kursbenamning": "Introduktionsutbildning",
-    "kursgrupp": "Övrigt",
-    "har_kursplan": false,
-    "aktiv": true,
-    "alternativa_kurskoder": [],
-    "befattningstaggar": [],
-    "forkunskapskrav_strukturerad": {
-      "kurser": [],
-      "ovriga_krav": [],
-      "raw_text": null
-    },
-    "ger_behorighet_till": [],
-    "omfattning": {
-      "dagar": null,
-      "timmar": null,
-      "raw_text": null
-    },
-    "kursansvarig": "SSK",
-    "faststallande_datum": null,
-    "katalogdatum": null,
-    "kallor": [
-      "SK Hv Gemensam kurskatalog_2027.pdf"
-    ],
-    "needs_human_review": false,
-    "review_note": null,
-    "innehall": null,
-    "urval_raw": null,
-    "genomforande_skola": null,
-    "examination": null,
-    "kurslitteratur": [],
-    "syfte": null,
-    "slutmal": null,
-    "delmal": [],
-    "ovrigt": null
-  },
-  {
-    "canonical_kurskod": "LOG424F1104",
-    "raw_kurskoder": [
-      "LOG424F1104"
-    ],
-    "kursbenamning": "FM FG 1000p",
     "kursgrupp": "Övrigt",
     "har_kursplan": false,
     "aktiv": true,

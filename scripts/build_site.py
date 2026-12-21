@@ -12,6 +12,8 @@ COURSE_FIELDS = {
     "canonical_kurskod", "alternativa_kurskoder", "kursbenamning", "kursgrupp",
     "har_kursplan", "befattningstaggar", "omfattning", "kursansvarig",
     "syfte", "faststallande_datum", "needs_human_review",
+    "innehall", "urval_raw", "genomforande_skola", "examination",
+    "kurslitteratur", "slutmal", "delmal", "ovrigt",
 }
 SESSION_FIELDS = {
     "session_id", "installd", "canonical_kurskoder", "kursbenamning", "ar",
@@ -39,6 +41,7 @@ def public_catalog(courses, sessions):
             {"canonical_kurskod": ref.canonical_kurskod, "kursbenamning": ref.kursbenamning}
             for ref in course.ger_behorighet_till
         ]
+        row["forkunskaper"]["raw_text"] = prerequisites.raw_text
         public_courses.append(row)
     public_sessions = []
     for session in sessions:

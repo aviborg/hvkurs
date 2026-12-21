@@ -6693,9 +6693,9 @@
     "installd": false,
     "import_keys": [],
     "raw_kurskod": null,
-    "canonical_kurskod": "FORBANDSPLATS_NY",
+    "canonical_kurskod": "LOGGK4061104",
     "canonical_kurskoder": [
-      "FORBANDSPLATS_NY"
+      "LOGGK4061104"
     ],
     "kursbenamning": "Förbandsplats ny",
     "del_av_kurs": null,
@@ -6725,9 +6725,9 @@
     "installd": false,
     "import_keys": [],
     "raw_kurskod": null,
-    "canonical_kurskod": "FORBANDSPLATS_NY",
+    "canonical_kurskod": "LOGGK4061104",
     "canonical_kurskoder": [
-      "FORBANDSPLATS_NY"
+      "LOGGK4061104"
     ],
     "kursbenamning": "Förbandsplats ny",
     "del_av_kurs": null,
@@ -8842,9 +8842,9 @@
     "installd": false,
     "import_keys": [],
     "raw_kurskod": null,
-    "canonical_kurskod": "FORBANDSPLATS_NY",
+    "canonical_kurskod": "LOGGK4061104",
     "canonical_kurskoder": [
-      "FORBANDSPLATS_NY"
+      "LOGGK4061104"
     ],
     "kursbenamning": "Förbandsplats Ny",
     "del_av_kurs": null,
@@ -12868,9 +12868,9 @@
     "installd": false,
     "import_keys": [],
     "raw_kurskod": "LOG424F1104",
-    "canonical_kurskod": "LOG424F1104",
+    "canonical_kurskod": "LOGGK4061104",
     "canonical_kurskoder": [
-      "LOG424F1104"
+      "LOGGK4061104"
     ],
     "kursbenamning": "FM FG 1000p",
     "del_av_kurs": null,
@@ -13332,9 +13332,9 @@
     "installd": false,
     "import_keys": [],
     "raw_kurskod": "LOG424F1104",
-    "canonical_kurskod": "LOG424F1104",
+    "canonical_kurskod": "LOGGK4061104",
     "canonical_kurskoder": [
-      "LOG424F1104"
+      "LOGGK4061104"
     ],
     "kursbenamning": "FM FG 1000p",
     "del_av_kurs": null,

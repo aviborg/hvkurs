@@ -207,6 +207,37 @@ function renderDetail(code) {
     purpose.append(el("h3", "Syfte"), el("p", course.syfte));
     card.append(purpose);
   }
+  for (const [label, value] of [
+    ["Kursinnehåll", course.innehall],
+    ["Urval", course.urval_raw],
+    ["Genomförande", course.genomforande_skola],
+    ["Examination", course.examination],
+    ["Slutmål", course.slutmal],
+    ["Kurslitteratur", course.kurslitteratur],
+    ["Övrigt", course.ovrigt],
+  ]) {
+    if (!value || (Array.isArray(value) && !value.length)) continue;
+    const section = el("section");
+    section.append(el("h3", label));
+    if (Array.isArray(value)) {
+      const list = el("ul");
+      for (const item of value) list.append(el("li", item));
+      section.append(list);
+    } else {
+      for (const paragraph of value.split(/\n+/).filter(Boolean)) {
+        section.append(el("p", paragraph));
+      }
+    }
+    card.append(section);
+  }
+  const roles = [...course.befattningstaggar, ...course.forkunskaper.ovriga_krav];
+  if (roles.length) listSection(card, "Målgrupp och övriga krav", roles);
+  const durationText = course.omfattning.raw_text;
+  if (durationText && !course.omfattning.dagar && !course.omfattning.timmar) {
+    const section = el("section");
+    section.append(el("h3", "Omfattning"), el("p", durationText));
+    card.append(section);
+  }
   const prerequisites = course.forkunskaper.kurser.map((group) => {
     const row = el("span");
     group.alternativ.forEach((ref, index) => {

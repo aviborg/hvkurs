@@ -16,6 +16,16 @@ Behåll kurskod, ÅÄÖ, betydelsefulla mellanslag och källans exakta ursprungl
 Återge kursplanens uppgifter troget. Bevara ordalydelsen för förkunskapskraven i raw_text.
 Ange explicit fastställandedatum och katalogdatum som YYYY-MM-DD. Gissa inte uppgifter.
 Använd null eller tom lista för okända uppgifter. Skapa inga godkända alias.
+För varje kurs, undersök hela katalogtexten och jämför kursnamn, kursinnehåll,
+syfte, förkunskapskrav, omfattning och publiceringsår. Samma kurs kan ha olika
+kurskoder i äldre och nyare kataloger, ha en kod i schemat och en annan i
+kursplanen, eller förekomma med förkortat namn. Behandla inte ensam kurskod
+eller exakt namnjämförelse som tillräckligt bevis för att två kurser är olika.
+Föreslå den nyare, uttryckligen publicerade kurskoden som kanonisk endast när
+katalogtexten tydligt visar att det är samma kurs. Sätt alla äldre eller
+alternativa koder i raw_kurskoder och alternativa_kurskoder. Slå inte samman
+kurser enbart för att de har liknande namn. Om beläggen är osäkra, markera
+needs_human_review och förklara konflikten i review_note.
 """
 
 CONTENT_FIELDS = {

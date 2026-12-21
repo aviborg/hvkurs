@@ -1,5 +1,7 @@
 # Hemvärnets kurskatalog
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines in Swedish.
+
 The maintained catalog has two files. [Courses](data/courses.json) stores syllabi
 and their course codes. [Sessions](data/sessions.json) stores scheduled
 occurrences, their course links, and separately dated parts. Keep the two JSON

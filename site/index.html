@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sök bland Hemvärnets kurser och se planerade kurstillfällen.">
+  <title>Hemvärnets kurskatalog</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Till sökresultaten</a>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Hemvärnet</p>
+      <h1>Kurskatalog</h1>
+      <p class="intro">Hitta kurser, förkunskapskrav och planerade kurstillfällen.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p>Aktivera JavaScript för att söka i katalogen.</p></noscript>
+    <div id="catalog">
+      <nav class="tabs" aria-label="Katalogvyer">
+        <button id="courses-tab" type="button" aria-pressed="true">Kurser</button>
+        <button id="sessions-tab" type="button" aria-pressed="false">Kurstillfällen</button>
+      </nav>
+      <form class="filters" role="search" aria-label="Sök i kurskatalogen">
+        <label class="search">Sök i katalogen
+          <input type="search" id="search" placeholder="Kursnamn eller kurskod" autocomplete="off">
+        </label>
+        <label>Kursgrupp<select id="category"></select></label>
+        <label>Region<select id="region"></select></label>
+        <label>År<select id="year"></select></label>
+        <label id="period-label" hidden>Visa<select id="period">
+          <option value="upcoming">Kommande</option>
+          <option value="all">Alla</option>
+        </select></label>
+        <button id="clear" class="quiet" type="button">Rensa filter</button>
+      </form>
+      <section id="results" tabindex="-1" aria-labelledby="results-heading">
+        <div class="section-head">
+          <h2 id="results-heading">Kurser</h2>
+          <p id="status" role="status">Läser in katalogen…</p>
+        </div>
+        <ul id="results-list" class="results-list"></ul>
+      </section>
+    </div>
+    <article id="detail" hidden></article>
+  </main>
+  <footer class="wrap footer">Kontrollera aktuella datum och villkor med arrangören inför ansökan.</footer>
+</body>
+</html>
+

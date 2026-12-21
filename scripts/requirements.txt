@@ -1,0 +1,4 @@
+docling
+openai
+pydantic
+python-dotenv

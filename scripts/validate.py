@@ -1,0 +1,105 @@
+import argparse
+from collections import Counter
+from pathlib import Path
+
+from .catalog import COURSES, DATA, SESSIONS, normalize_code, parse_date, read_records, report_result
+from .models import Course, Session
+
+
+def check_catalog(courses, sessions):
+    errors, warnings = [], []
+    codes = {c.canonical_kurskod for c in courses}
+    names = {c.canonical_kurskod: c.kursbenamning.strip().casefold() for c in courses}
+    aliases = {code: code for code in codes}
+    raw_codes = {}
+    for code, count in Counter(c.canonical_kurskod for c in courses).items():
+        if count > 1:
+            errors.append(f"Duplicate course code: {code}")
+    for c in courses:
+        code = c.canonical_kurskod
+        if not code or normalize_code(code) != code:
+            errors.append(f"Invalid canonical course code: {code!r}")
+        for alias in c.alternativa_kurskoder:
+            key = normalize_code(alias)
+            if not key or aliases.get(key, code) != code:
+                errors.append(f"Ambiguous approved alias {alias!r} for {code}")
+            else:
+                aliases[key] = code
+        for raw in c.raw_kurskoder:
+            raw_codes.setdefault(normalize_code(raw), set()).add(code)
+        check_dates(c, code, ["faststallande_datum", "katalogdatum"], errors)
+        refs = [ref for group in c.forkunskapskrav_strukturerad.kurser for ref in group.alternativ]
+        for ref in [*refs, *c.ger_behorighet_till]:
+            if ref.canonical_kurskod not in codes:
+                warnings.append(f"{code}: unknown course reference {ref.canonical_kurskod}")
+            elif ref.kursbenamning.strip().casefold() != names[ref.canonical_kurskod]:
+                warnings.append(f"{code}: review reference to {ref.canonical_kurskod} ({ref.kursbenamning})")
+        if c.needs_human_review:
+            warnings.append(f"{code}: {c.review_note or 'Syllabus needs review'}")
+    for raw, owners in sorted(raw_codes.items()):
+        known_owners = owners | ({aliases[raw]} if raw in aliases else set())
+        if raw and len(known_owners) > 1:
+            warnings.append(f"Source code {raw!r} is ambiguous: {', '.join(sorted(known_owners))}")
+
+    for sid, count in Counter(s.session_id for s in sessions).items():
+        if not sid or count > 1:
+            errors.append(f"Missing or duplicate session ID: {sid!r}")
+    for s in sessions:
+        sid = s.session_id
+        for code in sorted(set(s.canonical_kurskoder) - codes):
+            errors.append(f"{sid}: unknown linked course {code}")
+        if len(set(s.canonical_kurskoder)) != len(s.canonical_kurskoder):
+            errors.append(f"{sid}: duplicate linked course codes")
+        if s.canonical_kurskod != next(iter(s.canonical_kurskoder), ""):
+            errors.append(f"{sid}: primary code must match the first linked course")
+        if not s.canonical_kurskoder:
+            warnings.append(f"{sid}: no linked course ({s.kursbenamning})")
+        if s.needs_human_review:
+            warnings.append(f"{sid}: {s.review_note or 'Session needs review'}")
+        if not 1900 <= s.ar <= 9999:
+            errors.append(f"{sid}: invalid session year")
+        check_dates(s, sid, ["startdatum", "slutdatum", "sista_ansokningsdag"], errors)
+        if s.startdatum and not s.startdatum.startswith(f"{s.ar:04d}-"):
+            warnings.append(f"{sid}: start date falls outside session year {s.ar}")
+        for index, part in enumerate(s.delar, 1):
+            check_dates(part, f"{sid} part {index}", ["startdatum", "slutdatum"], errors)
+    return {"courses": len(courses), "sessions": len(sessions), "errors": errors, "warnings": warnings}
+
+
+def check_dates(record, key, fields, errors):
+    dates = {}
+    for field in fields:
+        try:
+            dates[field] = parse_date(getattr(record, field))
+        except ValueError:
+            errors.append(f"{key}: invalid ISO date in {field}: {getattr(record, field)!r}")
+    start, end = dates.get("startdatum"), dates.get("slutdatum")
+    if start and end and start > end:
+        errors.append(f"{key}: start date falls after end date")
+
+
+def require_valid(courses, sessions):
+    errors = check_catalog(courses, sessions)["errors"]
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Validate the two catalog files locally")
+    parser.add_argument("--data-dir", type=Path, default=DATA)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    course_path, session_path = (args.data_dir / name for name in (COURSES, SESSIONS))
+    try:
+        courses, _ = read_records(course_path, Course)
+        sessions, _ = read_records(session_path, Session)
+        report = check_catalog(courses, sessions)
+        report_result(report, args.report, (course_path, session_path))
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"{exc}\n")
+    return int(bool(report["errors"]))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

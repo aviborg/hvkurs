@@ -1,16 +1,4 @@
-import hashlib
-import json
-import os
 import re
-from pathlib import Path
-
-from dotenv import load_dotenv
-from pydantic import BaseModel, TypeAdapter
-
-from .catalog import fingerprint, write_json
-
-CACHE = Path(__file__).resolve().parents[1] / ".cache" / "catalog"
-CACHE_VERSION = 2
 
 
 def pdf_markdown(path):
@@ -76,49 +64,3 @@ def chunks(markdown, limit):
             block += section
     if block:
         yield block
-
-
-def extract(path, model_type, prompt, limit, refresh=False):
-    from openai import OpenAI
-
-    load_dotenv()
-    model = os.environ.get("OPENAI_EXTRACT_MODEL", "gpt-6-luna")
-
-    class Batch(BaseModel):
-        records: list[model_type]
-
-    adapter = TypeAdapter(list[model_type])
-    source_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-    cache_key = fingerprint(
-        [CACHE_VERSION, source_hash, path.name, model, prompt, Batch.model_json_schema(), limit]
-    )
-    cache = CACHE / f"{cache_key}.json"
-    if cache.exists() and not refresh:
-        return adapter.validate_json(cache.read_bytes())
-
-    markdown_cache = CACHE / f"{source_hash}.markdown.json"
-    if markdown_cache.exists() and not refresh:
-        markdown = json.loads(markdown_cache.read_bytes())
-    else:
-        markdown = pdf_markdown(path)
-        if not markdown.strip():
-            raise ValueError(f"No text extracted from {path}")
-        write_json(markdown_cache, markdown)
-
-    client = OpenAI()
-    records = []
-    for chunk in chunks(markdown, limit):
-        result = client.responses.parse(
-            model=model,
-            input=[
-                {"role": "system", "content": prompt},
-                {"role": "user", "content": f"Källfil: {path.name}\n\n{chunk}"},
-            ],
-            text_format=Batch,
-        )
-        if result.output_parsed is None:
-            raise ValueError(f"Incomplete structured extraction from {path}")
-        records.extend(result.output_parsed.records)
-    write_json(cache, [record.model_dump() for record in records])
-    return records
-

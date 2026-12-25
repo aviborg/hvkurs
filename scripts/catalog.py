@@ -11,6 +11,7 @@ from pydantic import TypeAdapter
 COURSES = "courses.json"
 SESSIONS = "sessions.json"
 DATA = Path(__file__).resolve().parents[1] / "data"
+REVIEWED = DATA.parent / ".review" / "catalog.json"
 
 
 def json_text(value):
@@ -26,6 +27,17 @@ def read_records(path, model):
     source = path.read_bytes()
     records = TypeAdapter(list[model]).validate_json(source)
     return records, source
+
+
+def read_reviewed(path):
+    """Read the finished catalog without opening a review or creating a workspace."""
+    from .models import Course, Session
+
+    snapshot = json.loads(path.read_bytes())
+    if not isinstance(snapshot, dict) or not snapshot.get("reviewed"):
+        raise ValueError("No completed reviews found.")
+    return (TypeAdapter(list[Course]).validate_python(snapshot.get("courses")),
+            TypeAdapter(list[Session]).validate_python(snapshot.get("sessions")))
 
 
 def write_json(path, value):

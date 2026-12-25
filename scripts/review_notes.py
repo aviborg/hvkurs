@@ -21,7 +21,7 @@ def refresh_course_notes(items):
     names = {}
     for item in courses:
         decision = item.get("decision") or {}
-        if decision.get("action") == "reject":
+        if decision.get("action") in {"reject", "keep"}:
             continue
         row = decision.get("row") or item["candidate"]
         names.setdefault(compact(row["kursbenamning"]), set()).add(row["canonical_kurskod"])
@@ -50,6 +50,26 @@ def refresh_course_notes(items):
                 del item["flags"][key]
         row.update(review_note="\n".join(remaining) or None, needs_human_review=bool(remaining))
         item["flags"].update(note_flags(row, set()))
+
+
+def clean_syllabus(course):
+    """Keep extraction commentary visible to the reviewer only."""
+    for field in ("syfte", "innehall", "slutmal", "examination", "urval_raw", "ovrigt"):
+        text = getattr(course, field)
+        if not text:
+            continue
+        sentences = re.split(r"(?<=[.!?])(?=\s+)", text)
+        commentary = [s for s in sentences if re.match(
+            r"\s*(?:texten|källan|utdraget|dokumentet|pdf-filen)\s+"
+            r"(?:innehåller även en upprepad|anger inte|saknar uppgift|är avklippt|verkar|är otydlig)", s, re.I)]
+        if commentary:
+            setattr(course, field, "".join(s for s in sentences if s not in commentary).strip() or None)
+            course.review_note = "\n".join(filter(None, [course.review_note,
+                *(field + ": " + s.strip() for s in commentary)]))
+            course.needs_human_review = True
+    if (course.innehall or course.syfte or course.slutmal) and (
+            course.omfattning.dagar or course.omfattning.timmar or course.forkunskapskrav_strukturerad.raw_text):
+        course.har_kursplan = True
 
 
 def clean_note(record):

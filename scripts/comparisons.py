@@ -7,6 +7,31 @@ from .review_rules import settled_fields
 from .syllabus import CONTENT, missing
 
 
+def classify_courses(items, base):
+    existing = {c["canonical_kurskod"]: c for c in base["courses"]}
+    for item in items:
+        if item["kind"] != "courses":
+            continue
+        row, matches = item["candidate"], item["matches"]
+        advice = item.get("advice", {})
+        target = advice.get("target") or (matches[0] if len(matches) == 1 else None)
+        old = existing.get(target)
+        if advice.get("conflicting_fields") or conflicting_facts(row, old):
+            category = "conflict"
+        elif item.get("repeated_in_document"):
+            category = "duplicate"
+        elif not matches and not old:
+            category = "new"
+        elif not old or (row["canonical_kurskod"] != target and not advice.get("match")
+                         and row["canonical_kurskod"] not in old["alternativa_kurskoder"]):
+            category = "duplicate"
+        else:
+            settled = settled_fields(row, old, item.get("chapter"))
+            fields = (CONTENT - {"katalogdatum"}) | {"kursbenamning", "aktiv", "har_kursplan"}
+            category = "update" if any(k not in settled and not missing(row.get(k)) for k in fields) else "unchanged"
+        item["category"] = category
+
+
 def conflicting_facts(row, old):
     """Keep concrete contradictions visible even if the AI is unavailable."""
     if not old:
@@ -37,9 +62,11 @@ class Comparisons:
         return {key: catalog[key] for key in keys if key in catalog}
 
     def needed(self, entry):
+        if entry.get("part_match"):
+            return False  # Compare the complete group locally, never one constituent at a time.
         row = entry["candidate"]
         matches = entry["matches"]
-        if len(matches) > 1 or self.directory.relevant(row):
+        if len(matches) > 1:
             return True
         if entry["kind"] == "sessions":
             if self.catalog["courses"] and "canonical_kurskoder" in entry["flags"]:
@@ -49,6 +76,8 @@ class Comparisons:
             ignored = {"session_id", "import_keys", "kallor", "review_note", "needs_human_review"}
             fields = set(row) - ignored
         else:
+            if self.directory.relevant(row):
+                return True
             if not matches:
                 return False
             fields = (CONTENT - {"katalogdatum"}) | {"canonical_kurskod", "kursbenamning", "aktiv", "har_kursplan"}

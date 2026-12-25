@@ -108,6 +108,8 @@ class Course(Record):
 
 class SessionPart(Record):
     benamning: Optional[str] = Field(default=None, description="For example, Del 1.")
+    dagar: Optional[int] = Field(default=None, gt=0, exclude_if=lambda value: value is None,
+                                 description="Explicit teaching days for this part. Never infer dates from duration.")
     vecka: Optional[str] = None
     startdatum: Optional[str] = None
     slutdatum: Optional[str] = None

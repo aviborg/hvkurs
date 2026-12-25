@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import Mock
 
 from scripts.build_site import public_catalog
-from scripts.import_sessions import link_courses
+from scripts.session_matching import link_courses
 from scripts.models import Course, Session, SessionPart
 from scripts.session_parts import PartGroups, combine_parts
 

@@ -8,27 +8,31 @@ from .catalog import data_lock, fingerprint, write_json
 from .syllabus import CONTENT
 from .review import Review, apply_decisions
 from .review_notes import refresh_course_notes
-from .review_sessions import refresh_pending_combinations
-from .references import title_edit
+from .review_sessions import part_offers, refresh_pending_combinations
+from .references import learn_edits
 
 
 class UploadReview(Review):
     def __init__(self, root, fresh=True):
         super().__init__(root, fresh)
         self.active = self.folder / "active.json"
+        self._lessons = None
 
     def package_path(self, item, base):
         return self.folder / "drafts" / (item["draft"] + ".json")
 
-    def prepare(self, item, base, path):
-        # Older completed reviews predate the code-specific title memory.
-        memory = dict(base.get("learning", {}))
-        for step in base.get("history", []):
-            for entry in self.read_version(step["version"])["items"]:
-                if edit := title_edit(entry):
-                    key, title = edit
-                    memory[key] = sorted(set(memory.get(key, [])) | {title})
-        return super().prepare(item, {**base, "learning": memory}, path)
+    def with_lessons(self, base):
+        # Reconstruct missing lessons from older reviews without editing history.
+        versions = tuple(step["version"] for step in base.get("history", []))
+        if not versions:
+            return base
+        if self._lessons and self._lessons[0] == versions:
+            return {**base, "learning": self._lessons[1]}
+        memory = base.get("learning", {})
+        for version in versions:
+            memory = learn_edits(self.read_version(version)["items"], memory, base["courses"])
+        self._lessons = versions, memory
+        return {**base, "learning": memory}
 
     def snapshot(self, value):
         key = fingerprint(value)
@@ -51,12 +55,15 @@ class UploadReview(Review):
         if item:
             if "baseline" in item:
                 base = self.read_version(item["baseline"])
+            else:
+                base = self.with_lessons(base)
             path = self.package_path(item, base)
             if path.exists():
                 package = json.loads(path.read_bytes())
                 refresh_course_notes(package["items"])
                 refresh_pending_combinations(package["items"], base)
         return dict(queue=history, current=item, package=package, catalog=base, uploads=True,
+                    partOffers=part_offers(package["items"], base) if package else [],
                     combinedCourses=True, sessionLinkPicker=True, syllabusFields=sorted(CONTENT),
                     revision=fingerprint([current, item, package]))
 

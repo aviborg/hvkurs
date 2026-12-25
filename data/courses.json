@@ -6478,5 +6478,607 @@
     "slutmal": null,
     "delmal": [],
     "ovrigt": "TCCC (CLS) 40h-kursen är avsedd som en komplettering till hemvärnssjukvårdare/gruppsjukvårdare/stridssjukvårdare som gått gamla GK1 (dvs före 2024) och för dig som gått tidigare stridssjukvårdsutbildning men inte tagit del av TCCC-konceptet. TCCC-CLS ingår både vid utbildningen av stridssjukvårdare och hemvärnssjukvårdare i hemvärnet - grundkurs 1 TCCC-CLS hemvärnssjukvård (9 dagar hos Försvarsutbildarna). Samtliga hemvärnssjukvårdare och gruppsjukvårdare/stridssjukvårdare ska ha en godkänd grundkurs 1 utbildning för sin befattning."
+  },
+  {
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "raw_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [
+      "Sjukvårdare"
+    ],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "raw_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [
+      "Legitimerad sjuksköterska/läkare"
+    ],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "MAHGK2111121",
+    "raw_kurskoder": [
+      "MAHGK2111121"
+    ],
+    "kursbenamning": "Introduktionsutbildning",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "MAR425CSPEL",
+    "raw_kurskoder": [
+      "MAR425CSPEL"
+    ],
+    "kursbenamning": "GK Krigsspel",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "LOGGK404040",
+    "raw_kurskoder": [
+      "LOGGK404040"
+    ],
+    "kursbenamning": "IK TOS",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS423A303",
+    "raw_kurskoder": [
+      "FMUS423A303"
+    ],
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 3",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS425A713",
+    "raw_kurskoder": [
+      "FMUS425A713"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Lyra",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS425A704",
+    "raw_kurskoder": [
+      "FMUS425A704"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Marschtrumma",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS423A201",
+    "raw_kurskoder": [
+      "FMUS423A201"
+    ],
+    "kursbenamning": "Hv Musik Dirigent Grund",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS523A202",
+    "raw_kurskoder": [
+      "FMUS523A202"
+    ],
+    "kursbenamning": "Hv Musik Dirigent Fortsättning",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS623A203",
+    "raw_kurskoder": [],
+    "kursbenamning": "Hv Musik HDU Högre dirigentutbildning",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS425A75X",
+    "raw_kurskoder": [
+      "FMUS425A75X"
+    ],
+    "kursbenamning": "Hv Musik Instrumentalkurs Högre",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS423A301",
+    "raw_kurskoder": [
+      "FMUS423A301"
+    ],
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 1",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS423A302",
+    "raw_kurskoder": [
+      "FMUS423A302"
+    ],
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 2",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
+  },
+  {
+    "canonical_kurskod": "FMUS423A501",
+    "raw_kurskoder": [
+      "FMUS423A501"
+    ],
+    "kursbenamning": "Hv Musik Blåsorkesterkurs",
+    "kursgrupp": "Övrigt",
+    "har_kursplan": false,
+    "aktiv": true,
+    "alternativa_kurskoder": [],
+    "befattningstaggar": [],
+    "forkunskapskrav_strukturerad": {
+      "kurser": [],
+      "ovriga_krav": [],
+      "raw_text": null
+    },
+    "ger_behorighet_till": [],
+    "omfattning": {
+      "dagar": null,
+      "timmar": null,
+      "raw_text": null
+    },
+    "kursansvarig": null,
+    "faststallande_datum": null,
+    "katalogdatum": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "needs_human_review": false,
+    "review_note": null,
+    "innehall": null,
+    "urval_raw": null,
+    "genomforande_skola": null,
+    "examination": null,
+    "kurslitteratur": [],
+    "syfte": null,
+    "slutmal": null,
+    "delmal": [],
+    "ovrigt": null
   }
 ]

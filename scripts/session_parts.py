@@ -25,6 +25,11 @@ lägg dem i delar med varsin benämning, vecka, startdatum och slutdatum.
 Ange samma datum för start och slut om delen uttryckligen varar en dag.
 Huvudpostens startdatum och slutdatum avser första respektive sista kursdagen.
 Skilj kursnivåer och valbara datum från delar.
+Bevara varje uppgift om antal dagar på plats respektive på distans i ovrigt.
+Ett upprepat antal distansdagar i flera delrader avser normalt samma studier.
+Skapa inte extra schemarader för detta. Bevara ord som "Se ovan" i ansokan_raw.
+För redan grupperade delar, ange uttryckligt antal dagar i dagar. Behåll
+distansstudier utan datum som en egen del med benämning och antal dagar.
 Om kursdatumet är ESO, bevara ESO i datum_raw och den tryckta kursveckan
 i vecka, även för enskilda delar. Lämna ej angivna datum tomma så att
 importören kan beräkna veckans måndag och söndag. ESO för sista ansökan
@@ -129,8 +134,14 @@ def eso_dates(record, year):
     return record.model_copy(update={"startdatum": monday.isoformat(), "slutdatum": sunday.isoformat()})
 
 
+def undated_study(part):
+    return bool(part.dagar and not (part.startdatum or part.slutdatum or part.vecka)
+                and re.search(r"distans|självstudier", part.benamning or "", re.I))
+
+
 def part_bounds(parts):
-    """Derive each boundary only when every part supplies that date."""
+    """Undated independent study does not obscure the dates of scheduled meetings."""
+    parts = [p for p in parts if not undated_study(p)]
     bounds = {}
     if parts:
         for field, choose in (("startdatum", min), ("slutdatum", max)):
@@ -145,6 +156,30 @@ def part_bounds(parts):
 
 def source_code(row):
     return normalize_code(row.raw_kurskod or "")
+
+
+def study_days(parts):
+    """Read shared study time and the per-meeting durations from numbered rows."""
+    remote = set()
+    meetings = []
+    for row in parts:
+        note = row.ovrigt or ""
+        remote.update(int(n) for n in re.findall(
+            r"\b(\d+)\s*(?:dgr|dagar?)\s+(?:på\s+)?(?:distans|självstudier)", note, re.I))
+        match = re.search(r"\b(\d+(?:\s*\+\s*\d+)*)\s*(?:dgr|dagar?)\s+(?:på\s+)?"
+                          r"(HvSS|plats|fysisk närvaro)\b", note, re.I)
+        meetings.append([int(n) for n in match[1].split("+")] if match else [])
+    if len(remote) != 1 or 0 in remote:
+        return None
+    counts = []
+    for index, values in enumerate(meetings):
+        explicit = {v[index] for v in meetings if len(v) == len(parts)}
+        if len(values) == 1:
+            explicit.add(values[0])
+        if len(explicit) != 1 or 0 in explicit:
+            return None
+        counts.append(explicit.pop())
+    return remote.pop(), counts
 
 
 def merge(parts, labels):
@@ -192,10 +227,19 @@ def merge(parts, labels):
             if any(value != values[0] for value in values):
                 return None
             setattr(combined, field, values[0])
-    if any(p.ansokningsstatus not in ("unknown", first.ansokningsstatus) for p in parts):
+    study = study_days(parts)
+    applications = [p for p in parts if not re.fullmatch(r"\s*se ovan[.\s]*", p.ansokan_raw or "", re.I)]
+    statuses = {p.ansokningsstatus for p in applications} - {"unknown"}
+    if len(statuses) > 1:
         return None
-    if any(p.ansokan_raw not in (None, "", "-", "–", first.ansokan_raw) for p in parts[1:]):
+    details = {p.ansokan_raw for p in applications if p.ansokan_raw not in (None, "", "-", "–")}
+    if study and statuses == {"passed"} and combined.sista_ansokningsdag and any(
+            re.search(r"passerat|gått ut", detail, re.I) for detail in details):
+        details.discard(combined.sista_ansokningsdag)
+    if len(details) > 1:
         return None
+    combined.ansokningsstatus = next(iter(statuses), "unknown")
+    combined.ansokan_raw = next(iter(details), first.ansokan_raw)
     notes = " ".join(dict.fromkeys(p.ovrigt for p in parts if p.ovrigt))
     if re.search(r"(?:separat|egen|enskild)\s+anmälan|anmäl\w*\s+(?:varje del|separat)", notes, re.I):
         return None
@@ -211,6 +255,13 @@ def merge(parts, labels):
                     slutdatum=p.slutdatum, datum_raw=p.datum_raw)
         for p, (title, label, _, _) in zip(parts, labels)
     ]
+    if study:
+        remote, counts = study
+        for part, count in zip(combined.delar, counts):
+            part.dagar = count
+            if re.search(r"\bHvSS\b", notes, re.I) and not re.search(r"\bHvSS\b", part.benamning, re.I):
+                part.benamning += " · HvSS"
+        combined.delar.append(SessionPart(benamning="Distansstudier", dagar=remote))
     return combined.model_copy(update=part_bounds(combined.delar))
 
 
@@ -250,9 +301,11 @@ def group_document(rows, suggest):
         ids.sort(key=lambda i: labels[i][2])
         totals = {labels[i][3] for i in ids if labels[i][3]}
         codes = {source_code(rows[i]) for i in ids}
+        code = next(iter(codes)) if len(codes) == 1 else ""
         if totals == {len(ids)} and shared_registration(rows[ids[0]], len(ids)):
             accept(ids)
-        elif len(codes) == 1 and printed_code(next(iter(codes))):
+        elif printed_code(code) or (re.fullmatch(r"[A-ZÅÄÖ]{3}[A-ZÅÄÖ0-9]{8}", code)
+                                    and study_days([rows[i] for i in ids])):
             # Only one unambiguous numbered sequence for this course and offering.
             # merge() checks consecutive numbers, dates and registration conflicts.
             accept(ids)

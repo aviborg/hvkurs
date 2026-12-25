@@ -6,7 +6,7 @@ from difflib import SequenceMatcher
 
 from .catalog import course_codes, normalize_code
 from .review_rules import wording
-from .session_links import title_key
+from .session_links import name_key, title_key
 
 REQUIRED = "forkunskapskrav_strukturerad"
 PROGRESSION = "ger_behorighet_till"
@@ -83,7 +83,7 @@ def abbreviated_course(name, full):
                for n in range(3, len(stem)-2))
 
 
-def learn_edits(items, previous):
+def learn_edits(items, previous, courses=()):
     """Learn only unambiguous replacements, never infer edits by array position."""
     memory = {key: list(values) for key, values in previous.items()}
 
@@ -92,8 +92,18 @@ def learn_edits(items, previous):
         if value not in values:
             values.append(value)
 
+    labels = {c["canonical_kurskod"]: name_key(c["kursbenamning"]) for c in courses}
     for item in items:
         decision = item.get("decision", {})
+        if decision.get("action") == "keep" and item["kind"] == "courses":
+            remember("keep:" + compact(item["candidate"]["kursbenamning"]), decision["target"])
+            continue
+        if item["kind"] == "sessions" and decision.get("action") == "accept":
+            before, after = item["candidate"], decision["row"]
+            links = after.get("canonical_kurskoder", [])
+            if len(links) == 1 and not after.get("olosta_kurskoder") and not before.get("raw_kurskod"):
+                remember("session:" + name_key(before["kursbenamning"]), links[0])
+            continue
         if item["kind"] != "courses" or decision.get("action") != "accept":
             continue
         before, after = item["candidate"], decision["row"]
@@ -111,6 +121,20 @@ def learn_edits(items, previous):
                 continue
             removed = [r for r in old if r not in new]
             added = [r for r in new if r not in old]
+            if len(removed) > 1:
+                # Resolve independent anchors first. Reordering AND/OR groups is not
+                # evidence that the references at the same positions correspond.
+                for ref in list(removed):
+                    name = ref.get("kursbenamning", "")
+                    if not name or ref_code(ref):
+                        continue
+                    known = memory.get("name:" + compact(name), [])
+                    matches = [r for r in added if ref_code(r) and
+                               (labels.get(ref_code(r)) == name_key(name) or known == [ref_code(r)])]
+                    if len(matches) == 1:
+                        remember("name:" + compact(name), ref_code(matches[0]))
+                        removed.remove(ref)
+                        added.remove(matches[0])
             if len(removed) == len(added) == 1:
                 name = removed[0].get("kursbenamning", "")
                 new_code = ref_code(added[0])
@@ -252,6 +276,8 @@ class Directory:
         keys = {"code:" + normalize_code(row.get("raw_kurskod") or row["canonical_kurskod"]),
                 "group:" + row["canonical_kurskod"], "name:" + compact(row["kursbenamning"])}
         keys.update("code:" + normalize_code(raw) for raw in row.get("raw_kurskoder", []))
+        keys.add("keep:" + compact(row["kursbenamning"]))
+        keys.add("session:" + name_key(row["kursbenamning"]))
         if REQUIRED in row:
             for field in (REQUIRED, PROGRESSION):
                 for ref in refs(row, field):

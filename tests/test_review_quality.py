@@ -3,8 +3,7 @@ from copy import deepcopy
 from unittest.mock import patch
 from pathlib import Path
 
-from scripts.import_courses import propose_courses
-from scripts.import_sessions import related
+from scripts.session_matching import related
 from scripts.models import Course, Session
 from scripts.references import Directory, REQUIRED
 from scripts.review import apply_decisions, build_proposals, eligible
@@ -111,8 +110,6 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(again["retained"]["A1"]["faststallande_datum"], ["old.pdf"])
         self.assertNotIn("kurslitteratur", again["retained"]["A1"])
         self.assertEqual(base["courses"][0], old.model_dump())
-        direct, _ = propose_courses([old], [incoming], ["A1"])
-        self.assertEqual(direct[0].kurslitteratur, ["Titel"])
 
     def test_empty_structured_requirements_retained_but_new_rules_replace_as_a_unit(self):
         old = course(forkunskapskrav_strukturerad={"ovriga_krav": ["Äldre krav"]})

@@ -3,7 +3,8 @@
     "session_id": "SES-2027-8ff3eb2f42005336",
     "installd": false,
     "import_keys": [
-      "8ff3eb2f42005336309fb9dbd4ccf1ab2af26318646bd325dd33ebc19cc1a142"
+      "8ff3eb2f42005336309fb9dbd4ccf1ab2af26318646bd325dd33ebc19cc1a142",
+      "fdd8f3ad68c496950e4e8c48c3fe88768b547e1b3e04471728592a282069396c"
     ],
     "raw_kurskod": "MAHGK119KB10",
     "canonical_kurskod": "MAHGK119KB10",
@@ -13,23 +14,24 @@
     "kursbenamning": "Kompanistridskurs",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "705",
     "startdatum": "2027-02-01",
     "slutdatum": "2027-02-05",
     "datum_raw": null,
     "delar": [],
-    "malgrupp": "Kompani",
+    "malgrupp": null,
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2026-11-27",
-    "ansokningsstatus": "open",
+    "ansokningsstatus": "passed",
     "ansokan_raw": "2026-11-27",
     "ovrigt": null,
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -37,7 +39,8 @@
     "session_id": "SES-2027-54d31103724b8f69",
     "installd": false,
     "import_keys": [
-      "54d31103724b8f696ba95ed649dea6e6dc9f1ef00af8c79d8dd42d79c7c8a7a4"
+      "54d31103724b8f696ba95ed649dea6e6dc9f1ef00af8c79d8dd42d79c7c8a7a4",
+      "a3ad4330a798674c988eaa91a0fd8a8d8a54dc2b02e6cc15ffac5327b3fc84b9"
     ],
     "raw_kurskod": "ÄMLGK816LE10",
     "canonical_kurskod": "ÄMLGK816LE10",
@@ -47,38 +50,24 @@
     "kursbenamning": "Utvecklande ledarskap (UL)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "706",
     "startdatum": "2027-02-08",
     "slutdatum": "2027-02-10",
     "datum_raw": null,
-    "delar": [
-      {
-        "benamning": "Kurs",
-        "vecka": "706",
-        "startdatum": "2027-02-08",
-        "slutdatum": "2027-02-10",
-        "datum_raw": null
-      },
-      {
-        "benamning": "Uppföljning",
-        "vecka": "719",
-        "startdatum": "2027-05-10",
-        "slutdatum": "2027-05-11",
-        "datum_raw": "Uppf. v719, 10 - 11 maj"
-      }
-    ],
+    "delar": [],
     "malgrupp": "Chef",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2026-11-27",
-    "ansokningsstatus": "open",
+    "ansokningsstatus": "passed",
     "ansokan_raw": "2026-11-27",
     "ovrigt": "3+1 dagar. Öppen för FM & HV. Uppf. v719, 10 - 11 maj",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -86,7 +75,8 @@
     "session_id": "SES-2027-8db0b786d77db440",
     "installd": false,
     "import_keys": [
-      "8db0b786d77db4405f600afde5816fc541d2c86f2fdce68642895de03ae4480f"
+      "8db0b786d77db4405f600afde5816fc541d2c86f2fdce68642895de03ae4480f",
+      "bea538c3dcb8e8b26de301d8bd4b726ada624afa73e0b75cd66a3e0121aaf29a"
     ],
     "raw_kurskod": "ÄMLGK705LE11",
     "canonical_kurskod": "ÄMLGK705LE11",
@@ -96,12 +86,12 @@
     "kursbenamning": "Indirekt ledarskap (IL)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "706",
     "startdatum": "2027-02-11",
-    "slutdatum": "2027-02-12",
+    "slutdatum": "2027-05-13",
     "datum_raw": null,
     "delar": [
       {
@@ -121,13 +111,14 @@
     ],
     "malgrupp": "Chef",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2026-11-27",
-    "ansokningsstatus": "open",
+    "ansokningsstatus": "passed",
     "ansokan_raw": "2026-11-27",
     "ovrigt": "2+2 dagar. Öppen för FM & HV. Uppf. v719, 12 - 13 maj",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -135,6 +126,7 @@
     "session_id": "SES-2027-a460b1bd37dcee15",
     "installd": false,
     "import_keys": [
+      "39794ce489900a1990c860b4b792ecf4880403adf6b6cb6fd9c5dee4dd3c377c",
       "a460b1bd37dcee15c807c500ec17e49503da95b6442b3c5fb6e03684c08bb9ce"
     ],
     "raw_kurskod": "MAHGK2019222",
@@ -145,9 +137,9 @@
     "kursbenamning": "Kvartermästare 1",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "707 - 708",
     "startdatum": "2027-02-15",
     "slutdatum": "2027-02-24",
@@ -155,13 +147,14 @@
     "delar": [],
     "malgrupp": "Kompani",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2026-11-27",
-    "ansokningsstatus": "open",
+    "ansokningsstatus": "passed",
     "ansokan_raw": "2026-11-27",
-    "ovrigt": "10 dagar. 2 dgr självstudier + 8 dgr på HvSS",
-    "kontakt_epost": null,
+    "ovrigt": "2 dgr självstudier + 8 dgr på HvSS",
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -169,6 +162,7 @@
     "session_id": "SES-2027-bdb8d30536330c4e",
     "installd": false,
     "import_keys": [
+      "6a1bbaf353ef1c022116bffb3bdda9e4074bfc9ff4d2be5fcb37719a99d1ec4e",
       "bdb8d30536330c4e8876784a021a1c44e4ab7d6c1d956b6fa27ff1473e0dbfd2"
     ],
     "raw_kurskod": "ÄMLGK705LE13",
@@ -179,9 +173,9 @@
     "kursbenamning": "Utveckling grupp ledare (UGL)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "709",
     "startdatum": "2027-03-01",
     "slutdatum": "2027-03-05",
@@ -189,13 +183,14 @@
     "delar": [],
     "malgrupp": "Chef",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2026-11-27",
-    "ansokningsstatus": "open",
+    "ansokningsstatus": "passed",
     "ansokan_raw": "2026-11-27",
     "ovrigt": "Öppen för FM & HV",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -203,19 +198,20 @@
     "session_id": "SES-2027-d22340d1caf8b350",
     "installd": false,
     "import_keys": [
-      "d22340d1caf8b350e1a317ec13c0fb7a7c53e245640fa3fd75aa5e5792ce7ebe"
+      "d22340d1caf8b350e1a317ec13c0fb7a7c53e245640fa3fd75aa5e5792ce7ebe",
+      "dee78dca9bb64707a917ff0a2e25f8d7b9c157ac75d7c38058697ed1f6c3161a"
     ],
-    "raw_kurskod": "MAHFK2011218",
+    "raw_kurskod": "MAHGK119KB00",
     "canonical_kurskod": "MAHFK2011218",
     "canonical_kurskoder": [
       "MAHFK2011218"
     ],
-    "kursbenamning": "Bataljonschefskurs 2",
+    "kursbenamning": "Bataljonchefskurs 2",
     "del_av_kurs": null,
     "ar": 2027,
     "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "710 - 711",
     "startdatum": "2027-03-08",
     "slutdatum": "2027-03-17",
@@ -223,13 +219,14 @@
     "delar": [],
     "malgrupp": "Chef/Bataljon",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2026-11-27",
-    "ansokningsstatus": "open",
+    "ansokningsstatus": "passed",
     "ansokan_raw": "2026-11-27",
     "ovrigt": "10 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -237,7 +234,8 @@
     "session_id": "SES-2027-2a368eb81fdbe1a1",
     "installd": false,
     "import_keys": [
-      "2a368eb81fdbe1a17134282c0e489bb5b9763c1000dc944a242c35ed6cfd60b1"
+      "2a368eb81fdbe1a17134282c0e489bb5b9763c1000dc944a242c35ed6cfd60b1",
+      "36fb1cc63c777215b35e62d02260cf05966278b1e45db398aa720399cfa51da4"
     ],
     "raw_kurskod": "MAHFK2011220",
     "canonical_kurskod": "MAHFK2011220",
@@ -248,8 +246,8 @@
     "del_av_kurs": null,
     "ar": 2027,
     "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "710 - 711",
     "startdatum": "2027-03-08",
     "slutdatum": "2027-03-17",
@@ -257,13 +255,14 @@
     "delar": [],
     "malgrupp": "Chef/Bataljon",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2026-11-27",
-    "ansokningsstatus": "open",
+    "ansokningsstatus": "passed",
     "ansokan_raw": "2026-11-27",
     "ovrigt": "10 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -271,6 +270,9 @@
     "session_id": "SES-2027-ad43b529fce651e2",
     "installd": false,
     "import_keys": [
+      "5dd4f09d1e1961c78006f95166042b8a8dde79d589e6b8cbf3fc8478e00f0c46",
+      "8851d8809a533ace01c34c495d8da383e9f44d445439dfc99451e46b3224ce93",
+      "ac158665674f40d666c4bd861cb1435f3650546cb7f7b41715581e59587e3792",
       "ad43b529fce651e2576e491d0cc2986d2a951e3a180d893ec1d618d98c28851a"
     ],
     "raw_kurskod": "HVT422FFU00",
@@ -279,25 +281,51 @@
       "HVT422FFU00"
     ],
     "kursbenamning": "GK Underrättelsetjänst HV",
-    "del_av_kurs": "Del 1",
+    "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
-    "vecka": "714",
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
+    "vecka": null,
     "startdatum": "2027-04-08",
-    "slutdatum": "2027-04-11",
+    "slutdatum": "2027-05-23",
     "datum_raw": null,
-    "delar": [],
+    "delar": [
+      {
+        "benamning": "Del 1 · HvSS",
+        "dagar": 4,
+        "vecka": "714",
+        "startdatum": "2027-04-08",
+        "slutdatum": "2027-04-11",
+        "datum_raw": null
+      },
+      {
+        "benamning": "Del 2 · HvSS",
+        "dagar": 3,
+        "vecka": "720",
+        "startdatum": "2027-05-21",
+        "slutdatum": "2027-05-23",
+        "datum_raw": null
+      },
+      {
+        "benamning": "Distansstudier",
+        "dagar": 8,
+        "vecka": null,
+        "startdatum": null,
+        "slutdatum": null,
+        "datum_raw": null
+      }
+    ],
     "malgrupp": "Underrättelse",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
-    "sista_ansokningsdag": null,
-    "ansokningsstatus": "unknown",
-    "ansokan_raw": null,
-    "ovrigt": "8+4+3 dagar. Del 1 HvSS. 8 dgr distans, 4+3 dgr HvSS",
-    "kontakt_epost": null,
+    "sista_ansokningsdag": "2026-11-27",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "Ansökningstiden har passerat",
+    "ovrigt": "Del 1. 4 dagar HvSS. 8 dagar distans Del 2. 3 dagar HvSS. 8 dagar distans",
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -305,6 +333,7 @@
     "session_id": "SES-2027-ccc2b8cfdf9a1751",
     "installd": false,
     "import_keys": [
+      "04b29ae23c9729ac7cfa368dd4f59dd9945c38935318be0fd05149a4a5668c89",
       "ccc2b8cfdf9a175178bcb0f50c61bf4370bd0971d3bbc5637ef8392149b20a10"
     ],
     "raw_kurskod": "HVT424L0000",
@@ -315,9 +344,9 @@
     "kursbenamning": "Sensortaktik Hv",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "715 - 716",
     "startdatum": "2027-04-14",
     "slutdatum": "2027-04-21",
@@ -325,13 +354,14 @@
     "delar": [],
     "malgrupp": "Kompani",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-01-29",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-01-29",
-    "ovrigt": "2+8 dagar. 2 dgr distans + 8 dgr HvSS",
-    "kontakt_epost": null,
+    "ovrigt": "2 dgr distans + 8 dgr på HvSS",
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -339,6 +369,7 @@
     "session_id": "SES-2027-7ef4e1e06946c563",
     "installd": false,
     "import_keys": [
+      "2e92e872b48cb2023bd1f3d7790bbb0614570453b5d0da431cf378d7de67f794",
       "7ef4e1e06946c56300773d21e5401aafdd6b339c1cbf88cd59fefdf3a12f1f3c"
     ],
     "raw_kurskod": "MAHGK119KB00",
@@ -349,9 +380,9 @@
     "kursbenamning": "Bataljonstridskurs",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "716",
     "startdatum": "2027-04-19",
     "slutdatum": "2027-04-23",
@@ -359,13 +390,14 @@
     "delar": [],
     "malgrupp": "Bataljon",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
-    "sista_ansokningsdag": "2027-02-05",
+    "sista_ansokningsdag": "2027-02-06",
     "ansokningsstatus": "open",
-    "ansokan_raw": "2027-02-05",
+    "ansokan_raw": "2027-02-06",
     "ovrigt": "5 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -373,6 +405,7 @@
     "session_id": "SES-2027-7efe7a88e13e35c3",
     "installd": false,
     "import_keys": [
+      "373fa9848f8518ebdb686da47154aecc296a382a6a1bed6047d9918a5e79d8ed",
       "7efe7a88e13e35c311545024546d3f2be585712bd900517d9ae8b7f29cc6a82f"
     ],
     "raw_kurskod": "MAHGK119FU03",
@@ -383,9 +416,9 @@
     "kursbenamning": "Stabschefskurs",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "719",
     "startdatum": "2027-05-10",
     "slutdatum": "2027-05-14",
@@ -393,13 +426,14 @@
     "delar": [],
     "malgrupp": "Stab",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-02-26",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-02-26",
     "ovrigt": "5 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -407,7 +441,8 @@
     "session_id": "SES-2027-8012ae7ca09625c3",
     "installd": false,
     "import_keys": [
-      "8012ae7ca09625c3ecdc0a65a6f689cf128798683420df36deba3d815cfb7f28"
+      "8012ae7ca09625c3ecdc0a65a6f689cf128798683420df36deba3d815cfb7f28",
+      "e1c002c7c83cd276b48abd4c35103baf6fbd8631f162cd94a100fe2f5ecef22a"
     ],
     "raw_kurskod": "HVT424L0000",
     "canonical_kurskod": "HVT424L0000",
@@ -417,9 +452,9 @@
     "kursbenamning": "Sensortaktik Hv",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "720 - 721",
     "startdatum": "2027-05-19",
     "slutdatum": "2027-05-26",
@@ -427,47 +462,14 @@
     "delar": [],
     "malgrupp": "Kompani",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
-    "sista_ansokningsdag": "2027-03-05",
+    "sista_ansokningsdag": "2027-03-06",
     "ansokningsstatus": "open",
-    "ansokan_raw": "2027-03-05",
-    "ovrigt": "2+8 dagar. 2 dgr distans + 8 dgr HvSS",
-    "kontakt_epost": null,
-    "needs_human_review": false,
-    "review_note": null
-  },
-  {
-    "session_id": "SES-2027-ac158665674f40d6",
-    "installd": false,
-    "import_keys": [
-      "ac158665674f40d666c4bd861cb1435f3650546cb7f7b41715581e59587e3792"
-    ],
-    "raw_kurskod": "HVT422FFU00",
-    "canonical_kurskod": "HVT422FFU00",
-    "canonical_kurskoder": [
-      "HVT422FFU00"
-    ],
-    "kursbenamning": "GK Underrättelsetjänst HV",
-    "del_av_kurs": "Del 2",
-    "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
-    "vecka": "720",
-    "startdatum": "2027-05-21",
-    "slutdatum": "2027-05-23",
-    "datum_raw": null,
-    "delar": [],
-    "malgrupp": "Underrättelse",
-    "kallor": [
-      "HvSS Kursutbud 2027.pdf"
-    ],
-    "sista_ansokningsdag": null,
-    "ansokningsstatus": "tbd_eso",
-    "ansokan_raw": "Se ovan",
-    "ovrigt": "8+4+3 dagar. Del 2 HvSS. 8 dgr distans, 4+3 dgr HvSS",
-    "kontakt_epost": null,
+    "ansokan_raw": "2027-03-06",
+    "ovrigt": "2 dgr distans + 8 dgr på HvSS",
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -475,7 +477,8 @@
     "session_id": "SES-2027-577150bc335aa8e4",
     "installd": false,
     "import_keys": [
-      "577150bc335aa8e41132512e4c3a94936371c4367b66f970607443ff80040931"
+      "577150bc335aa8e41132512e4c3a94936371c4367b66f970607443ff80040931",
+      "84e84fb18170621a50413260a9c4c664223a1eb51f142bbb6ea393cdc4e08225"
     ],
     "raw_kurskod": "MAHFK2011520",
     "canonical_kurskod": "MAHFK2011520",
@@ -485,9 +488,9 @@
     "kursbenamning": "Plutonchefskurs 3",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "722",
     "startdatum": "2027-05-31",
     "slutdatum": "2027-06-09",
@@ -495,13 +498,14 @@
     "delar": [],
     "malgrupp": "Chef/Pluton",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-03-19",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-03-19",
     "ovrigt": "10 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -509,6 +513,7 @@
     "session_id": "SES-2027-9e3be885b3e82f1f",
     "installd": false,
     "import_keys": [
+      "281d94d606c75ff829c892981c0c585dc711bb0a4ff6469c11f4ac865a00fc50",
       "9e3be885b3e82f1fcf4a23fe762be7a43c8aa7211778c465bebb957faff07d1f"
     ],
     "raw_kurskod": "MAHFÖ2019812",
@@ -519,23 +524,24 @@
     "kursbenamning": "Nordisk chefskurs",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
-    "vecka": "723 - 24",
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Danmark",
+    "vecka": "722-23",
     "startdatum": "2027-06-06",
     "slutdatum": "2027-06-11",
     "datum_raw": null,
     "delar": [],
     "malgrupp": "Chef",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-04-02",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-04-02",
     "ovrigt": "Går i Danmark.",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -543,7 +549,8 @@
     "session_id": "SES-2027-166105ead27783ca",
     "installd": false,
     "import_keys": [
-      "166105ead27783ca0b41eb4af9fff6669cc2902f706f32722e6a49a0075f9d35"
+      "166105ead27783ca0b41eb4af9fff6669cc2902f706f32722e6a49a0075f9d35",
+      "1d3fe35f6a92bbd13184882a6982fdef1d7309f9f30753785663b085c1973ea1"
     ],
     "raw_kurskod": "ÄMLGK705LE12",
     "canonical_kurskod": "ÄMLGK705LE12",
@@ -553,12 +560,12 @@
     "kursbenamning": "Ledarskap och självkännedom (LoS)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "726",
     "startdatum": "2027-06-28",
-    "slutdatum": "2027-06-30",
+    "slutdatum": "2027-12-03",
     "datum_raw": null,
     "delar": [
       {
@@ -578,13 +585,14 @@
     ],
     "malgrupp": "Alla",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-04-16",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-04-16",
     "ovrigt": "3+1 dagar. Öppen för FM & HV. Uppf. v748, 2 - 3 dec",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -592,7 +600,8 @@
     "session_id": "SES-2027-374ebdffa675132e",
     "installd": false,
     "import_keys": [
-      "374ebdffa675132e8f991d4de706f3f724025bf5dd3d2c197c6bb64e05c8049b"
+      "374ebdffa675132e8f991d4de706f3f724025bf5dd3d2c197c6bb64e05c8049b",
+      "cd83a687f8d47dbd0d155fc2e3b0666406d128ec86d9d3782d7c46f90f5e40bc"
     ],
     "raw_kurskod": "MAHFK2011226",
     "canonical_kurskod": "MAHFK2011226",
@@ -602,9 +611,9 @@
     "kursbenamning": "Bataljonchefskurs 3",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "736",
     "startdatum": "2027-09-06",
     "slutdatum": "2027-09-10",
@@ -612,13 +621,14 @@
     "delar": [],
     "malgrupp": "Chef/Bataljon",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-05-28",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-05-28",
     "ovrigt": "5 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -626,6 +636,7 @@
     "session_id": "SES-2027-b97eb56037a6ff39",
     "installd": false,
     "import_keys": [
+      "402bee0e32dcaa38898e2f7fafbd7358cc16c3c5c304e7c8305e39197384a4f4",
       "b97eb56037a6ff39923da61d3a9d83fb3bf4e73487354db11eb2f69dd4eef293"
     ],
     "raw_kurskod": "HVT422FKB03",
@@ -636,9 +647,9 @@
     "kursbenamning": "Kompanichefskurs 3",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "737",
     "startdatum": "2027-09-13",
     "slutdatum": "2027-09-19",
@@ -646,13 +657,14 @@
     "delar": [],
     "malgrupp": "Chef/Kompani",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-05-28",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-05-28",
     "ovrigt": "7 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -660,6 +672,7 @@
     "session_id": "SES-2027-b6cdd3f380915888",
     "installd": false,
     "import_keys": [
+      "6162ccf7023f6114cda05570ab638bc5dbf8a89f9d311d10a7c81db975cdcaab",
       "b6cdd3f380915888bb8d9334631b85e9a8f608107e7daf9a7fd4731cd2eb7d75"
     ],
     "raw_kurskod": "ÄMLGK816LE10",
@@ -670,12 +683,12 @@
     "kursbenamning": "Utvecklande ledarskap (UL)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "738",
     "startdatum": "2027-09-20",
-    "slutdatum": "2027-09-22",
+    "slutdatum": "2027-12-14",
     "datum_raw": null,
     "delar": [
       {
@@ -695,13 +708,14 @@
     ],
     "malgrupp": "Chef",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-05-28",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-05-28",
-    "ovrigt": "3+1 dagar. Öppen för FM & HV. Uppf. v750, 13 - 14 dec",
-    "kontakt_epost": null,
+    "ovrigt": "Öppen för FM & HV\nUppf. v.750, 13 - 14 dec",
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -709,7 +723,8 @@
     "session_id": "SES-2027-50cc5739b5565718",
     "installd": false,
     "import_keys": [
-      "50cc5739b5565718ed44517667381f3b430db5fb1d7a4e1d5e68dab8d2efeb01"
+      "50cc5739b5565718ed44517667381f3b430db5fb1d7a4e1d5e68dab8d2efeb01",
+      "ec22a31e650dc7fc4ad57e8e19845db60c1300ba8195fea745d38645134eba66"
     ],
     "raw_kurskod": "ÄMLGK705LE11",
     "canonical_kurskod": "ÄMLGK705LE11",
@@ -719,12 +734,12 @@
     "kursbenamning": "Indirekt ledarskap (IL)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "738",
     "startdatum": "2027-09-23",
-    "slutdatum": "2027-09-24",
+    "slutdatum": "2027-12-16",
     "datum_raw": null,
     "delar": [
       {
@@ -744,13 +759,14 @@
     ],
     "malgrupp": "Chef",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-05-28",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-05-28",
     "ovrigt": "2+2 dagar. Öppen för FM & HV. Uppf. v750, 15 - 16 dec",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -758,6 +774,7 @@
     "session_id": "SES-2027-f3ca042ed931be12",
     "installd": false,
     "import_keys": [
+      "3ecd3b4021a28e447867d6a3dd2266e485706ab51bb60de59f7361c18a0375f1",
       "f3ca042ed931be12914c5cffdac4593cc475010efcca40a12e1035d4c84cde7b"
     ],
     "raw_kurskod": "ÄMLGK705LE12",
@@ -768,38 +785,24 @@
     "kursbenamning": "Ledarskap och självkännedom (LoS)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "738",
     "startdatum": "2027-09-24",
     "slutdatum": "2027-09-26",
     "datum_raw": null,
-    "delar": [
-      {
-        "benamning": "Kurs",
-        "vecka": "738",
-        "startdatum": "2027-09-24",
-        "slutdatum": "2027-09-26",
-        "datum_raw": null
-      },
-      {
-        "benamning": "Uppföljning",
-        "vecka": null,
-        "startdatum": null,
-        "slutdatum": null,
-        "datum_raw": "Uppf. 2028, datum kommer"
-      }
-    ],
+    "delar": [],
     "malgrupp": "Alla",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-05-28",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-05-28",
     "ovrigt": "3+1 dagar. Öppen för FM & HV. Uppf. 2028, datum kommer",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -807,7 +810,8 @@
     "session_id": "SES-2027-993c0ab73f6f9873",
     "installd": false,
     "import_keys": [
-      "993c0ab73f6f98739d2f1e590d5039a21257224d5ec6428b23de698a3894ef8c"
+      "993c0ab73f6f98739d2f1e590d5039a21257224d5ec6428b23de698a3894ef8c",
+      "ff319680eeeaf4af11bf33887d77ad0963968fee0bf3d980b2a6aba742d23205"
     ],
     "raw_kurskod": "MAHGK119KB01",
     "canonical_kurskod": "MAHGK119KB01",
@@ -817,23 +821,24 @@
     "kursbenamning": "Bataljonschefskurs 1",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "744 - 745",
     "startdatum": "2027-11-01",
     "slutdatum": "2027-11-10",
     "datum_raw": null,
     "delar": [],
-    "malgrupp": "Chef/Bataljon",
+    "malgrupp": null,
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-08-20",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-08-20",
     "ovrigt": "10 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -875,7 +880,8 @@
     "session_id": "SES-2027-39019bbaa4e1c1cb",
     "installd": false,
     "import_keys": [
-      "39019bbaa4e1c1cbd42c4a0e7f88ac5b2d79d19cd27a5548e77574f4a0d3a1bf"
+      "39019bbaa4e1c1cbd42c4a0e7f88ac5b2d79d19cd27a5548e77574f4a0d3a1bf",
+      "f527d860402995ce409fec5421f644d4676d0694628ab67533fd7630b2b29d3f"
     ],
     "raw_kurskod": "MAHGK119IN00",
     "canonical_kurskod": "MAHGK119IN00",
@@ -885,9 +891,9 @@
     "kursbenamning": "Instruktörskurs stabstjänst",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "746",
     "startdatum": "2027-11-15",
     "slutdatum": "2027-11-18",
@@ -895,13 +901,14 @@
     "delar": [],
     "malgrupp": "Stab",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-09-10",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-09-10",
     "ovrigt": "4 dagar. Öppen för FM & HV",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -909,6 +916,7 @@
     "session_id": "SES-2027-3a138c7325479433",
     "installd": false,
     "import_keys": [
+      "089b77751c73e6caa1d9aeb4f0bcebfdba8869a36c2133cdbb7670b4cd467a22",
       "3a138c7325479433c09eb33b173b9ee55afd9dbed9f87221187a38927de048be"
     ],
     "raw_kurskod": "MAHGK119KB11",
@@ -919,9 +927,9 @@
     "kursbenamning": "Kompanichefskurs 1",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "747 - 748",
     "startdatum": "2027-11-22",
     "slutdatum": "2027-12-01",
@@ -929,13 +937,14 @@
     "delar": [],
     "malgrupp": "Chef/Kompani",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-09-10",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-09-10",
     "ovrigt": "10 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -943,6 +952,7 @@
     "session_id": "SES-2027-4024cc21f079d6b1",
     "installd": false,
     "import_keys": [
+      "32d6761b6f6cdb00c090d236d7063fe91f234892e993b8d009cfa59c1d060b34",
       "4024cc21f079d6b130892600324dbaf19dc1d2604d66d7b063fe1c79ca875c8f"
     ],
     "raw_kurskod": "ÄMLGK705LE13",
@@ -953,9 +963,9 @@
     "kursbenamning": "Utveckling grupp ledare (UGL)",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "747",
     "startdatum": "2027-11-22",
     "slutdatum": "2027-11-26",
@@ -963,13 +973,14 @@
     "delar": [],
     "malgrupp": "Chef",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-09-10",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-09-10",
     "ovrigt": "Öppen för FM & HV",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -977,6 +988,7 @@
     "session_id": "SES-2027-f89bd7972cf3f494",
     "installd": false,
     "import_keys": [
+      "e5786664444985ea6d48ee8936773c17ade4fc1ec862bfd2b4728af2c65b019a",
       "f89bd7972cf3f494338b477ba21efa70dced20b90eb0335896b4936cc5339142"
     ],
     "raw_kurskod": "MAHGK119KB00",
@@ -987,9 +999,9 @@
     "kursbenamning": "Bataljonstridskurs",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "749",
     "startdatum": "2027-12-06",
     "slutdatum": "2027-12-10",
@@ -997,13 +1009,14 @@
     "delar": [],
     "malgrupp": "Bataljon",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-09-24",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-09-24",
     "ovrigt": "5 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -1011,7 +1024,8 @@
     "session_id": "SES-2027-a3afde9525868eb2",
     "installd": false,
     "import_keys": [
-      "a3afde9525868eb20198cbed463c91cb60789149ee21e2cd2f8262607a34de03"
+      "a3afde9525868eb20198cbed463c91cb60789149ee21e2cd2f8262607a34de03",
+      "c5beca5895f63d370308cf1b8f1bfdcaf6b594d3e7baac93421b80c98a6264df"
     ],
     "raw_kurskod": "MAHFK4109223",
     "canonical_kurskod": "MAHFK4109223",
@@ -1021,9 +1035,9 @@
     "kursbenamning": "Kvartermästare 2",
     "del_av_kurs": null,
     "ar": 2027,
-    "region": "HvSS",
-    "ansvarig_enhet": null,
-    "ort": null,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
     "vecka": "749",
     "startdatum": "2027-12-06",
     "slutdatum": "2027-12-10",
@@ -1031,13 +1045,14 @@
     "delar": [],
     "malgrupp": "Kompani",
     "kallor": [
-      "HvSS Kursutbud 2027.pdf"
+      "HvSS Kursutbud 2027.pdf",
+      "SK Hv Gemensam kurskatalog_2027.pdf"
     ],
     "sista_ansokningsdag": "2027-09-24",
     "ansokningsstatus": "open",
     "ansokan_raw": "2027-09-24",
     "ovrigt": "5 dagar",
-    "kontakt_epost": null,
+    "kontakt_epost": "hvss-utb@mil.se",
     "needs_human_review": false,
     "review_note": null
   },
@@ -4258,5 +4273,3551 @@
     "kontakt_epost": null,
     "needs_human_review": false,
     "review_note": null
+  },
+  {
+    "session_id": "SES-2027-2b1ddb7c9fcc3ce2",
+    "installd": false,
+    "import_keys": [
+      "2b1ddb7c9fcc3ce2cd9058aa70589802109521c7fb017e1c711d57f31da7e400"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "703",
+    "startdatum": "2027-01-23",
+    "slutdatum": "2027-01-31",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-11",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "11 december 2026",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-b648673f048fb12c",
+    "installd": false,
+    "import_keys": [
+      "b648673f048fb12c8cf7382d8d4f0685312cabdd927c9b15a79cb75f0b4a1bff"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "703",
+    "startdatum": "2027-01-23",
+    "slutdatum": "2027-01-31",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-11",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "11 december 2026",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-32bbed0fb74fd521",
+    "installd": false,
+    "import_keys": [
+      "32bbed0fb74fd521c510fe03bd7f4619c9a30290b95efd7e017bafef8b0e2b45"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "707",
+    "startdatum": "2027-02-20",
+    "slutdatum": "2027-02-28",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 januari 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-d64ce18b17aca017",
+    "installd": false,
+    "import_keys": [
+      "d64ce18b17aca01793b567f4d3917511b4bd7c8db8f5cac8628257c13cce7410"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "707",
+    "startdatum": "2027-02-20",
+    "slutdatum": "2027-02-28",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 januari 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-831efa96f1847628",
+    "installd": false,
+    "import_keys": [
+      "831efa96f1847628df081823c56ad8fdb1dfd171dbf9dd00c463cb708e74ca51"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "710",
+    "startdatum": "2027-03-13",
+    "slutdatum": "2027-03-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 februari 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-c827d42684e68674",
+    "installd": false,
+    "import_keys": [
+      "c827d42684e68674a7ea5d33300bba4053ab47edbd8e9cf2713d94b9cbe3d084"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "710",
+    "startdatum": "2027-03-13",
+    "slutdatum": "2027-03-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 februari 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-cbf24f643a41ed56",
+    "installd": false,
+    "import_keys": [
+      "cbf24f643a41ed5618821ed60d3fb356e2904706239f7461e0ea579334c903a2"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "715",
+    "startdatum": "2027-04-17",
+    "slutdatum": "2027-04-25",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 mars 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-42bb61464d29eabc",
+    "installd": false,
+    "import_keys": [
+      "42bb61464d29eabc5c236cd9f7a1dfb0fe31818e79b0dc057dd469429872cbf0"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "715",
+    "startdatum": "2027-04-17",
+    "slutdatum": "2027-04-25",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 mars 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-bbf17e80bc414996",
+    "installd": false,
+    "import_keys": [
+      "bbf17e80bc4149964713d48922e660bda1f991a671f6848a40e19a5200622d6b"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "720",
+    "startdatum": "2027-05-22",
+    "slutdatum": "2027-05-30",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-04-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 april 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-bce51ea6381a64d9",
+    "installd": false,
+    "import_keys": [
+      "bce51ea6381a64d99dff2d4269d99d4793a0b3e2819d7c055e1c50be7634b0f5"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "720",
+    "startdatum": "2027-05-22",
+    "slutdatum": "2027-05-30",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-04-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 april 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-a43052fd109f582c",
+    "installd": false,
+    "import_keys": [
+      "a43052fd109f582cce0cf172ff68872316b00d076a75fe35cc2a3c6335ea3fbf"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "726",
+    "startdatum": "2027-07-03",
+    "slutdatum": "2027-07-11",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-06-01",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "1 juni 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-0f6b4f235f1b00e9",
+    "installd": false,
+    "import_keys": [
+      "0f6b4f235f1b00e90d8b271adf010ab70c6299a3ee79fe28532b28a812eb2953"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "726",
+    "startdatum": "2027-07-03",
+    "slutdatum": "2027-07-11",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-06-01",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "1 juni 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-56718866683c5d6c",
+    "installd": false,
+    "import_keys": [
+      "56718866683c5d6c7c148aa31e703ad390f78a09e7f31d7dc4e81f13d850cb7c"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "733",
+    "startdatum": "2027-08-21",
+    "slutdatum": "2027-08-29",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-07-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 juli 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-d0dac469ca71d602",
+    "installd": false,
+    "import_keys": [
+      "d0dac469ca71d60223c2221e43c68138d002d88020a42af76988e9db1cc91037"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "733",
+    "startdatum": "2027-08-21",
+    "slutdatum": "2027-08-29",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-07-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 juli 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-b5fe8e5da2973e64",
+    "installd": false,
+    "import_keys": [
+      "b5fe8e5da2973e643a3e63614330b37f83fc563ca4eb8bd79c5e0a62954cde06"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "737",
+    "startdatum": "2027-09-18",
+    "slutdatum": "2027-09-26",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 augusti 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-4fe459023d793dec",
+    "installd": false,
+    "import_keys": [
+      "4fe459023d793decf3b9011d4ac9180d687ac644005c644bf61472dd93dcc6af"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "737",
+    "startdatum": "2027-09-18",
+    "slutdatum": "2027-09-26",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 augusti 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-4eb4a831bf24db5c",
+    "installd": false,
+    "import_keys": [
+      "4eb4a831bf24db5c5209e2c1bed4902e056bad4598cde1e5b69f78e817737ae1"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "742",
+    "startdatum": "2027-10-23",
+    "slutdatum": "2027-10-31",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 september 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-f6103b391e7adcfd",
+    "installd": false,
+    "import_keys": [
+      "f6103b391e7adcfda7436c9d775da1a47222f2dafc797c03f6f2d19bcde3c818"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "742",
+    "startdatum": "2027-10-23",
+    "slutdatum": "2027-10-31",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 september 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-3a0bff9554e3910d",
+    "installd": false,
+    "import_keys": [
+      "3a0bff9554e3910db76f62f77be52b96de788ed3e9d7fa3f5b92d44f194a28ab"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "745",
+    "startdatum": "2027-11-13",
+    "slutdatum": "2027-11-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 oktober 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-2874019aab3c7c41",
+    "installd": false,
+    "import_keys": [
+      "2874019aab3c7c41355043560f0668c034dfe777e4ab813806597f52d72998cd"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "745",
+    "startdatum": "2027-11-13",
+    "slutdatum": "2027-11-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 oktober 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-6df2ce1c1180c1c7",
+    "installd": false,
+    "import_keys": [
+      "6df2ce1c1180c1c748e50f4c9384b8349d6e8fa0cb33911bc785293e2af2128c"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 424L0036",
+    "canonical_kurskoder": [
+      "GK2-FÖM 424L0036"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "749",
+    "startdatum": "2027-12-11",
+    "slutdatum": "2027-12-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Sjukvårdare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-11-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 november 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-a7ac8238db47a16f",
+    "installd": false,
+    "import_keys": [
+      "a7ac8238db47a16ff618db00a5acab7d762b385ff614287812365b749e4d8b0b"
+    ],
+    "raw_kurskod": "GK2-FÖM 424L0036 (sjv)\nGK2-FÖM 524L0037 (leg.ssk/läkare)",
+    "canonical_kurskod": "GK2-FÖM 524L0037",
+    "canonical_kurskoder": [
+      "GK2-FÖM 524L0037"
+    ],
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "RHS",
+    "ansvarig_enhet": "RHS",
+    "ort": "Boden",
+    "vecka": "749",
+    "startdatum": "2027-12-11",
+    "slutdatum": "2027-12-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "Legitimerad sjuksköterska/läkare",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-11-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "15 november 2027",
+    "ovrigt": "I samverkan med SAAB",
+    "kontakt_epost": "hkv-rhs-fomed@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-653a42ecf574b2f3",
+    "installd": false,
+    "import_keys": [
+      "653a42ecf574b2f3678b1723aeda6642e76ba4171616318f9cd39d5282426682"
+    ],
+    "raw_kurskod": "MAHGK119KB10",
+    "canonical_kurskod": "MAHGK119KB10",
+    "canonical_kurskoder": [
+      "MAHGK119KB10"
+    ],
+    "kursbenamning": "Kompanistridskurs",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "HVSS",
+    "ansvarig_enhet": "HvSS",
+    "ort": "Vällinge",
+    "vecka": "745",
+    "startdatum": "2027-08-12",
+    "slutdatum": "2027-11-12",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-20",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-20",
+    "ovrigt": null,
+    "kontakt_epost": "hvss-utb@mil.se",
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-5ca031fbfd7d40dc",
+    "installd": false,
+    "import_keys": [
+      "5ca031fbfd7d40dc880dac40fb61fd95a52333fb921e045078f1b3b7586e13a4"
+    ],
+    "raw_kurskod": "MAHGK2111121",
+    "canonical_kurskod": "MAHGK2111121",
+    "canonical_kurskoder": [
+      "MAHGK2111121"
+    ],
+    "kursbenamning": "Introduktionsutbildning",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR S",
+    "ansvarig_enhet": "SSK",
+    "ort": "Rinkaby",
+    "vecka": "714",
+    "startdatum": "2027-04-04",
+    "slutdatum": "2027-04-07",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-22",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-22",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-af97c073152898c5",
+    "installd": false,
+    "import_keys": [
+      "af97c073152898c57c78538d4dbec35e79e66bd31c41eaad626fd59e8ffe768e"
+    ],
+    "raw_kurskod": "MAHGK2111121",
+    "canonical_kurskod": "MAHGK2111121",
+    "canonical_kurskoder": [
+      "MAHGK2111121"
+    ],
+    "kursbenamning": "Introduktionsutbildning",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR S",
+    "ansvarig_enhet": "SSK",
+    "ort": "Rinkaby",
+    "vecka": "717",
+    "startdatum": "2027-04-25",
+    "slutdatum": "2027-04-28",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-12",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-02-12",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-3686d6d9da165ee7",
+    "installd": false,
+    "import_keys": [
+      "3686d6d9da165ee7b8f9222e9f686dbc51f3db9941bf5c62bd4460b5878bc9be"
+    ],
+    "raw_kurskod": "MAHGK2111121",
+    "canonical_kurskod": "MAHGK2111121",
+    "canonical_kurskoder": [
+      "MAHGK2111121"
+    ],
+    "kursbenamning": "Introduktionsutbildning",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR S",
+    "ansvarig_enhet": "SSK",
+    "ort": "Rinkaby",
+    "vecka": "736",
+    "startdatum": "2027-09-05",
+    "slutdatum": "2027-09-08",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-06-25",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-06-25",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-50464d90b5e9f04b",
+    "installd": false,
+    "import_keys": [
+      "50464d90b5e9f04bb7ac078321625d2e1cde88edfd734ee5143a83190dfc4b39"
+    ],
+    "raw_kurskod": "MAHGK2111121",
+    "canonical_kurskod": "MAHGK2111121",
+    "canonical_kurskoder": [
+      "MAHGK2111121"
+    ],
+    "kursbenamning": "Introduktionsutbildning",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR S",
+    "ansvarig_enhet": "SSK",
+    "ort": "Rinkaby",
+    "vecka": "746",
+    "startdatum": "2027-11-14",
+    "slutdatum": "2027-11-17",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-04",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-09-04",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-036694c0ef6d5c0a",
+    "installd": false,
+    "import_keys": [
+      "036694c0ef6d5c0ad5c8c7a3564601f0fa8cb59d7b299fbcc3c437f845ac3c8e"
+    ],
+    "raw_kurskod": "MAHGK2011230",
+    "canonical_kurskod": "MAHGK2011230",
+    "canonical_kurskoder": [
+      "MAHGK2011230"
+    ],
+    "kursbenamning": "Gruppchefskurs 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR S",
+    "ansvarig_enhet": "SSK",
+    "ort": "Rinkaby",
+    "vecka": "714",
+    "startdatum": "2027-04-02",
+    "slutdatum": "2027-04-11",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-22",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-22",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-6dbfb6a6e71c9543",
+    "installd": false,
+    "import_keys": [
+      "6dbfb6a6e71c95436bf4d7e52e5a9cae870ec252fe52f9ded635c0672be036bd"
+    ],
+    "raw_kurskod": "MAHFK2011223",
+    "canonical_kurskod": "MAHFK2011223",
+    "canonical_kurskoder": [
+      "MAHFK2011223"
+    ],
+    "kursbenamning": "Plutonchefskurs 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR S",
+    "ansvarig_enhet": "SSK",
+    "ort": "Rinkaby",
+    "vecka": "714",
+    "startdatum": "2027-04-02",
+    "slutdatum": "2027-04-11",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-22",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-22",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-561eeba0dd78276b",
+    "installd": false,
+    "import_keys": [
+      "561eeba0dd78276b013a4afba785cf9559cad2700341b00286b308307e636b14"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHGK9090001",
+    "canonical_kurskoder": [
+      "MAHGK9090001",
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "Instruktörskurs del 1 + 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "FvRF",
+    "ansvarig_enhet": "BLG",
+    "ort": "SKÖNSTAVIK",
+    "vecka": "718-20",
+    "startdatum": "2027-05-07",
+    "slutdatum": "2027-05-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": null,
+    "ansokningsstatus": "external_website",
+    "ansokan_raw": "Se Flygvapenfrivilligas hemsida",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-e907b116e9a24ac4",
+    "installd": false,
+    "import_keys": [
+      "e907b116e9a24ac47030f05c33444697970c957deaad5b127acea9ac4bbb85c9"
+    ],
+    "raw_kurskod": "MAHGK8100030",
+    "canonical_kurskod": "MAHGK8100030",
+    "canonical_kurskoder": [
+      "MAHGK8100030"
+    ],
+    "kursbenamning": "Plutonchefskurs 1-2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "GBG",
+    "ort": "Gävle",
+    "vecka": "710-711",
+    "startdatum": "2027-03-08",
+    "slutdatum": "2027-03-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-15",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-20b09c8fed33c4b7",
+    "installd": false,
+    "import_keys": [
+      "20b09c8fed33c4b7b39a8ff4d8e4f51ef02e261731ff4bf5329852f2935fd98e"
+    ],
+    "raw_kurskod": "MAHGK8100030",
+    "canonical_kurskod": "MAHGK8100030",
+    "canonical_kurskoder": [
+      "MAHGK8100030"
+    ],
+    "kursbenamning": "Plutonchefskurs 1-2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "GBG",
+    "ort": "Gävle",
+    "vecka": "741-743",
+    "startdatum": "2027-10-11",
+    "slutdatum": "2027-10-22",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-13",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-13",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-9e8ec1b9dbe2f771",
+    "installd": false,
+    "import_keys": [
+      "9e8ec1b9dbe2f77179de16c7e082d5d6cb89fadc1e8997b35084d8f9737383b6"
+    ],
+    "raw_kurskod": "MAHGK2011230\nMAHFK2011181",
+    "canonical_kurskod": "MAHGK2011230",
+    "canonical_kurskoder": [
+      "MAHGK2011230",
+      "MAHFK2011181"
+    ],
+    "kursbenamning": "Gruppchefskurs 1-2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "SLG",
+    "ort": "Strängnäs",
+    "vecka": "710-711",
+    "startdatum": "2027-03-11",
+    "slutdatum": "2027-03-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-15",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-24ddf14f701f6938",
+    "installd": false,
+    "import_keys": [
+      "24ddf14f701f69382b5089ea6089b6e4087c4692acc90b27415c228f38e9f51f"
+    ],
+    "raw_kurskod": "MAHGK2011230\nMAHFK2011181",
+    "canonical_kurskod": "MAHGK2011230",
+    "canonical_kurskoder": [
+      "MAHGK2011230",
+      "MAHFK2011181"
+    ],
+    "kursbenamning": "Gruppchefskurs 1-2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "SLG",
+    "ort": "Strängnäs",
+    "vecka": "745-746",
+    "startdatum": "2027-11-11",
+    "slutdatum": "2027-11-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-13",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-13",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-cc803026e5619eb2",
+    "installd": false,
+    "import_keys": [
+      "cc803026e5619eb2119aa6923014ade5ec43af923336669491e6f72d7c6004f1"
+    ],
+    "raw_kurskod": "MAHGK119GP00",
+    "canonical_kurskod": "MAHGK119GP00",
+    "canonical_kurskoder": [
+      "MAHGK119GP00"
+    ],
+    "kursbenamning": "Gruppchefskurs X",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "GBG",
+    "ort": "Gävle",
+    "vecka": "742-743",
+    "startdatum": "2027-10-22",
+    "slutdatum": "2027-10-29",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-13",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-13",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-75c0f9ed22726ba9",
+    "installd": false,
+    "import_keys": [
+      "75c0f9ed22726ba984be54077b2d4e647539574d3a37adcd2734590430bbbe6f"
+    ],
+    "raw_kurskod": "ÄMPGK726V110\nÄMPFK726V111",
+    "canonical_kurskod": "MAHGK9090001",
+    "canonical_kurskoder": [
+      "MAHGK9090001",
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "Instruktörskurs 1-2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "MR M",
+    "ort": "Väddö",
+    "vecka": "709-711",
+    "startdatum": "2027-03-06",
+    "slutdatum": "2027-03-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-15",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-bcd9c0a68a1679cd",
+    "installd": false,
+    "import_keys": [
+      "bcd9c0a68a1679cd0e6d9ed2739a8a9899ecb913e2fb111a3580f152f46d0d1a"
+    ],
+    "raw_kurskod": "ÄMPGK726V110\nÄMPFK726V111",
+    "canonical_kurskod": "MAHGK9090001",
+    "canonical_kurskoder": [
+      "MAHGK9090001",
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "Instruktörskurs 1-2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "MR M",
+    "ort": "Väddö",
+    "vecka": "726-728",
+    "startdatum": "2027-07-03",
+    "slutdatum": "2027-07-16",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-04-16",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-04-16",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-ea2dbaf21ce8cebf",
+    "installd": false,
+    "import_keys": [
+      "ea2dbaf21ce8cebf0817a7608e4cd1a5575aa6b52e6efe020760289b0ee1bfd9"
+    ],
+    "raw_kurskod": "ÄMPGK726V110\nÄMPFK726V111",
+    "canonical_kurskod": "MAHGK9090001",
+    "canonical_kurskoder": [
+      "MAHGK9090001",
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "Instruktörskurs 1-2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR M",
+    "ansvarig_enhet": "MR M",
+    "ort": "Väddö",
+    "vecka": "743-745",
+    "startdatum": "2027-10-30",
+    "slutdatum": "2027-11-12",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-13",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-13",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-e2773ef6b8249946",
+    "installd": false,
+    "import_keys": [
+      "e2773ef6b8249946653e9a90a2165f6621d2f0159d50adb1a16b8763b95b25ab"
+    ],
+    "raw_kurskod": "MAHGK119KB10",
+    "canonical_kurskod": "MAHGK119KB10",
+    "canonical_kurskoder": [
+      "MAHGK119KB10"
+    ],
+    "kursbenamning": "Kompanistridskurs",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "SKG",
+    "ort": "SKÖVDE",
+    "vecka": "711",
+    "startdatum": "2027-03-15",
+    "slutdatum": "2027-03-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-07",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-02-07",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-9c7490e5a7cb28e8",
+    "installd": false,
+    "import_keys": [
+      "9c7490e5a7cb28e8f713ee8acd89cec9032097e112c25959d28b8ebcc661757f"
+    ],
+    "raw_kurskod": "MAHGK2011230",
+    "canonical_kurskod": "MAHFK2011181",
+    "canonical_kurskoder": [
+      "MAHFK2011181"
+    ],
+    "kursbenamning": "Gruppchefskurs 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "EBG",
+    "ort": "LANDVETTER",
+    "vecka": "708 - 709",
+    "startdatum": "2027-02-22",
+    "slutdatum": "2027-03-03",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-11-29",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-11-29",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-c0e534b07fc62ede",
+    "installd": false,
+    "import_keys": [
+      "c0e534b07fc62edef5ebb9250336692a1328a8ec75e39d02d8a6bacd709e888f"
+    ],
+    "raw_kurskod": "MAHGK119GP00",
+    "canonical_kurskod": "MAHGK119GP00",
+    "canonical_kurskoder": [
+      "MAHGK119GP00"
+    ],
+    "kursbenamning": "Gruppchefskurs X",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "SKG",
+    "ort": "SKÖVDE",
+    "vecka": "730 - 731",
+    "startdatum": "2027-07-30",
+    "slutdatum": "2027-08-08",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-05-21",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-05-21",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-0bd20b8cf5d08fde",
+    "installd": false,
+    "import_keys": [
+      "0bd20b8cf5d08fde3d9614e9d778925a28d2f05779968e55cb1f0265d1ae894c"
+    ],
+    "raw_kurskod": "MAHFK2011181",
+    "canonical_kurskod": "MAHGK2011230",
+    "canonical_kurskoder": [
+      "MAHGK2011230"
+    ],
+    "kursbenamning": "Gruppchefskurs 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "HAG",
+    "ort": "HALMSTAD",
+    "vecka": "747 - 748",
+    "startdatum": "2027-11-22",
+    "slutdatum": "2027-12-01",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-30",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-30",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-8052fc50ed2c6020",
+    "installd": false,
+    "import_keys": [
+      "8052fc50ed2c6020ac7f27a771d15a7da7295ecbc7eca5726e5d9e21c1a58c51"
+    ],
+    "raw_kurskod": "MAHGK2011222",
+    "canonical_kurskod": "MAHGK2011222",
+    "canonical_kurskoder": [
+      "MAHGK2011222"
+    ],
+    "kursbenamning": "Plutonchefskurs 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "BDG",
+    "ort": "SKREDSVIK",
+    "vecka": "745 - 746",
+    "startdatum": "2027-11-01",
+    "slutdatum": "2027-11-11",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-11",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-11",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-7823058b998f97c9",
+    "installd": false,
+    "import_keys": [
+      "7823058b998f97c90576913128569551f71d8aff7e011dd1ff7692560f5fbb57"
+    ],
+    "raw_kurskod": "MAR425CSPEL",
+    "canonical_kurskod": "MAR425CSPEL",
+    "canonical_kurskoder": [
+      "MAR425CSPEL"
+    ],
+    "kursbenamning": "GK Krigsspel",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "BDG",
+    "ort": "SKREDSVIK",
+    "vecka": "715",
+    "startdatum": "2027-04-12",
+    "slutdatum": "2027-04-16",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-01",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-02-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
+  },
+  {
+    "session_id": "SES-2027-f86626e3c0c76bce",
+    "installd": false,
+    "import_keys": [
+      "f86626e3c0c76bce18060b691c5cc2672459abd7ec477efa1d003f009141abd6"
+    ],
+    "raw_kurskod": "MAHGK119FU02",
+    "canonical_kurskod": "MAHGK119FU02",
+    "canonical_kurskoder": [
+      "MAHGK119FU02"
+    ],
+    "kursbenamning": "Grundkurs Stabstjänst",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "SKG",
+    "ort": "SKILLINGARYD",
+    "vecka": "734",
+    "startdatum": "2027-08-23",
+    "slutdatum": "2027-08-27",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-06-13",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-06-13",
+    "ovrigt": "(PREL)",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-b4491c3d81e8e09c",
+    "installd": false,
+    "import_keys": [
+      "b4491c3d81e8e09cc7a0a3e21a99a50f843be3605be249b65c313fba86195d57"
+    ],
+    "raw_kurskod": "HVT424L0000",
+    "canonical_kurskod": "HVT424L0000",
+    "canonical_kurskoder": [
+      "HVT424L0000"
+    ],
+    "kursbenamning": "Stridsteknik sensorer",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "EBG",
+    "ort": "LANDVETTER och SKILLINGARYD",
+    "vecka": "743",
+    "startdatum": "2027-10-25",
+    "slutdatum": "2027-10-31",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-22",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-22",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-b146962ca823886c",
+    "installd": false,
+    "import_keys": [
+      "b146962ca823886cc789d91c74d2053ef41e2c8a73f061c578247e9dbb84fb40"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "MRV J7",
+    "ort": "VILLINGSBERG",
+    "vecka": "714",
+    "startdatum": "2027-04-06",
+    "slutdatum": "2027-04-11",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-23",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-02-23",
+    "ovrigt": "(PREL)",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-83bdf25b57c079a1",
+    "installd": false,
+    "import_keys": [
+      "83bdf25b57c079a122312e08398ecc10a6b1ff899a90d76a1fa091b4b000579a"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "MRV J7",
+    "ort": "KVARN",
+    "vecka": "722",
+    "startdatum": "2027-06-02",
+    "slutdatum": "2027-06-06",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-05-02",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-05-02",
+    "ovrigt": "(PREL)",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-be7fb99e0b6d437d",
+    "installd": false,
+    "import_keys": [
+      "be7fb99e0b6d437dab471e830623c0a54aef98d22642f1190b326f077069d061"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "MRV J7",
+    "ort": "KVARN",
+    "vecka": "737",
+    "startdatum": "2027-09-14",
+    "slutdatum": "2027-09-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-14",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-14",
+    "ovrigt": "(PREL)",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-c06cad72b7630350",
+    "installd": false,
+    "import_keys": [
+      "c06cad72b76303507e4b7fc3dd0bf0d88e265c2cd9dcde27c8ab639f4655a3f5"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "MRV J7",
+    "ort": "KVARN",
+    "vecka": "746",
+    "startdatum": "2027-11-17",
+    "slutdatum": "2027-11-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-16",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-10-16",
+    "ovrigt": "(PREL)",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-5767f452454cae11",
+    "installd": false,
+    "import_keys": [
+      "5767f452454cae11764babdac777a25b5cfcc4b9716beca1ffce5662aa1d9d39"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "IK MOTORSÅG"
+    ],
+    "kursbenamning": "Instruktörskurs Motorsåg",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "SKG",
+    "ort": "SKÖVDE/KRÅK",
+    "vecka": "743-744",
+    "startdatum": "2027-10-25",
+    "slutdatum": "2027-11-05",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-07-27",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-07-27",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-f0e7f81fecd6620b",
+    "installd": false,
+    "import_keys": [
+      "f0e7f81fecd6620be0b2cb89fc5f70d7d91cf1ef341120e9aee2d533e94ce8aa"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "IKTMM",
+    "canonical_kurskoder": [
+      "IKTMM"
+    ],
+    "kursbenamning": "Instruktörskurs TMM",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "SKG",
+    "ort": "SKÖVDE",
+    "vecka": "709",
+    "startdatum": "2027-03-03",
+    "slutdatum": "2027-03-07",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-16",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-16",
+    "ovrigt": "IK TMM",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-fe8ee0e16cb4899b",
+    "installd": false,
+    "import_keys": [
+      "fe8ee0e16cb4899b9e0b2dce1a6b770312194e8151035eb5cc16f7993ed59cba"
+    ],
+    "raw_kurskod": "HVT423F1000",
+    "canonical_kurskod": "HVT423F1000",
+    "canonical_kurskoder": [
+      "HVT423F1000"
+    ],
+    "kursbenamning": "GKÖLAK. nytt EHV",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "HAG",
+    "ort": "HALMSTAD",
+    "vecka": "709",
+    "startdatum": "2027-03-01",
+    "slutdatum": "2027-03-07",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-11",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-11",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-104f27d9ed08dd3c",
+    "installd": false,
+    "import_keys": [
+      "104f27d9ed08dd3c6e78c39981fcd80a2d3e3026e609e3f38f7bd135b42051ea"
+    ],
+    "raw_kurskod": "LOGGK404040",
+    "canonical_kurskod": "LOGGK404040",
+    "canonical_kurskoder": [
+      "LOGGK404040"
+    ],
+    "kursbenamning": "IK TOS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "EBG",
+    "ort": "LANDVETTER",
+    "vecka": "708",
+    "startdatum": "2027-02-23",
+    "slutdatum": "2027-02-28",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-11-29",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-11-29",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
+  },
+  {
+    "session_id": "SES-2027-fd48e6a51fbbcc47",
+    "installd": false,
+    "import_keys": [
+      "fd48e6a51fbbcc478a5d7ca0c902fbf02c496e3e0f194ec101124f1f4be19354"
+    ],
+    "raw_kurskod": "UND525SFS47",
+    "canonical_kurskod": "UNDGK311SF11",
+    "canonical_kurskoder": [
+      "UNDGK311SF11"
+    ],
+    "kursbenamning": "Instruktörskurs Skyddsvakt",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "HAG",
+    "ort": "HALMSTAD",
+    "vecka": "709",
+    "startdatum": "2027-03-01",
+    "slutdatum": "2027-03-05",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-11",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-11",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-aeed9f28f1cc5a1a",
+    "installd": false,
+    "import_keys": [
+      "aeed9f28f1cc5a1a476039c2a30347583558ee20ffccd7ed9b0f53c79a9785fe"
+    ],
+    "raw_kurskod": "MAHGK9090001",
+    "canonical_kurskod": "MAHGK9090001",
+    "canonical_kurskoder": [
+      "MAHGK9090001"
+    ],
+    "kursbenamning": "Instruktörskurs 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "ÖVG",
+    "ort": "VILLINGSBERG",
+    "vecka": "706-707",
+    "startdatum": "2027-02-08",
+    "slutdatum": "2027-02-18",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-11-15",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-11-15",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-5ff3489c3b5f7ac1",
+    "installd": false,
+    "import_keys": [
+      "5ff3489c3b5f7ac184dd7e099352ad61222c3a31aa45c08d08afacb3c379ef59"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "IK FIK MRPAS"
+    ],
+    "kursbenamning": "Instruktörskurs FIK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "MRV J7",
+    "ort": "KVARN",
+    "vecka": "713-714",
+    "startdatum": "2027-04-03",
+    "slutdatum": "2027-04-03",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-20",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-02-20",
+    "ovrigt": "(PREL)",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-a8181e1fdb6a4382",
+    "installd": false,
+    "import_keys": [
+      "a8181e1fdb6a438242db3837d45ac0a93b5bf56b7369877b23a26debd63cc1b3"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "IK FIK MRPAS"
+    ],
+    "kursbenamning": "Instruktörskurs FIK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR V",
+    "ansvarig_enhet": "MRV J7",
+    "ort": "KVARN",
+    "vecka": "736-737",
+    "startdatum": "2027-09-11",
+    "slutdatum": "2027-09-11",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-11",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-11",
+    "ovrigt": "(PREL)",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-580621479498848d",
+    "installd": false,
+    "import_keys": [
+      "580621479498848de759159cb10aeabfaec5033a90e76b15d23b82ed45bc1cae"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHGK8100030",
+    "canonical_kurskoder": [
+      "MAHGK8100030"
+    ],
+    "kursbenamning": "PC1 + PC2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-11-17",
+    "slutdatum": "2027-11-28",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-12",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-09-12",
+    "ovrigt": "Digital utbildning inför ca 24h",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-fa9238f3901aaa56",
+    "installd": false,
+    "import_keys": [
+      "fa9238f3901aaa56f4a9ce7057fb341d292189f887a113de78185b9e378c96d8"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHGK2011230",
+    "canonical_kurskoder": [
+      "MAHGK2011230",
+      "MAHFK2011181"
+    ],
+    "kursbenamning": "GC1 + GC2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-11-19",
+    "slutdatum": "2027-11-28",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-12",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-09-12",
+    "ovrigt": "Digital utbildning inför ca 24h",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-f28d0f18ec9f28f6",
+    "installd": false,
+    "import_keys": [
+      "f28d0f18ec9f28f6fc5a99498fe4cde4fc1905e728658b1e3aefdd1d38221e6f"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHGK2011230",
+    "canonical_kurskoder": [
+      "MAHGK2011230"
+    ],
+    "kursbenamning": "Gruppchefskurs 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "VNG",
+    "ort": "Härnösand",
+    "vecka": null,
+    "startdatum": "2027-11-29",
+    "slutdatum": "2027-12-08",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-29",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-09-29",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-870846d223745f29",
+    "installd": false,
+    "import_keys": [
+      "870846d223745f296354add387db3c9fbec4bf6c42d59c36d83ebbcec1f5be78"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHFK2011181",
+    "canonical_kurskoder": [
+      "MAHFK2011181"
+    ],
+    "kursbenamning": "Gruppchefskurs 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "VNG",
+    "ort": "Härnösand",
+    "vecka": null,
+    "startdatum": "2027-11-29",
+    "slutdatum": "2027-12-08",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-29",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-09-29",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-e08202818a01ee0e",
+    "installd": false,
+    "import_keys": [
+      "e08202818a01ee0e121626b719851aa6e8509261e1005e5761eb21dfe3b7abd5"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHGK2011222",
+    "canonical_kurskoder": [
+      "MAHGK2011222"
+    ],
+    "kursbenamning": "Plutonchefskurs 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "VNG",
+    "ort": "Härnösand",
+    "vecka": null,
+    "startdatum": "2027-11-29",
+    "slutdatum": "2027-12-08",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-29",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-09-29",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-053624d7d886a484",
+    "installd": false,
+    "import_keys": [
+      "053624d7d886a48438bfb2962d5c3d0527ffa3c144e4d1b94b9a6652478f47e9"
+    ],
+    "raw_kurskod": "MAHFK2011181",
+    "canonical_kurskod": "MAHFK2011181",
+    "canonical_kurskoder": [
+      "MAHFK2011181"
+    ],
+    "kursbenamning": "GC2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-02-09",
+    "slutdatum": "2027-07-04",
+    "datum_raw": null,
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "vecka": null,
+        "startdatum": "2027-02-09",
+        "slutdatum": "2027-02-09",
+        "datum_raw": null
+      },
+      {
+        "benamning": "Del 2",
+        "vecka": null,
+        "startdatum": "2027-06-28",
+        "slutdatum": "2027-07-04",
+        "datum_raw": null
+      }
+    ],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-08",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-08",
+    "ovrigt": "Uppstart av kurs, digitalt seminarium Fortsättningskurs",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-802796530090f5de",
+    "installd": false,
+    "import_keys": [
+      "802796530090f5deb5f7d087fa88af255e87f0a0b6c0bb39fa5503c0b3c1b2d7"
+    ],
+    "raw_kurskod": "MAHFK2011223",
+    "canonical_kurskod": "MAHFK2011223",
+    "canonical_kurskoder": [
+      "MAHFK2011223"
+    ],
+    "kursbenamning": "PC2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-09-13",
+    "slutdatum": "2027-09-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-13",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-13",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-0f10f5ff46bb713a",
+    "installd": false,
+    "import_keys": [
+      "0f10f5ff46bb713a85948a94a78f8d20d081eaed64ab2e0021288f5bfd47dc3f"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "MTR-B"
+    ],
+    "kursbenamning": "MTR-B",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-06-01",
+    "slutdatum": "2027-06-13",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-04-16",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-04-16",
+    "ovrigt": "Legitimerad personal, Enligt FömedC Kurskatalog",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-a4e7f65b740d1940",
+    "installd": false,
+    "import_keys": [
+      "a4e7f65b740d19402a47fd5735e60231bc105242951ba0ff1e0e4a6695f117db"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "kursbenamning": "FFU N8",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "VNG",
+    "ort": "Härnösand",
+    "vecka": null,
+    "startdatum": "2027-06-10",
+    "slutdatum": "2027-06-13",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-05-10",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-05-10",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-90dff3188d20f070",
+    "installd": false,
+    "import_keys": [
+      "90dff3188d20f07040e67e03447b53f440c5cb5185946fecae570fe707025404"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-02-11",
+    "slutdatum": "2027-02-14",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-15",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-15",
+    "ovrigt": "Enligt Fom-d, Godkänt syntest.",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-83d2252e9cae7ce9",
+    "installd": false,
+    "import_keys": [
+      "83d2252e9cae7ce9700fed0c573bc10620df2a59883d322ac047add3296e57a9"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-09-09",
+    "slutdatum": "2027-09-12",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-20",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-20",
+    "ovrigt": "Enligt Fom-d, Godkänt syntest.",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-312c4f57ef37a7a8",
+    "installd": false,
+    "import_keys": [
+      "312c4f57ef37a7a899179822a54d26e1077ba475e88a6bf28f1d64ec703048fa"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-11-11",
+    "slutdatum": "2027-11-14",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-29",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-10-29",
+    "ovrigt": "Enligt Fom-d, Godkänt syntest.",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-0d1e49623115167a",
+    "installd": false,
+    "import_keys": [
+      "0d1e49623115167a32a5bf8348cebd8572c3d103dc1a3f431d6160bcf52296e5"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "FK MRPAS"
+    ],
+    "kursbenamning": "FK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "VNG",
+    "ort": "Härnösand",
+    "vecka": null,
+    "startdatum": "2027-09-16",
+    "slutdatum": "2027-09-19",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-16",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-16",
+    "ovrigt": "UAV06A",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-64a0581820b9e9d0",
+    "installd": false,
+    "import_keys": [
+      "64a0581820b9e9d041feca26a87215a440a61b72d9efa4f8b35812c351bf9970"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "GK MRPAS"
+    ],
+    "kursbenamning": "GK MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-05-27",
+    "slutdatum": "2027-05-30",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-04-02",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-04-02",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-9059fb0fbd0dc98f",
+    "installd": false,
+    "import_keys": [
+      "9059fb0fbd0dc98ff0147310359e35e564904b7579fb60ec059f18396694fc85"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "HVT424L0000",
+    "canonical_kurskoder": [
+      "HVT424L0000"
+    ],
+    "kursbenamning": "GK Sensortaktik HV",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-10-20",
+    "slutdatum": "2027-10-24",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-20",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-20",
+    "ovrigt": "Enligt HvSS Kurskatalog",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-f64a419ffa91a6bc",
+    "installd": false,
+    "import_keys": [
+      "f64a419ffa91a6bc4ba465b30f527746e1714bed90a407fde96697b20cb3de28"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "kursbenamning": "GK Stab/LSS Mark",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-10-20",
+    "slutdatum": "2027-10-24",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-20",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-20",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-84f6d1363d6d9924",
+    "installd": false,
+    "import_keys": [
+      "84f6d1363d6d9924e77fb7bbbc59a3de620c71b64d7a794f990058280a781724"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "FLI MRPAS"
+    ],
+    "kursbenamning": "FLI MRPAS",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-11-11",
+    "slutdatum": "2027-11-14",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-29",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-10-29",
+    "ovrigt": "Fom-d, Krav: 15 h flygerfarenhet (operativt) på UAV -06. IK1 och IK2.",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-d2a7425e209941f6",
+    "installd": false,
+    "import_keys": [
+      "d2a7425e209941f616d4d7447ba8d8988101cce4268388f5306125c311d9638e"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHFK2011553",
+    "canonical_kurskoder": [
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "IK 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "FJG",
+    "ort": "Östersund",
+    "vecka": null,
+    "startdatum": "2027-02-17",
+    "slutdatum": "2027-03-21",
+    "datum_raw": null,
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "vecka": null,
+        "startdatum": "2027-02-17",
+        "slutdatum": "2027-02-21",
+        "datum_raw": null
+      },
+      {
+        "benamning": "Del 2",
+        "vecka": null,
+        "startdatum": "2027-03-17",
+        "slutdatum": "2027-03-21",
+        "datum_raw": null
+      }
+    ],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-08",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-08",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-e1525a94421896dc",
+    "installd": false,
+    "import_keys": [
+      "e1525a94421896dc23c5893de9a9aa010cdefe5e8c21d0b73934cc9ff4474e7b"
+    ],
+    "raw_kurskod": "MAHFK2011553",
+    "canonical_kurskod": "MAHFK2011553",
+    "canonical_kurskoder": [
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "IK 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "LJG",
+    "ort": "Kiruna alt Grubbnäsudden",
+    "vecka": null,
+    "startdatum": "2027-11-15",
+    "slutdatum": "2027-11-24",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-04",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-10-04",
+    "ovrigt": "Genomförd Instruktörskurs 1. Godkänt kompetensprov AK alternativt pistol",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-61adbd35a1d13cdd",
+    "installd": false,
+    "import_keys": [
+      "61adbd35a1d13cddefdbc579745f5d07a1ffb4c70dd8933f290552d82eb60664"
+    ],
+    "raw_kurskod": "HV423F1000",
+    "canonical_kurskod": "HVT423F1000",
+    "canonical_kurskoder": [
+      "HVT423F1000"
+    ],
+    "kursbenamning": "GKÖLAK",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "LJG",
+    "ort": "Kiruna alt Grubbnäsudden",
+    "vecka": null,
+    "startdatum": "2027-11-15",
+    "slutdatum": "2027-11-22",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-04",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-10-04",
+    "ovrigt": "Genomfört brukarutbildning Automatkarbin lägst Basnivå med godkänt resultat. • Genomfört IK1 • Alternativt • Genomfört kurs GBU eller liknande, med godkänt resultat. • Genomfört digital Skjututbildning Grunder samt digital Skjututbildning - Pedagogik för instruktörer på FM Lärportal / Its Learning.",
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
+  },
+  {
+    "session_id": "SES-2027-8d6aaa8ab83108ee",
+    "installd": false,
+    "import_keys": [
+      "8d6aaa8ab83108eea6826129333ac654d07360d43e31732341bee816a9c2aec8"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "MAHGK9090001",
+    "canonical_kurskoder": [
+      "MAHGK9090001"
+    ],
+    "kursbenamning": "Instruktörskurs 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "VNG",
+    "ort": "Härnösand",
+    "vecka": null,
+    "startdatum": "2027-03-01",
+    "slutdatum": "2027-03-07",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-01",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-02-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-50ad715a30019ec7",
+    "installd": false,
+    "import_keys": [
+      "50ad715a30019ec7493e9b08d6b6d45d605ccf851ddbc62d10b3a7ab72ff06d7"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "",
+    "canonical_kurskoder": [],
+    "olosta_kurskoder": [
+      "IK MONOT/IRV"
+    ],
+    "kursbenamning": "IK MONOT/IRV",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-02-05",
+    "slutdatum": "2027-02-07",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-08",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-08",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-e0c34c21b405822e",
+    "installd": false,
+    "import_keys": [
+      "e0c34c21b405822e685d0fd03963832758a6a78358b252dfed52094cea038e01"
+    ],
+    "raw_kurskod": "HVT423F1000",
+    "canonical_kurskod": "HVT423F1000",
+    "canonical_kurskoder": [
+      "HVT423F1000"
+    ],
+    "kursbenamning": "GK ÖLAK",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-03-15",
+    "slutdatum": "2027-03-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-01-08",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-01-08",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-8fae0f956e86377f",
+    "installd": false,
+    "import_keys": [
+      "8fae0f956e86377fcffe4842a421c3deb63857e5d064bd5c37626f60ca33dd72"
+    ],
+    "raw_kurskod": "MAHFÖ2111555",
+    "canonical_kurskod": "MAHFÖ2111555",
+    "canonical_kurskoder": [
+      "MAHFÖ2111555"
+    ],
+    "kursbenamning": "IK KSP",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-03-19",
+    "slutdatum": "2027-03-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": null,
+    "ansokningsstatus": "unknown",
+    "ansokan_raw": null,
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-8df968eb7699085e",
+    "installd": false,
+    "import_keys": [
+      "8df968eb7699085e7c956166f3c07a28c574dbd979ea8e4ae9039fcf3d338b11"
+    ],
+    "raw_kurskod": "MAHFÖ2111556",
+    "canonical_kurskod": "MAHFÖ2111556",
+    "canonical_kurskoder": [
+      "MAHFÖ2111556"
+    ],
+    "kursbenamning": "IK GRG",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-03-19",
+    "slutdatum": "2027-03-21",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": null,
+    "ansokningsstatus": "unknown",
+    "ansokan_raw": null,
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-e65cf1f0ed96b2d7",
+    "installd": false,
+    "import_keys": [
+      "e65cf1f0ed96b2d79f8ac657784eb00ae8ac9ff95a3f449ba12828afa71f53bd"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "IKTMM",
+    "canonical_kurskoder": [
+      "IKTMM"
+    ],
+    "kursbenamning": "IK TMM",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-04-24",
+    "slutdatum": "2027-04-25",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-19",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-03-19",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-368103747ab0d7ae",
+    "installd": false,
+    "import_keys": [
+      "368103747ab0d7ae5d1141bd4728407fc27bf6e90ef43ace3268e2d5f981f12c"
+    ],
+    "raw_kurskod": null,
+    "canonical_kurskod": "UNDGK311SF11",
+    "canonical_kurskoder": [
+      "UNDGK311SF11"
+    ],
+    "kursbenamning": "IK Skyddsvakt",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-10-27",
+    "slutdatum": "2027-10-31",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-09-17",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-09-17",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-758a9c2c2fdd228c",
+    "installd": false,
+    "import_keys": [
+      "758a9c2c2fdd228c248c0940ebe9fa1342ebec168fe3bc05917b9e88e442b988"
+    ],
+    "raw_kurskod": "MAHGK9090001",
+    "canonical_kurskod": "MAHGK9090001",
+    "canonical_kurskoder": [
+      "MAHGK9090001"
+    ],
+    "kursbenamning": "IK 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-08-31",
+    "slutdatum": "2027-10-17",
+    "datum_raw": null,
+    "delar": [
+      {
+        "benamning": "Del1",
+        "vecka": null,
+        "startdatum": "2027-08-31",
+        "slutdatum": "2027-08-31",
+        "datum_raw": null
+      },
+      {
+        "benamning": "Del2",
+        "vecka": null,
+        "startdatum": "2027-10-11",
+        "slutdatum": "2027-10-17",
+        "datum_raw": null
+      }
+    ],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-06",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-06",
+    "ovrigt": "Uppstart av kurs, digitalt seminarium",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-1e846b66e50f6c86",
+    "installd": false,
+    "import_keys": [
+      "1e846b66e50f6c869a57e3930128e9a3c3292ffa33fd0342a6d970275d6b2b8a"
+    ],
+    "raw_kurskod": "MAHFK2011553",
+    "canonical_kurskod": "MAHFK2011553",
+    "canonical_kurskoder": [
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "IK 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "NBG",
+    "ort": "Boden",
+    "vecka": null,
+    "startdatum": "2027-08-31",
+    "slutdatum": "2027-10-17",
+    "datum_raw": null,
+    "delar": [
+      {
+        "benamning": "Del1",
+        "vecka": null,
+        "startdatum": "2027-08-31",
+        "slutdatum": "2027-08-31",
+        "datum_raw": null
+      },
+      {
+        "benamning": "Del2",
+        "vecka": null,
+        "startdatum": "2027-10-11",
+        "slutdatum": "2027-10-17",
+        "datum_raw": null
+      }
+    ],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-08-06",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-08-06",
+    "ovrigt": "Uppstart av kurs, digitalt seminarium",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-7aa7362dbb5b7f49",
+    "installd": false,
+    "import_keys": [
+      "7aa7362dbb5b7f4955353a47f8b0c7d89e5126835f12db5e76cb8818ea0c6090"
+    ],
+    "raw_kurskod": "MAHFK2011553",
+    "canonical_kurskod": "MAHFK2011553",
+    "canonical_kurskoder": [
+      "MAHFK2011553"
+    ],
+    "kursbenamning": "IK 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "MR N",
+    "ansvarig_enhet": "VBG",
+    "ort": "Umeå",
+    "vecka": null,
+    "startdatum": "2027-11-15",
+    "slutdatum": "2027-11-24",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-10-08",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-10-08",
+    "ovrigt": "TU lös am, grupp",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-991af23cdced153f",
+    "installd": false,
+    "import_keys": [
+      "991af23cdced153f17ca3c9340def63a354e3a76cf6dfc593dc5b1c1180e7a79"
+    ],
+    "raw_kurskod": "FMUS423A303",
+    "canonical_kurskod": "FMUS423A303",
+    "canonical_kurskoder": [
+      "FMUS423A303"
+    ],
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 3",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Nässjö & Halmstad",
+    "vecka": "706-\n741",
+    "startdatum": "2027-02-12",
+    "slutdatum": "2027-10-17",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-03-31",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-03-31",
+    "ovrigt": "två kurstillfällen",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-1c1b40263f62e61b",
+    "installd": false,
+    "import_keys": [
+      "1c1b40263f62e61bb567b6133798dddbb47fbea3ddc8a1c737b7966b5a57eac0"
+    ],
+    "raw_kurskod": "FMUS425A713",
+    "canonical_kurskod": "FMUS425A713",
+    "canonical_kurskoder": [
+      "FMUS425A713"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Lyra",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Sollentuna",
+    "vecka": "704",
+    "startdatum": "2027-01-25",
+    "slutdatum": "2027-01-25",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-01",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-12-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-2e7ca4bcfa81ee6b",
+    "installd": false,
+    "import_keys": [
+      "2e7ca4bcfa81ee6b356cde97c566b2162d18ccbcd3683a0c0911a28e841f046a"
+    ],
+    "raw_kurskod": "FMUS425A704",
+    "canonical_kurskod": "FMUS425A704",
+    "canonical_kurskoder": [
+      "FMUS425A704"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Marschtrumma",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Sollentuna",
+    "vecka": "704",
+    "startdatum": "2027-01-25",
+    "slutdatum": "2027-01-25",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "MRN + HvMK Guldsmedhyttan",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-01",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-12-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-996ef4347c0a1e30",
+    "installd": false,
+    "import_keys": [
+      "996ef4347c0a1e303927b8bd65b7e3c82d15a66ef1c0a007b5d19f91799dd494"
+    ],
+    "raw_kurskod": "FMUS425A704",
+    "canonical_kurskod": "FMUS425A704",
+    "canonical_kurskoder": [
+      "FMUS425A704"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Marschtrumma",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Sollentuna",
+    "vecka": "704",
+    "startdatum": "2027-01-26",
+    "slutdatum": "2027-01-26",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "MRM",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-01",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-12-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-940e1b62892c11a4",
+    "installd": false,
+    "import_keys": [
+      "940e1b62892c11a46d5653bede198dc998d25eef97887f2a20dd2dc748263f7d"
+    ],
+    "raw_kurskod": "FMUS425A704",
+    "canonical_kurskod": "FMUS425A704",
+    "canonical_kurskoder": [
+      "FMUS425A704"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Marschtrumma",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Sollentuna",
+    "vecka": "704",
+    "startdatum": "2027-01-27",
+    "slutdatum": "2027-01-27",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "MRV",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-01",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-12-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-287dded31fa7a094",
+    "installd": false,
+    "import_keys": [
+      "287dded31fa7a094ca73b95b6199121932643c2191b2c2973722cd027831923c"
+    ],
+    "raw_kurskod": "FMUS425A704",
+    "canonical_kurskod": "FMUS425A704",
+    "canonical_kurskoder": [
+      "FMUS425A704"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Marschtrumma",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Sollentuna",
+    "vecka": "704",
+    "startdatum": "2027-01-28",
+    "slutdatum": "2027-01-28",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "MRS-syd",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-01",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-12-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-41d76889a07bba96",
+    "installd": false,
+    "import_keys": [
+      "41d76889a07bba9673a668f9c96f9011a5943e78b35bfbb29abab2f9d77400ef"
+    ],
+    "raw_kurskod": "FMUS425A704",
+    "canonical_kurskod": "FMUS425A704",
+    "canonical_kurskoder": [
+      "FMUS425A704"
+    ],
+    "kursbenamning": "Hv Musik Staminstrument Marschtrumma",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Sollentuna",
+    "vecka": "704",
+    "startdatum": "2027-01-29",
+    "slutdatum": "2027-01-29",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": "MRS-norr",
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2026-12-01",
+    "ansokningsstatus": "passed",
+    "ansokan_raw": "2026-12-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-4fc20fc289b1ca83",
+    "installd": false,
+    "import_keys": [
+      "4fc20fc289b1ca833e8fda70c45aba39a447d294dc6b15b3a4defd7ba7ec6253"
+    ],
+    "raw_kurskod": "FMUS423A201",
+    "canonical_kurskod": "FMUS423A201",
+    "canonical_kurskoder": [
+      "FMUS423A201"
+    ],
+    "kursbenamning": "Hv Musik Dirigent Grund",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Malmö",
+    "vecka": "736-\n816",
+    "startdatum": "2027-09-06",
+    "slutdatum": "2028-04-23",
+    "datum_raw": "Sep 2027 – Apr 2028",
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-31",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-03-31",
+    "ovrigt": "Fyra kurstillfällen",
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
+  },
+  {
+    "session_id": "SES-2027-1b05d3a0a31abff4",
+    "installd": false,
+    "import_keys": [
+      "1b05d3a0a31abff4ea6b58e76c0c3c66865db4b3b343ed30fbeeca8230232efd"
+    ],
+    "raw_kurskod": "FMUS523A202",
+    "canonical_kurskod": "FMUS523A202",
+    "canonical_kurskoder": [
+      "FMUS523A202"
+    ],
+    "kursbenamning": "Hv Musik Dirigent Fortsättning",
+    "del_av_kurs": null,
+    "ar": 2026,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Varierande",
+    "vecka": "638-\n816",
+    "startdatum": "2026-09-14",
+    "slutdatum": "2028-04-23",
+    "datum_raw": "Sep 2026 – Apr 2028",
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": null,
+    "ansokningsstatus": "unknown",
+    "ansokan_raw": "Anmälan ej möjlig",
+    "ovrigt": "Pågår. Åtta kurstillfällen",
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
+  },
+  {
+    "session_id": "SES-2027-3cb8016648527a9f",
+    "installd": false,
+    "import_keys": [
+      "3cb8016648527a9fd44309ddaeff2e835bd2abb3be713f3895de8e3a37fdecaf"
+    ],
+    "raw_kurskod": "FMUS 623A203",
+    "canonical_kurskod": "FMUS623A203",
+    "canonical_kurskoder": [
+      "FMUS623A203"
+    ],
+    "kursbenamning": "Hv Musik HDU Högre dirigentutbildning",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarmusiken",
+    "ort": "Varierande",
+    "vecka": "741-\n814",
+    "startdatum": "2027-10-15",
+    "slutdatum": "2028-04-08",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-31",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-03-31",
+    "ovrigt": "Fyra kurstillfällen",
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
+  },
+  {
+    "session_id": "SES-2027-baf2502ab5c372e7",
+    "installd": false,
+    "import_keys": [
+      "baf2502ab5c372e7485a0662eb43b3bddd6b72f61e347aae46395dbf0d1a27f7"
+    ],
+    "raw_kurskod": "FMUS425A75X",
+    "canonical_kurskod": "FMUS425A75X",
+    "canonical_kurskoder": [
+      "FMUS425A75X"
+    ],
+    "kursbenamning": "Hv Musik Instrumentalkurs Högre",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "Lunnevad",
+    "vecka": "830-\n804",
+    "startdatum": "2027-07-26",
+    "slutdatum": "2028-01-30",
+    "datum_raw": "Augusti 2027",
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-31",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-03-31",
+    "ovrigt": "Fyra kurstillfällen",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-62e718f4398c23cd",
+    "installd": false,
+    "import_keys": [
+      "62e718f4398c23cd54ca7e10d6badb8312d78b342fcf3a6b2d8164b8c3ff390b"
+    ],
+    "raw_kurskod": "FMUS423A301",
+    "canonical_kurskod": "FMUS423A301",
+    "canonical_kurskoder": [
+      "FMUS423A301"
+    ],
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 1",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "ESO",
+    "vecka": "ESO",
+    "startdatum": null,
+    "slutdatum": null,
+    "datum_raw": "ESO Nov 2027",
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-31",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-03-31",
+    "ovrigt": "Veckoslut",
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
+  },
+  {
+    "session_id": "SES-2027-981b696ac8e0e7a2",
+    "installd": false,
+    "import_keys": [
+      "981b696ac8e0e7a2509e4dd45f0110348d34ddb53bac95f9dc3a46ccd4548aab"
+    ],
+    "raw_kurskod": "FMUS423A302",
+    "canonical_kurskod": "FMUS423A302",
+    "canonical_kurskoder": [
+      "FMUS423A302"
+    ],
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 2",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "ESO",
+    "vecka": "ESO",
+    "startdatum": null,
+    "slutdatum": null,
+    "datum_raw": "ESO Nov 2027",
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-03-31",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-03-31",
+    "ovrigt": "Veckoslut",
+    "kontakt_epost": null,
+    "needs_human_review": false,
+    "review_note": null
+  },
+  {
+    "session_id": "SES-2027-c5fcef19db34258a",
+    "installd": false,
+    "import_keys": [
+      "c5fcef19db34258a1658539808c410258429c123bf6ca031cc10c33e52345bb6"
+    ],
+    "raw_kurskod": "FMUS423A501",
+    "canonical_kurskod": "FMUS423A501",
+    "canonical_kurskoder": [
+      "FMUS423A501"
+    ],
+    "kursbenamning": "Hv Musik Blåsorkesterkurs",
+    "del_av_kurs": null,
+    "ar": 2027,
+    "region": "Hemvärnsmusik",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "ort": "ESO",
+    "vecka": "731",
+    "startdatum": "2027-08-02",
+    "slutdatum": "2027-08-07",
+    "datum_raw": null,
+    "delar": [],
+    "malgrupp": null,
+    "kallor": [
+      "SK Hv Gemensam kurskatalog_2027.pdf"
+    ],
+    "sista_ansokningsdag": "2027-02-01",
+    "ansokningsstatus": "open",
+    "ansokan_raw": "2027-02-01",
+    "ovrigt": null,
+    "kontakt_epost": null,
+    "needs_human_review": true,
+    "review_note": "En eller flera källkoder behöver granskas. Ingen säker koppling till kursregistret."
   }
 ]

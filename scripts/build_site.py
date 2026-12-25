@@ -2,6 +2,7 @@ import argparse
 import shutil
 from pathlib import Path
 
+from .audiences import audience_codes
 from .catalog import COURSES, DATA, SESSIONS, course_codes, read_records, write_json
 from .models import Course, Session
 from .session_links import SessionLinks
@@ -57,6 +58,7 @@ def public_catalog(courses, sessions):
         public_courses.append(row)
     public_sessions = []
     links = SessionLinks(courses)
+    by_code = {c["canonical_kurskod"]: c for c in public_courses}
     for session in sessions:
         codes = session.canonical_kurskoder
         if session.olosta_kurskoder:
@@ -67,6 +69,19 @@ def public_catalog(courses, sessions):
         row = session.model_dump(include=SESSION_FIELDS)
         row.update(part_bounds(session.delar))
         row["canonical_kurskoder"] = [code for code in codes if code in active]
+        if session.malgrupp and len(codes) == 1 and codes[0] in active:
+            # Resolve the source's audience mapping against live codes, including promoted aliases.
+            variants = {}
+            for printed, label in audience_codes(session.raw_kurskod).items():
+                linked, _ = links.split([printed])
+                if linked and linked[0] in active:
+                    variants[linked[0]] = label
+            code = codes[0]
+            if variants.pop(code, None) == session.malgrupp and variants:
+                row["malgruppsalternativ"] = variants
+                course = by_code[code]
+                course["malgrupp"] = session.malgrupp
+                course.setdefault("malgruppsalternativ", {}).update(variants)
         if combined:
             row["kombinerad_kurskod"] = combined
         row["delar"] = [part.model_dump(exclude={"datum_raw"}) for part in session.delar]

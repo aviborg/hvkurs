@@ -15,7 +15,7 @@ from scripts.models import Course, Session
 from scripts.review_extract import Records, Suggestion, MergeText, advise
 from scripts.uploads import UploadReview
 from scripts.review_server import Handler, export
-from scripts.import_sessions import link_courses
+from scripts.session_matching import link_courses
 
 
 def course(code="MAHGK9090001"):
@@ -178,7 +178,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(item["candidate"]["kursbenamning"], "Förarutbildning")
 
     def test_ambiguous_parts_stay_separate(self):
-        from scripts.import_sessions import combine_parts
+        from scripts.session_parts import combine_parts
         rows = self.multipart_rows()
         for batch in (rows[:2], rows + rows, rows[1:] + [rows[1]]):
             self.assertEqual(combine_parts(batch), batch)
@@ -187,6 +187,39 @@ class TestUploads(unittest.TestCase):
         rows[2].sista_ansokningsdag = None
         rows[0].ovrigt = None
         self.assertEqual(combine_parts(rows), rows)
+
+    def test_keep_existing_records_identity_without_replacing_content(self):
+        reviewed = course()
+        reviewed.syfte = "Ursprungligt mål."
+        self.upload(1, [reviewed])
+        self.decide()
+        saved = self.review.base()["courses"]
+        incoming = course("MAHGK9090002")
+        incoming.syfte = "Nytt mål."
+        digest = self.upload(2, [incoming])
+        item, = self.review.state()["package"]["items"]
+        with self.assertRaises(ValueError):
+            self.change("save", id=item["id"], decision=dict(action="keep", target=""))
+        self.change("save", id=item["id"], decision=dict(action="keep", target=reviewed.canonical_kurskod))
+        self.change("finish")
+        self.assertEqual(self.review.base()["courses"], saved)
+        self.change("reopen", sha256=digest)
+        item, = self.review.state()["package"]["items"]
+        self.assertEqual(item["decision"]["action"], "keep")
+        self.change("finish")
+        self.assertEqual(self.review.base()["courses"], saved)
+
+    def test_accepting_corrected_dates_updates_year(self):
+        row = session()
+        row.ar, row.vecka = 2025, "643"
+        row.startdatum, row.slutdatum = "2025-10-22", "2025-10-25"
+        row.sista_ansokningsdag = "2026-07-05"
+        self.upload(1, sessions=[row])
+        item, = self.review.state()["package"]["items"]
+        candidate = dict(item["candidate"], **item["suggested_dates"])
+        self.change("save", id=item["id"], decision=dict(action="accept", row=candidate, marks=[]))
+        self.change("finish")
+        self.assertEqual(self.review.base()["sessions"][0]["ar"], 2026)
 
     def test_primary_code_correction_survives_reopening(self):
         old, new = "MAHGK9090001", "MAHGK9090002"
@@ -304,7 +337,7 @@ class TestUploads(unittest.TestCase):
             event.kursbenamning = "Instruktörskurs 1 + 2"
             event.startdatum = f"2027-{month}-14"
             events.append(event)
-        with patch("scripts.import_sessions.combined_aliases", return_value={}):
+        with patch("scripts.session_matching.combined_aliases", return_value={}):
             digest = self.upload(3, sessions=events)
             state = self.review.state()
             self.assertFalse(state["package"]["items"][0].get("alias_pairs"))

@@ -2,6 +2,7 @@
 import re
 from collections import defaultdict
 
+from .audiences import audience_codes
 from .catalog import course_codes, normalize_code
 from .models import Course
 
@@ -11,6 +12,7 @@ Skriv vanliga ord i kursnamn med svensk meningsversalisering. Bevara däremot
 förkortningar, egennamn och beteckningar med källans stora och små bokstäver.
 Ett namn kan bestå helt av en förkortning och en beteckning, t.ex. FFU N8.
 Gör inte om en sådan förkortning till ett ord med bara stor begynnelsebokstav.
+Behåll också bindestreck och versaler i sammansatta förkortningar som GU-F.
 Efter GK, FK och IK kan även en förkortning med fyra bokstäver och vokaler
 stå i versaler. Behåll källans versaler också när ett delnummer följer.
 """
@@ -53,13 +55,18 @@ def schedule_courses(courses, sessions):
     known = {key for course in courses for key in
              (course.canonical_kurskod, *course.alternativa_kurskoder)}
     grouped = defaultdict(list)
+    audiences = {}
     for row in sessions:
         codes = row["canonical_kurskoder"] + row.get("olosta_kurskoder", [])
         if len(codes) != 1:
             continue
         code = normalize_code(codes[0])
+        audience = audience_codes(row.get("raw_kurskod")).get(code)
+        if audience and audience == row.get("malgrupp"):
+            audiences[code] = audience
         # Older printed identifiers can have eleven characters.
-        if code in known or not re.fullmatch(r"[A-ZÅÄÖ]{3}[A-ZÅÄÖ0-9]{8,9}", code) or not any(c.isdigit() for c in code):
+        if code in known or (code not in audiences and (
+                not re.fullmatch(r"[A-ZÅÄÖ]{3}[A-ZÅÄÖ0-9]{8,9}", code) or not any(c.isdigit() for c in code))):
             continue
         name = row["kursbenamning"].strip()
         short = re.fullmatch(r"(.+?)\s+\(([^()]+)\)", name)
@@ -74,11 +81,12 @@ def schedule_courses(courses, sessions):
     additions = []
     for code, candidates in grouped.items():
         name, _, _ = max(candidates, key=lambda x: (bool(x[1]), len(x[0])))
-        if matching_titles(name, courses + additions):
+        if code not in audiences and matching_titles(name, courses + additions):
             continue
         additions.append(Course(
             canonical_kurskod=code, kursbenamning=course_title(name), kursgrupp="Övrigt",
-            har_kursplan=False, raw_kurskoder=sorted({raw for _, raw, _ in candidates if raw}),
+            har_kursplan=False, raw_kurskoder=[code] if code in audiences else sorted({raw for _, raw, _ in candidates if raw}),
+            befattningstaggar=[audiences[code]] if code in audiences else [],
             kallor=sorted({source for _, _, files in candidates for source in files}),
         ))
     return additions
@@ -103,14 +111,49 @@ def title_key(name):
     return expanded(name)
 
 
+def name_key(name):
+    # Keep separate numeric levels distinct from a single multi-digit level.
+    text = re.sub(r"(?<=\d)[\W_]+(?=\d)", " och ", title_key(name))
+    return re.sub(r"[\W_]", "", text)
+
+
+def title_score(name, full):
+    """Rank schedule labels without dropping level or specialist qualifiers."""
+    key, other = name_key(name), name_key(full)
+    if not key or not other:
+        return 0
+    if key == other:
+        return 4
+    aliases = re.findall(r"\(([^()]+)\)|,\s*([^,]+)$", full)
+    if any(key == name_key(a or b) and len(key) >= 3 for a, b in aliases):
+        return 3
+    stem = re.sub(r"\s*\([^()]*\)\s*$", "", full)
+    if key == name_key(stem) and not re.search(r"\d", full[len(stem):]):
+        return 3
+    if re.match(r"^gk\s+", name, re.I) and name_key(name[3:]) == name_key(stem):
+        return 2
+    left = re.findall(r"\w+", title_key(name))
+    right = re.findall(r"\w+", title_key(stem))
+    if re.findall(r"\d+", key) != re.findall(r"\d+", other):
+        return 0
+    if len(left) >= 2 and len(right) >= len(left) and len(key) >= 8:
+        if right[:len(left)] == left and not set(right[len(left):]) & {"bas", "avancerad", "tillägg"}:
+            return 2
+        if len(left) == len(right) and left[:-2] == right[:-2] and len(left[-1]) >= 4:
+            if left[-2].removesuffix("t") == right[-2] and right[-1].startswith(left[-1]):
+                return 1
+    return 0
+
+
 def matching_titles(name, courses):
     full = " ".join(name.casefold().split())
     exact = {c.canonical_kurskod for c in courses if c.canonical_kurskod
              and " ".join(c.kursbenamning.casefold().split()) == full}
     if exact:
         return exact
-    key = title_key(name)
-    return {c.canonical_kurskod for c in courses if c.canonical_kurskod and title_key(c.kursbenamning) == key}
+    ranked = [(title_score(name, c.kursbenamning), c.canonical_kurskod) for c in courses if c.canonical_kurskod]
+    best = max((score for score, _ in ranked), default=0)
+    return {code for score, code in ranked if score == best and score >= 3}
 
 
 LEVELS = re.compile(r"(.+?)\s*(\d{1,2})\s*(?:\+|och|&)\s*(\d{1,2})", re.I)
@@ -152,13 +195,15 @@ def course_title(name, preferred=None):
         name = printed_abbreviation(preferred, name)
     if designation := course_designation(name):
         return designation
+    name = re.sub(r"^(gk|ik|fk)\b", lambda m: m[0].upper(), name, flags=re.I)
+    name = re.sub(r"\b[A-ZÅÄÖ]{2,3}-[a-zåäö]\b", lambda m: m[0].upper(), name)
     heading = re.sub(r"\([^()]*\)", "", name).strip()
     if not heading.isupper():
         return name
 
     def word(match):
         token = match[0]
-        if token.startswith("(") or any(c.isdigit() for c in token):
+        if token.startswith("(") or "-" in token or any(c.isdigit() for c in token):
             return token
         if token in {"HV", "HVSS"}:
             return {"HV": "Hv", "HVSS": "HvSS"}[token]
@@ -166,7 +211,7 @@ def course_title(name, preferred=None):
             return token
         return token.capitalize() if match.start() == 0 else token.lower()
 
-    return re.sub(r"\([^()]*\)|\w+", word, name)
+    return re.sub(r"\([^()]*\)|\b[A-ZÅÄÖ]{2,4}-[A-ZÅÄÖ]{1,4}\b|\w+", word, name)
 
 
 class SessionLinks:

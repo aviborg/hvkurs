@@ -3,7 +3,7 @@ from copy import deepcopy
 
 from scripts.build_site import public_catalog
 from scripts.catalog import course_codes
-from scripts.import_sessions import link_courses, propose_sessions
+from scripts.session_matching import link_courses
 from scripts.models import Course, Session
 from scripts.review import apply_decisions, build_proposals, normalize_decision
 from scripts.validate import check_catalog
@@ -26,10 +26,11 @@ class CombinedCoursesTest(unittest.TestCase):
     def test_numbered_session_aliases_follow_markers_not_pdf_order(self):
         courses = [syllabus("MAHGK9090001", "Ledarskap 1"), syllabus("MAHFK2011553", "Ledarskap 2")]
         row = event("ÄMPFK726V111\nÄMPGK726V110")
-        sessions, report = propose_sessions([], [row], courses)
-        self.assertEqual(report["aliases"], {"ÄMPGK726V110":"MAHGK9090001", "ÄMPFK726V111":"MAHFK2011553"})
-        self.assertEqual(sessions[0].canonical_kurskoder, ["MAHFK2011553", "MAHGK9090001"])
-        self.assertEqual(sessions[0].raw_kurskod, row.raw_kurskod)
+        original = row.raw_kurskod
+        aliases = link_courses(row, courses)
+        self.assertEqual(aliases, {"ÄMPGK726V110":"MAHGK9090001", "ÄMPFK726V111":"MAHFK2011553"})
+        self.assertEqual(row.canonical_kurskoder, ["MAHFK2011553", "MAHGK9090001"])
+        self.assertEqual(row.raw_kurskod, original)
         self.assertFalse(any(c.alternativa_kurskoder for c in courses))
         courses[0].alternativa_kurskoder = ["ÄMPGK726V110"]
         self.assertEqual(link_courses(row, courses), {"ÄMPFK726V111":"MAHFK2011553"})

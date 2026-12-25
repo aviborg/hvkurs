@@ -3,7 +3,7 @@ function courseChoices() {
   const choices = new Map();
   for (const course of state.catalog.courses) choices.set(course.canonical_kurskod, course.kursbenamning);
   for (const item of state.package.items) {
-    if (item.kind !== "courses" || item.decision?.action === "reject") continue;
+    if (item.kind !== "courses" || ["reject","keep"].includes(item.decision?.action)) continue;
     const c = item.decision?.row || item.candidate;
     const promote = item.decision?.action==="accept" && item.decision.promote;
     if(promote) choices.delete(item.decision.target);
@@ -23,7 +23,7 @@ function sessionCodes(row) {
   return [...row.canonical_kurskoder,...(row.olosta_kurskoder || [])];
 }
 
-function sessionLinkEditor(row, choices) {
+function sessionLinkEditor(row, choices, audience) {
   const box=el("div",undefined,"references session-links");
   const labels=new Map();
   const names=new Map();
@@ -53,6 +53,8 @@ function sessionLinkEditor(row, choices) {
     const waiting=codes.filter(code=>!choices.has(code));
     note.classList.toggle("waiting",!!waiting.length && !combinedCode);
     if(!validCodes(codes)) note.textContent="Ange olika kurskoder på båda sidor om |.";
+    else if(audience && codes.length===1 && waiting[0]===audience.code)
+      note.textContent="Ny kurs för målgruppen · "+row.malgrupp+". Skapas när granskningen slutförs.";
     else if(combinedCode) note.textContent="Kombinerad kurs · "+choices.get(combinedCode);
     else if(codes.length===1 && /^[A-ZÅÄÖ]{3}[A-ZÅÄÖ0-9]{8,9}$/.test(waiting[0]||"") && /\d/.test(waiting[0]))
       note.textContent="Ny kurs utan kursplan · "+waiting[0]+". Skapas när granskningen slutförs om kursnamnet inte redan finns.";
@@ -104,7 +106,7 @@ function sessionLinkEditor(row, choices) {
 }
 
 function partsSummary(parts) {
-  return parts.map((p,i)=>[p.benamning||"Del "+(i+1),p.vecka && "v. "+p.vecka,
+  return parts.map((p,i)=>[p.benamning||"Del "+(i+1),p.dagar && p.dagar+" dagar",p.vecka && "v. "+p.vecka,
     [p.startdatum,p.slutdatum].filter(Boolean).join(" – "),p.datum_raw].filter(Boolean).join(" · ")).join("\n");
 }
 
@@ -116,11 +118,12 @@ function partsEditor(parts) {
     const line=el("fieldset",undefined,"requirement part");
     const legend=el("legend","Kursdel");
     line.append(legend);
-    for(const key of ["benamning","vecka","startdatum","slutdatum","datum_raw"]) {
+    for(const key of ["benamning","dagar","vecka","startdatum","slutdatum","datum_raw"]) {
       const label=el("label",title(key));
       const input=el("input");
       input.name=key;
       input.value=part[key]||"";
+      if(key==="dagar") {input.type="number";input.min=1;input.step=1;}
       if(key==="startdatum" || key==="slutdatum") {
         input.type="date";
         if(part[key] && !input.value) {
@@ -137,7 +140,8 @@ function partsEditor(parts) {
   }
   box.append(rows,button("+ Lägg till kursdel",()=>{add().focus();changed();}));
   box.read=()=>Array.from(rows.children,line=>Object.fromEntries(
-    Array.from(line.querySelectorAll("input"),input=>[input.name,input.value.trim()||null])
+    Array.from(line.querySelectorAll("input"),input=>[input.name,
+      input.type==="number" && input.value ? input.valueAsNumber : input.value.trim()||null])
   )).filter(part=>Object.values(part).some(Boolean));
   function load(values) {
     rows.replaceChildren();

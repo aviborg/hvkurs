@@ -2,13 +2,17 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from .catalog import COURSES, DATA, SESSIONS, course_codes, normalize_code, parse_date, read_records, report_result
+from .catalog import (COURSES, DATA, REVIEWED, SESSIONS, course_codes, normalize_code, parse_date,
+                      read_records, read_reviewed, report_result)
+from .document_review import session_checks
 from .models import Course, Session
+from .session_parts import part_bounds
 
 
 def check_catalog(courses, sessions):
     errors, warnings = [], []
-    codes = {c.canonical_kurskod for c in courses}
+    directory = {c.canonical_kurskod: c for c in courses}
+    codes = set(directory)
     names = {c.canonical_kurskod: c.kursbenamning.strip().casefold() for c in courses}
     aliases = {code: code for code in codes}
     combinations = {}
@@ -85,10 +89,15 @@ def check_catalog(courses, sessions):
         if not 1900 <= s.ar <= 9999:
             errors.append(f"{sid}: invalid session year")
         check_dates(s, sid, ["startdatum", "slutdatum", "sista_ansokningsdag"], errors)
-        if s.startdatum and not s.startdatum.startswith(f"{s.ar:04d}-"):
-            warnings.append(f"{sid}: start date falls outside session year {s.ar}")
         for index, part in enumerate(s.delar, 1):
             check_dates(part, f"{sid} part {index}", ["startdatum", "slutdatum"], errors)
+        bounds = part_bounds(s.delar)
+        for field, date in bounds.items():
+            if getattr(s, field) != date:
+                warnings.append(f"{sid}: {field} differs from course parts ({date})")
+        flags = {}
+        session_checks(s.model_copy(update=bounds), directory, flags)
+        warnings.extend(f"{sid}: {key}: {message}" for key, message in flags.items())
     return {"courses": len(courses), "sessions": len(sessions), "errors": errors, "warnings": warnings}
 
 
@@ -112,15 +121,20 @@ def require_valid(courses, sessions):
 
 def main():
     parser = argparse.ArgumentParser(description="Validate the two catalog files locally")
-    parser.add_argument("--data-dir", type=Path, default=DATA)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--data-dir", type=Path, default=DATA)
+    source.add_argument("--reviewed", action="store_true", help="Check completed reviews before export")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     course_path, session_path = (args.data_dir / name for name in (COURSES, SESSIONS))
     try:
-        courses, _ = read_records(course_path, Course)
-        sessions, _ = read_records(session_path, Session)
+        if args.reviewed:
+            courses, sessions = read_reviewed(REVIEWED)
+        else:
+            courses, _ = read_records(course_path, Course)
+            sessions, _ = read_records(session_path, Session)
         report = check_catalog(courses, sessions)
-        report_result(report, args.report, (course_path, session_path))
+        report_result(report, args.report, (course_path, session_path, REVIEWED))
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
     return int(bool(report["errors"]))

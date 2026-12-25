@@ -1,9 +1,12 @@
 """Recompute suggested links from original source data after course decisions."""
 from collections import defaultdict
 
+from .audiences import expand_audiences
 from .catalog import course_codes, normalize_code
-from .import_sessions import first_date, link_courses, related
+from .session_matching import first_date, link_courses, related
 from .models import Course, Session
+from .part_review import draft_groups, reconcile_parts
+from .document_review import session_checks, suggested_years
 from .review_notes import note_flags
 from .session_links import LEVELS, printed_code
 
@@ -33,7 +36,7 @@ def review_directory(items, base):
         if item["kind"] != "courses":
             continue
         decision = item.get("decision", {})
-        if decision.get("action") == "reject":
+        if decision.get("action") in {"reject", "keep"}:
             continue
         original = item["candidate"]
         approved = decision.get("action") == "accept"
@@ -79,12 +82,20 @@ def refresh_pending_combinations(items, base):
     pending = {item["id"] for item in items if item["kind"] == "sessions" and not item.get("decision")
                and item["candidate"].get("olosta_kurskoder")
                and LEVELS.fullmatch(item["candidate"]["kursbenamning"].strip())}
+    pending.update(expand_audiences(items))
     if pending:
         refresh_sessions(items, base, pending)
 
 
 def refresh_sessions(items, base, pending=None):
     courses = review_directory(items, base)
+    directory = {c.canonical_kurskod: c for c in courses}
+    # Compare against this document until the reviewer chooses which syllabus to use.
+    for item in items:
+        if item["kind"] == "courses" and not item.get("decision"):
+            incoming = Course.model_validate(item["candidate"])
+            if incoming.omfattning.dagar:
+                directory[incoming.canonical_kurskod] = incoming
     existing = [Session.model_validate(s) for s in base["sessions"]]
     combinations = {frozenset(course_codes(c.canonical_kurskod)) for c in courses if "|" in c.canonical_kurskod}
     same_day = defaultdict(list)
@@ -103,16 +114,17 @@ def refresh_sessions(items, base, pending=None):
         else:
             row = item["candidate"]
             session = Session.model_validate({**row, **item["source_link"]})
-            pairs = link_courses(session, courses)
-            if pending is not None and not pairs:
+            pairs = link_courses(session, courses, base.get("learning"))
+            if pending is not None and not pairs and not item.get("audience"):
                 continue
             flags = item["flags"] = dict(item["source_flags"])
             item.pop("alias_pairs", None)
             if pairs:
                 item["alias_pairs"] = pairs
                 flags["canonical_kurskoder"] = "Kontrollera föreslagna alias för varje kursnivå."
+            reconcile_parts(item, session, existing)
             codes = session.canonical_kurskoder
-            if not codes:
+            if not codes and not item.get("audience"):
                 flags["canonical_kurskoder"] = "Kontrollera kopplingen till kursplanen."
             elif frozenset(codes) not in combinations and any(
                 not c.raw_kurskoder and c.canonical_kurskod in codes
@@ -121,11 +133,17 @@ def refresh_sessions(items, base, pending=None):
                 flags["canonical_kurskoder"] = "Kontrollera kurs utan officiell kod."
             updated = session.model_dump()
             flags.update(note_flags(updated, set()))
+            session_checks(session, directory, flags)
+            if dates := suggested_years(session):
+                item["suggested_dates"] = dates
             if row["canonical_kurskoder"] != codes:
                 item.pop("advice", None)
             item["candidate"] = updated
-            item["matches"] = [s.session_id for s in existing if related(s, session)]
-            if item["matches"]:
+            if item.get("part_match"):
+                item["matches"] = item["part_match"]["ids"]
+            else:
+                item["matches"] = [s.session_id for s in existing if related(s, session)]
+            if item["matches"] and not item.get("part_match"):
                 flags["startdatum"] = "Kontrollera om detta är ett befintligt tillfälle."
         if start := first_date(session):
             for other, other_flags in same_day[start]:
@@ -134,3 +152,11 @@ def refresh_sessions(items, base, pending=None):
                         if warnings is not None:
                             warnings["startdatum"] = "Möjlig dubblett samma dag i dokumentet."
             same_day[start].append((session, flags))
+
+
+def part_offers(items, base):
+    offers = list(draft_groups(items))
+    for offer in offers:
+        offer.update(source_link={}, source_flags=offer["flags"])
+        refresh_sessions([i for i in items if i["kind"] == "courses"] + [offer], base)
+    return offers

@@ -10,8 +10,13 @@ from pydantic import TypeAdapter
 
 COURSES = "courses.json"
 SESSIONS = "sessions.json"
-DATA = Path(__file__).resolve().parents[1] / "data"
-REVIEWED = DATA.parent / ".review" / "catalog.json"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+
+
+def file_hash(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def json_text(value):
@@ -27,17 +32,6 @@ def read_records(path, model):
     source = path.read_bytes()
     records = TypeAdapter(list[model]).validate_json(source)
     return records, source
-
-
-def read_reviewed(path):
-    """Read the finished catalog without opening a review or creating a workspace."""
-    from .models import Course, Session
-
-    snapshot = json.loads(path.read_bytes())
-    if not isinstance(snapshot, dict) or not snapshot.get("reviewed"):
-        raise ValueError("No completed reviews found.")
-    return (TypeAdapter(list[Course]).validate_python(snapshot.get("courses")),
-            TypeAdapter(list[Session]).validate_python(snapshot.get("sessions")))
 
 
 def write_json(path, value):
@@ -66,18 +60,6 @@ def data_lock(directory):
         yield
     finally:
         lock.unlink()
-
-
-def save_records(path, records, original, dependencies=()):
-    payload = [record.model_dump() for record in records]
-    if payload == json.loads(original):
-        return False
-    with data_lock(path.parent):
-        for file, snapshot in ((path, original), *dependencies):
-            if file.read_bytes() != snapshot:
-                raise ValueError(f"{file} changed during this operation. Run it again.")
-        write_json(path, payload)
-    return True
 
 
 def normalize_part(value):
@@ -129,4 +111,3 @@ def report_result(report, destination, protected=()):
             raise ValueError("A report cannot overwrite a catalog or an input.")
         write_json(destination, report)
     print(json_text(report), end="")
-

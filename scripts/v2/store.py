@@ -5,8 +5,7 @@ from contextlib import contextmanager, closing
 from pathlib import Path
 from uuid import uuid4
 
-from ..catalog import fingerprint, write_json
-from ..import_queue import file_hash
+from ..catalog import file_hash, fingerprint, write_json
 from .audit import findings
 from .contracts import Course, Session, validate
 from .publication import new_id, project
@@ -90,7 +89,7 @@ def registry(db):
     return {r[0]:(r[1], r[2]) for r in db.execute("SELECT * FROM identity_map")}
 
 
-def date_sources(packages, migration=None, edits=()):
+def date_sources(packages, edits=()):
     basis = {}
     for pos, package in enumerate(packages,1):
         for i in package["items"]:
@@ -115,11 +114,6 @@ def date_sources(packages, migration=None, edits=()):
                         basis[key, n, field] = (value, "vecka")
                     elif i.get("observations"):
                         basis[key, n, field] = (value, "tryckt")
-        if migration and pos == migration["documents"]:
-            for d in migration["decisions"]:
-                if d["action"] != "keep" and d["field"] in ("startdatum","slutdatum"):
-                    basis[d["target"] or d["key"], 0, d["field"]] = (
-                        d["after"], "vecka" if d["estimated"] else "granskad")
         for event in edits:
             if event["documents"] != pos:
                 continue
@@ -229,7 +223,7 @@ def commit(path, snapshot, versions, expected, *, marks=None):
             raise ValueError("Katalogen har ändrats. Ladda om sidan.")
         history = snapshot["history"]
         ids = registry(db)
-        basis = date_sources((versions[h["version"]] for h in history), snapshot.get("migration"),
+        basis = date_sources((versions[h["version"]] for h in history),
                              snapshot.get("direct_edits", []))
         projection = project(snapshot, ids, basis)
         rev = db.execute("INSERT INTO revision(digest,snapshot) VALUES(?,?)",

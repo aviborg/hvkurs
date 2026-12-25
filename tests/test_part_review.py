@@ -1,16 +1,15 @@
-import csv
 import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
 
 from scripts.build_site import public_catalog
-from scripts.catalog import write_json
+from scripts.catalog import fingerprint
 from scripts.models import Course, Session
 from scripts.review import apply_decisions, build_proposals
 from scripts.session_parts import combine_parts
-from scripts.sessions_csv import export_csv, import_csv
-from scripts.uploads import UploadReview
+from scripts.v2.workspace import SQLiteReview
+from scripts.v2.store import EMPTY, commit
 from scripts.validate import check_catalog
 
 
@@ -43,7 +42,7 @@ def example(previous):
 def catalog():
     course = Course(canonical_kurskod=CODE, kursbenamning=TITLE, kursgrupp="Övrigt",
                     omfattning=dict(dagar=15, raw_text="64h distans, 56h fysisk närvaro (3+4)"))
-    return dict(courses=[course.model_dump()], sessions=example(True), reviewed=[])
+    return dict(courses=[course.model_dump()], sessions=example(True), reviewed=[], history=[])
 
 
 def proposals(base):
@@ -53,13 +52,13 @@ def proposals(base):
 
 
 def old_draft(root):
-    review = UploadReview(root)
-    write_json(review.path, catalog())
-    write_json(review.active, dict(name="new.pdf", sha256="test", draft="test", path="test.pdf"))
+    review = SQLiteReview(root)
+    commit(review.path, catalog(), {}, fingerprint(EMPTY))
+    review.save_package(review.active, dict(name="new.pdf", sha256="test", draft="test", path="test.pdf"))
     entries = [dict(kind="sessions", id=str(i), candidate=row, flags={}, matches=[],
                     decision=dict(action="accept", row=row, marks=[], target="True-2" if i == 2 else ""))
                for i, row in enumerate(example(False), 1)]
-    write_json(review.folder / "drafts/test.json", dict(items=entries, origin="test"))
+    review.save_package(review.folder / "drafts/test.json", dict(items=entries, origin="test"))
     return review
 
 
@@ -117,14 +116,14 @@ class PartReviewTest(unittest.TestCase):
             root = Path(tmp)
             review = old_draft(root)
             path = review.folder / "drafts/test.json"
-            original = path.read_bytes()
+            original = review.read_package(path)
             state = review.state()
             offer, = state["partOffers"]
             request = dict(action="save", id=offer["id"], revision=state["revision"], groupParts=True,
                            decision=dict(action="accept", target="True-1", marks=[], row=deepcopy(offer["candidate"])))
             with self.assertRaisesRegex(ValueError, "bekräfta"):
                 review.change(request)
-            self.assertEqual(path.read_bytes(), original)
+            self.assertEqual(review.read_package(path), original)
             request["decision"]["confirmed"] = True
             review.change(request)
             self.assertEqual(review.base(), catalog())
@@ -134,8 +133,5 @@ class PartReviewTest(unittest.TestCase):
             session = Session.model_validate(row)
             public = public_catalog([Course.model_validate(catalog()["courses"][0])], [session])
             self.assertEqual([p["dagar"] for p in public["sessions"][0]["delar"]], [4, 3, 8])
-            path = root / "parts.csv"
-            export_csv(path, [session])
-            with path.open(encoding="utf-8-sig", newline="") as handle:
-                self.assertEqual(next(csv.DictReader(handle))["del_3_dagar"], "8")
-            self.assertEqual(import_csv(path, [session])[0], [session])
+            parts = review.preview()["sessions"][0]["delar"]
+            self.assertEqual([p["dagar"] for p in parts], [4, 3, 8])

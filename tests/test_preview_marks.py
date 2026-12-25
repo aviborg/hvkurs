@@ -10,13 +10,12 @@ from unittest.mock import patch
 
 from scripts import preview_marks
 from scripts.build_site import ASSETS, public_catalog
-from scripts.catalog import fingerprint, write_json
+from scripts.catalog import fingerprint
 from scripts.models import Course, Session
 from scripts.review import build_proposals
 from scripts.review_rules import course_group
 from scripts.review_server import Handler
 from scripts.session_links import schedule_courses
-from scripts.uploads import UploadReview
 from scripts.v2.exchange import current, stage
 from scripts.v2.store import EMPTY, commit
 from scripts.v2.workspace import SQLiteReview
@@ -33,15 +32,12 @@ def records():
     return courses,sessions
 
 
-def fixture(root, backend):
-    review = backend(root)
+def fixture(root):
+    review = SQLiteReview(root)
     courses,sessions = records()
     snapshot = dict(courses=[c.model_dump() for c in courses],sessions=[s.model_dump() for s in sessions],
                     history=[],reviewed=[])
-    if backend is SQLiteReview:
-        commit(review.path,snapshot,{},fingerprint(EMPTY))
-    else:
-        write_json(review.path,snapshot)
+    commit(review.path,snapshot,{},fingerprint(EMPTY))
     return review
 
 
@@ -64,29 +60,27 @@ class PreviewMarks(unittest.TestCase):
         self.assertEqual(course_group("A","Grundkurs IK","Övrigt"),"Övrigt")
 
     def test_marks_survive_restarts_and_stay_out_of_catalog(self):
-        for backend in (UploadReview,SQLiteReview):
-            with self.subTest(backend=backend.__name__):
-                review = fixture(self.root,backend)
-                original = review.base()
-                data = preview_marks.state(review)
-                self.assertEqual(review.preview()["courses"][0]["kursgrupp"] in {
-                    "Musikutbildningar","Instruktörsutbildningar"},True)
-                for target,field in [("courses:FMUS123A123","Kursgrupp"),("sessions:test","Datum")]:
-                    payload = dict(action="save",target=target,field=field,comment="Privat kontroll",
-                                   revision=data["revision"])
-                    data = preview_marks.change(review,payload)
-                    with self.assertRaises(ValueError):
-                        preview_marks.change(review,payload)
-                review = backend(self.root)
-                self.assertEqual(preview_marks.state(review),data)
-                self.assertEqual(review.base(),original)
-                self.assertNotIn("Privat kontroll",json.dumps(review.preview()))
-                mark = data["marks"][0]
-                data = preview_marks.change(review,dict(payload,id=mark["id"],comment="Ny text",revision=data["revision"]))
-                self.assertEqual(data["marks"][0]["comment"],"Ny text")
-                for action in ("resolve","reopen"):
-                    data = preview_marks.change(review,dict(action=action,id=mark["id"],revision=data["revision"]))
-                    self.assertEqual(data["marks"][0]["resolved"],action=="resolve")
+        review = fixture(self.root)
+        original = review.base()
+        data = preview_marks.state(review)
+        self.assertEqual(review.preview()["courses"][0]["kursgrupp"] in {
+            "Musikutbildningar","Instruktörsutbildningar"},True)
+        for target,field in [("courses:FMUS123A123","Kursgrupp"),("sessions:test","Datum")]:
+            payload = dict(action="save",target=target,field=field,comment="Privat kontroll",
+                           revision=data["revision"])
+            data = preview_marks.change(review,payload)
+            with self.assertRaises(ValueError):
+                preview_marks.change(review,payload)
+        review = SQLiteReview(self.root)
+        self.assertEqual(preview_marks.state(review),data)
+        self.assertEqual(review.base(),original)
+        self.assertNotIn("Privat kontroll",json.dumps(review.preview()))
+        mark = data["marks"][0]
+        data = preview_marks.change(review,dict(payload,id=mark["id"],comment="Ny text",revision=data["revision"]))
+        self.assertEqual(data["marks"][0]["comment"],"Ny text")
+        for action in ("resolve","reopen"):
+            data = preview_marks.change(review,dict(action=action,id=mark["id"],revision=data["revision"]))
+            self.assertEqual(data["marks"][0]["resolved"],action=="resolve")
         self.assertEqual({c.kursgrupp for c in current(self.root)[1][0]},
                          {"Musikutbildningar","Instruktörsutbildningar"})
         folder = Path(stage(self.root)["directory"])
@@ -98,7 +92,7 @@ class PreviewMarks(unittest.TestCase):
         self.assertNotIn("marks.js",ASSETS)
         self.assertNotIn("marks.css",ASSETS)
         with ThreadingHTTPServer(("127.0.0.1",0),Handler) as server, patch.object(Handler,"log_message"):
-            server.review = fixture(self.root,SQLiteReview)
+            server.review = fixture(self.root)
             Thread(target=server.serve_forever,args=(.02,),daemon=True).start()
             c = HTTPConnection(*server.server_address,timeout=5)
             try:

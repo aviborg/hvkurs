@@ -1,4 +1,5 @@
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -91,22 +92,34 @@ def public_catalog(courses, sessions):
     return {"courses": public_courses, "sessions": public_sessions}
 
 
+def read_catalog(directory):
+    """Build from public V2 files, or read the original tracked export until replaced."""
+    from .v2.publication import read_public, site_catalog
+
+    # Only the existing flat export has these keys. Do not retry malformed V2
+    # records through the more permissive source models.
+    first = []
+    for name in (COURSES, SESSIONS):
+        records = json.loads((directory / name).read_bytes())
+        if not isinstance(records, list) or not all(isinstance(row, dict) for row in records):
+            raise ValueError(f"{name} must be an array of records.")
+        first.append(records[0] if records else {})
+    if ("canonical_kurskod" in first[0] or "session_id" in first[1]) and all("id" not in r for r in first):
+        courses, _ = read_records(directory / COURSES, Course)
+        sessions, _ = read_records(directory / SESSIONS, Session)
+        require_valid(courses, sessions)
+        return public_catalog(courses, sessions)
+    return site_catalog(*read_public(directory))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the static GitHub Pages catalog")
     parser.add_argument("--data-dir", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
-    parser.add_argument("--v2", action="store_true", help="Read public v2 JSON")
     args = parser.parse_args()
     output = args.output.resolve()
     try:
-        if args.v2:
-            from .v2.publication import read_public, site_catalog
-            catalog = site_catalog(*read_public(args.data_dir))
-        else:
-            courses, _ = read_records(args.data_dir / COURSES, Course)
-            sessions, _ = read_records(args.data_dir / SESSIONS, Session)
-            require_valid(courses, sessions)
-            catalog = public_catalog(courses, sessions)
+        catalog = read_catalog(args.data_dir)
 
         if output.exists():
             unexpected = {path.name for path in output.iterdir()} - {*ASSETS, "catalog.json"}
@@ -125,4 +138,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

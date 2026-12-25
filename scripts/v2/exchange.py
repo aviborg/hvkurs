@@ -1,11 +1,10 @@
-"""Private staging and a revision-bound, non-destructive CSV review interface."""
+"""Stage one revision, publish its validated JSON pair locally and preview CSV edits."""
 import csv
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ..catalog import data_lock, write_json
-from ..import_queue import file_hash
+from ..catalog import COURSES, SESSIONS, data_lock, file_hash, write_json
 from ..review_rules import course_group
 from .contracts import Session, validate
 from .publication import read_public, site_catalog
@@ -14,6 +13,12 @@ from .workspace import database
 
 EDITABLE = ("ort", "ansvarig_enhet", "sista_ansokningsdag", "installd")
 COLUMNS = ("revision", "id", "kursbenamning", "region", "datum", *EDITABLE)
+FILES = (COURSES, SESSIONS)
+
+
+def published_hashes(directory):
+    return {name: file_hash(directory / name) if (directory / name).exists() else None
+            for name in FILES}
 
 
 def current(root):
@@ -40,7 +45,7 @@ def stage(root):
     with data_lock(folder), TemporaryDirectory(dir=folder) as temp:
         rev, pair = current(root)
         work = Path(temp)
-        names = ["courses.json", "sessions.json"]
+        names = FILES
         for name, rows in zip(names, pair):
             write_json(work / name, [r.model_dump(exclude_none=True) for r in rows])
         if read_public(work) != pair:
@@ -55,7 +60,8 @@ def stage(root):
             if (file_hash(dest) if dest.exists() else None) != expected or (previous and not expected):
                 raise ValueError(f"Unexpected manual edits or missing file: {dest}")
             diff[name] = changes(json.loads(dest.read_bytes()) if expected else [], json.loads((work / name).read_bytes()))
-        write_json(work / manifest.name, {**rev, "files":{name:file_hash(work / name) for name in names}})
+        write_json(work / manifest.name, {**rev, "files":published_hashes(work),
+                                         "published":published_hashes(root / "data")})
         saved = folder / "previous"
         saved.mkdir(exist_ok=True)
         moved = []
@@ -77,6 +83,47 @@ def stage(root):
                     preview={k:len(v) for k,v in preview.items()})
 
 
+def publish(root):
+    """Only copy a staged revision to tracked files when explicitly requested."""
+    folder, data = root / "reports/v2", root / "data"
+    if not (folder / "manifest.json").is_file():
+        raise ValueError("Run python -m scripts.v2 export first.")
+    data.mkdir(exist_ok=True)
+    with data_lock(folder), data_lock(data), TemporaryDirectory(dir=data) as temp:
+        manifest = json.loads((folder / "manifest.json").read_bytes())
+        revision, pair = current(root)
+        if any(manifest.get(k) != v for k, v in revision.items()):
+            raise ValueError("A newer review exists. Export and preview it first.")
+        work = Path(temp)
+        for name in FILES:
+            (work / name).write_bytes((folder / name).read_bytes())
+        if published_hashes(work) != manifest["files"] or read_public(work) != pair:
+            raise ValueError("The staged files do not match the reviewed catalog.")
+        existing = published_hashes(data)
+        if existing == manifest["files"]:
+            return dict(revision=revision["rev"], changed=False)
+        if existing != manifest["published"]:
+            raise ValueError("The published files changed since export. Check the changes and export again.")
+        saved = folder / "before-publish"
+        saved.mkdir(exist_ok=True)
+        for name in FILES:
+            if existing[name]:
+                (saved / name).write_bytes((data / name).read_bytes())
+        replaced = []
+        try:
+            for name in FILES:
+                (work / name).replace(data / name)
+                replaced.append(name)
+        except OSError:
+            for name in replaced:
+                if existing[name]:
+                    (saved / name).replace(data / name)
+                else:
+                    (data / name).unlink()
+            raise
+        return dict(revision=revision["rev"], changed=True, directory=str(data))
+
+
 def csv_rows(rev, pair):
     names = {s["session_id"]:s["kursbenamning"] for s in site_catalog(*pair)["sessions"]}
     for s in pair[1]:
@@ -91,6 +138,7 @@ def csv_rows(rev, pair):
 
 def csv_export(root, dest):
     rev, pair = current(root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("x", encoding="utf-8-sig", newline="") as out:
         writer = csv.DictWriter(out, COLUMNS, delimiter=";")
         writer.writeheader()

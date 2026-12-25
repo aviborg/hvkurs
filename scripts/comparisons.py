@@ -105,28 +105,3 @@ class Comparisons:
         answer["merges"] = {k:v for k,v in answer["merges"].items() if k not in settled}
         answer["automatic"] = automatic
         entry["advice"] = answer
-
-
-def compare_import(root, base, items, report):
-    if not base["courses"] and not base["sessions"]:
-        return
-    comparisons = Comparisons(base, items)
-    pending = [item for item in items if comparisons.needed(item)]
-    failures = 0
-    for index, entry in enumerate(pending):
-        report(f"AI jämför med tidigare granskningar · post {index+1} av {len(pending)}",
-               completed=index, total=len(pending))
-        target = entry["matches"][0] if entry["matches"] else None
-        if failures < 2:
-            try:
-                comparisons.compare(root, entry, target, automatic=True)
-                failures = 0
-                continue
-            except (ValueError, RuntimeError, OSError):
-                # Do not keep calling an unavailable service for every record.
-                failures += 1
-        old = comparisons.catalog[entry["kind"]].get(target)
-        entry["advice"] = dict(automatic=True, unavailable=True, match=None,
-                               reason="AI-jämförelsen kunde inte slutföras. Jämför manuellt eller välj AI-bedömning.",
-                               conflicting_fields=sorted(conflicting_facts(entry["candidate"], old)),
-                               uncertain_fields=["kursbenamning"], merges={}, course_codes=[])

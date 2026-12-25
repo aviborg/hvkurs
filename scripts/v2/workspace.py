@@ -1,11 +1,9 @@
-"""Opt-in local workspace for the existing upload and review UI."""
+"""SQLite storage for catalog uploads, review decisions and versioned corrections."""
 import json
 import sqlite3
 
 from ..catalog import fingerprint
-from ..import_queue import file_hash
-from ..uploads import UploadReview
-from .corrections import apply_corrections
+from ..uploads import UploadWorkflow
 from .direct_edits import correct, current_corrections, replay_edits
 from .publication import site_catalog
 from .reconcile import prepare
@@ -16,11 +14,11 @@ def database(root):
     return root / ".review/v2/catalog.sqlite3"
 
 
-class SQLiteReview(UploadReview):
+class SQLiteReview(UploadWorkflow):
     def __init__(self, root):
         self.root = root
         self.path = database(root)
-        self.folder = self.cache_root = self.path.parent
+        self.folder = self.path.parent
         self.active = self.folder / "active.json"
         self.backups = self.folder / "backups"
         self.progress = self._lessons = self.warning = None
@@ -33,19 +31,8 @@ class SQLiteReview(UploadReview):
     def correct(self, data, request, mark):
         return correct(self, data, request, mark)
 
-    def previous_pdf(self, item, path):
-        legacy = self.folder.parent / path.relative_to(self.folder)
-        if self.base().get("migration") and legacy.is_file() and file_hash(legacy)==item["sha256"]:
-            return legacy
-        return path
-
     def after_document(self, rows, current):
-        migration = current.get("migration")
-        if migration and len(rows["reviewed"]) == migration["documents"]:
-            rows = apply_corrections(rows, migration)
-        if migration and len(rows["reviewed"]) > migration["documents"]:
-            rows["migration"] = migration
-        return replay_edits(rows,current)
+        return replay_edits(rows, current)
 
     def preview(self):
         with connection(self.path, readonly=True) as db:
@@ -54,7 +41,7 @@ class SQLiteReview(UploadReview):
             return site_catalog(*load_public(db))
 
     def state(self):
-        return dict(super().state(), v2=True, backupWarning=self.warning)
+        return dict(super().state(), backupWarning=self.warning)
 
     def impact(self, revision):
         state = self.state()

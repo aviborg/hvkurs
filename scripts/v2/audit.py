@@ -9,10 +9,9 @@ from ..session_parts import part_bounds
 from ..session_links import name_key
 from ..review_notes import has_syllabus_evidence
 from .dates import infer_dates, schedule_advice
-from .evaluate import historical
 
 
-def findings(rows, root=None, version=None):
+def findings(rows, version=None):
     results = []
     courses = {r["canonical_kurskod"]: Course.model_validate(r) for r in rows["courses"]}
     aliases, seen, owners = defaultdict(set), defaultdict(list), defaultdict(set)
@@ -101,10 +100,10 @@ def findings(rows, root=None, version=None):
         if len(group) > 1:
             add(1, "duplicate", group[0]["session_id"], "Möjlig dubblett samma dag.", group[0],
                 "startdatum", candidates=[r["session_id"] for r in group])
-    if root or version:
+    if version:
         sources = defaultdict(list)
         for step in rows.get("history", []):
-            package = version(step["version"]) if version else historical(root, step, "version")
+            package = version(step["version"])
             for item in package["items"]:
                 decision = item.get("decision", {})
                 if decision.get("action") == "accept":

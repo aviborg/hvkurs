@@ -1,26 +1,24 @@
 """Stage changes and commit one reviewed document as a single local snapshot."""
-import json
 import re
 from time import monotonic
 from collections import Counter
 from copy import deepcopy
 
 from .audiences import expand_audiences
-from .catalog import course_codes, data_lock, fingerprint, normalize_code, write_json
-from .comparisons import Comparisons, classify_courses, compare_import
+from .catalog import course_codes, data_lock, fingerprint, normalize_code
+from .comparisons import Comparisons, classify_courses
 from .document_review import schedule_codes
-from .import_queue import file_hash, load_queue
 from .session_matching import SOURCE_FIELDS
 from .models import Course, Session
 from .part_review import fold_previous
 from .references import Directory, REQUIRED, compact, course_matches, learn_edits
-from .review_extract import EvidenceIndex, extract_document, page_text, suggest_parts, suggest_schedule
+from .review_extract import EvidenceIndex, page_text
 from .review_notes import clean_note, clean_syllabus, note_flags
 from .review_rules import chapter_pages, course_group, group_rule, normalize_approval, past_date, wording
-from .review_sessions import refresh_pending_combinations, refresh_sessions, review_directory, session_aliases
+from .review_sessions import refresh_sessions, review_directory, session_aliases
 from .session_links import SessionLinks, course_title, printed_abbreviation, printed_code, schedule_courses
 from .session_parts import combine_parts, part_bounds
-from .syllabus import CONTENT, merge_syllabus
+from .syllabus import merge_syllabus
 from .validate import check_dates, require_valid
 
 MODELS = {"courses": Course, "sessions": Session}
@@ -380,55 +378,8 @@ def apply_decisions(base, package):
     return rows
 
 
-class Review:
-    def save_package(self, path, package):
-        write_json(path, package)
-
-    def prepare_package(self, item, pdf, pages, report, base):
-        doc = extract_document(self.root, pdf, item["sha256"], pages, report)
-        report("Jämför kursplaner med schemat i dokumentet", records=doc)
-        if file_hash(pdf) != item["sha256"]:
-            raise ValueError("PDF-filen ändrades under importen.")
-        items = build_proposals(doc, base, pdf.name, pages, suggest_parts(self.root, report),
-                                suggest_schedule(self.root, report))
-        compare_import(self.root, base, items, report)
-        classify_courses(items, base)
-        return {"items": items, "origin": doc["origin"], "sha256": item["sha256"]}
-
-    def __init__(self, root, fresh=False):
-        self.progress = None
-        self.root = root
-        self.folder = root / ".review"
-        self.path = self.folder / "catalog.json"
-        if not self.path.exists():
-            rows = {k: [] if fresh else json.loads((root / "data" / f"{k}.json").read_bytes())
-                    for k in MODELS}
-            validate(rows)
-            write_json(self.path, {**rows, "reviewed": []})
-
-    def base(self):
-        return json.loads(self.path.read_bytes())
-
-    def package_path(self, item, base):
-        return self.folder / "documents" / (fingerprint([item["sha256"], base]) + ".json")
-
-    def finish(self, base, item, package):
-        rows = apply_decisions(base, package)
-        write_json(self.path, {**rows, "reviewed": [*base["reviewed"], item["sha256"]]})
-
-    def state(self):
-        base = self.base()
-        queue = load_queue(self.root)["documents"]
-        item = next((d for d in queue if d["status"] == "pending"), None)
-        package = None
-        if item:
-            path = self.package_path(item, base)
-            if path.exists():
-                package = json.loads(path.read_bytes())
-                refresh_pending_combinations(package["items"], base)
-        return dict(queue=queue, current=item, package=package, catalog=base, combinedCourses=True,
-                    syllabusFields=sorted(CONTENT), sessionLinkPicker=True,
-                    revision=fingerprint([base, item, package]))
+class ReviewActions:
+    """Document review actions shared by the upload and revision workflow."""
 
     def prepare(self, item, base, path):
         started = monotonic()
@@ -491,7 +442,7 @@ class Review:
                     raise ValueError("Förslaget saknas.")
                 kind = entry["kind"]
                 if action == "advise":
-                    Comparisons(base, package["items"]).compare(getattr(self, "cache_root", self.root), entry, request.get("target"))
+                    Comparisons(base, package["items"]).compare(self.folder, entry, request.get("target"))
                     classify_courses([entry], base)
                 else:
                     decision = request["decision"]

@@ -4,131 +4,6 @@ Review Swedish course catalogs one PDF at a time, then publish the accepted
 syllabi and sessions as a static website. Removing a source PDF from `input/`
 does not delete any courses or sessions.
 
-## Reviewing the v2 transition
-
-The [implementation plan](IMPLEMENTATION.md) is being rolled out alongside the
-existing importer. After installing the dependencies below, start with the
-read-only audit of your **existing** reviews.
-
-```powershell
-python -m scripts.v2 audit --serve
-```
-
-The report opens on this computer at `http://127.0.0.1:8766/`. Filter by
-**Kontrollera först**, search by course or document, and expand a finding to
-compare the saved value, proposed interpretation and available source excerpts.
-The report is a snapshot. It cannot change a decision. A flagged date, an
-unlinked name or a past rejection can be correct. Stop it with Ctrl+C.
-
-**Veckor från datum** lists plausible dates whose printed weeks differ. V2
-derives the displayed YWW labels from each meeting's ISO week-year. It keeps
-printed weeks in the evidence. Check **Datum och omfattning** for proposed
-repairs when dates conflict with the course length, deadline or another
-registration. In the v2 import form, **Använd** fills the proposed correction.
-Verify the result and confirm it before accepting. A proposed Sunday based
-only on the final week stays labelled as an estimate on the site.
-
-These commands read the existing local catalog without calling AI or creating a database.
-
-```powershell
-python -m scripts.v2 inventory
-python -m scripts.v2 compare
-python -m scripts.v2 baseline
-python -m scripts.v2 baseline --v2
-```
-
-`inventory` compares the working catalog and tracked exports. `compare` projects
-the current review into the new site format in memory and reports differences.
-It ignores private fields, printed weeks and equivalent derived statuses.
-The two baselines replay cached extractions in review order using the original
-pre-document snapshots. Counts measure agreement with prior decisions.
-The replay skips missing extractions and reports missing PDFs as zero pages.
-
-### Migrate completed reviews with explicit approval
-
-If you want to bring your existing reviews into v2, run this **before**
-starting the v2 review server. The wizard needs a new `.review/v2/` directory.
-Keep an independent backup of the original workspace.
-
-```powershell
-python -m scripts.v2 migrate
-```
-
-The local wizard opens at `http://127.0.0.1:8767/`. It requires no API key.
-It checks for an open review, a previous v2 workspace and differences between
-the reviewed catalog and `data/`. It stops on any of these conditions.
-
-1. Choose **Godkänn förslaget** or **Behåll befintligt** for each high-priority
-   finding. Findings without a supported correction can only be kept.
-2. For a possible duplicate, **Rätta datum, behåll två tillfällen** changes
-   the date only. **Rätta och slå ihop** keeps the earlier registration ID,
-   both sources and complementary details. Conflicting details block merging.
-3. Select **Förhandsgranska** to check the counts, changes and remaining
-   findings. You can go back or close the page without saving.
-4. Confirm and select **Skapa v2-katalog**. This creates a staged copy, saves
-   your decisions as a new revision, verifies a restored SQLite backup and
-   moves the verified workspace into place. Read the local report in
-   `.review/v2/migration.json`. Stop the wizard with Ctrl+C.
-5. Run `python -m scripts.v2 audit --v2 --serve` to check the result. Without
-   `--v2` the audit still reads the original reviews. Lower-priority findings
-   remain advisory. Nothing is published by migration.
-
-The original review history, exports and PDFs stay in place. V2 can reopen
-an earlier PDF from the original workspace if its hash matches. If it is
-missing, upload the same PDF again. Back up the PDFs separately.
-
-### Using the separate importer
-
-```powershell
-python -m scripts.review_server --v2
-```
-
-This opens the migrated workspace or creates an empty one if none exists. Uploading a PDF
-can send extracted content and relevant earlier evidence to the configured AI
-provider. The first upload needs the same dependencies and key as the normal
-importer. `HVKURS_MAX_CALLS` (default 60) and `HVKURS_MAX_TOKENS` (default
-180000) stop new automatic requests once the threshold is reached. The last
-response can exceed the token threshold. A comparison failure leaves a manual
-review. An incomplete extraction needs a retry and reuses cached chunks.
-
-Look for **V2 · SEPARAT ARBETSKATALOG**. Check coverage warnings and dates
-marked **Beräknat från kursvecka**. On a reopened review, **Slutför dokument**
-shows affected records and later documents before confirmation. The preview
-uses the last completed revision. Keep `.review/v2/` private, including its
-SQLite database, PDFs, caches and backups. Keep an independent backup outside
-the checkout. To verify a database backup, pass its path to
-`python -m scripts.v2 verify-backup` and keep its matching JSON manifest beside it.
-
-After a completed v2 review, use these commands for a private preview.
-
-```powershell
-python -m scripts.v2 audit --v2 --serve
-python -m scripts.v2 export
-python -m scripts.build_site --v2 --data-dir reports/v2 --output reports/v2/site
-python -m http.server 8000 --bind 127.0.0.1 --directory reports/v2/site
-```
-
-Stop each server with Ctrl+C before the next command in the same terminal.
-The versioned [schemas](schemas/v2) describe the two JSON arrays. The staging
-export writes under `reports/v2/`, keeps the previous pair and rejects manual
-changes. The default Pages workflow continues to build from `data/`.
-
-```powershell
-python -m scripts.v2 csv-export reports/v2/check.csv
-python -m scripts.v2 csv-preview reports/v2/check.csv
-```
-
-Choose a new CSV filename each time. Edit only `ort`, `ansvarig_enhet`,
-`sista_ansokningsdag` and `installd` (0 or 1). Preview checks the revision,
-lists proposed edits and ignores omitted rows. It never writes to the catalog.
-
-For a deliberate migration rehearsal, `python -m scripts.v2 trial example1`
-creates a **new private copy** under `reports/trial-example1/` only if no active
-draft or export divergence exists. It checks historical hashes, reconstructs
-completed revisions, verifies a restored backup and writes `comparison.json`.
-It leaves PDFs in the original workspace. The trial does not activate the copy
-or switch publication. Do this only after reviewing the comparison.
-
 ## Start here
 
 From the repository root, install the dependencies once in a Python 3.12
@@ -164,12 +39,9 @@ those outside the current filters. You can edit an open note, mark it as
 resolved or reopen it. Resolving a note only changes its status. It does not
 edit the catalog or your import decisions.
 
-Notes stay in the local review workspace. V2 stores them in SQLite and the
-original importer uses `.review/preview-marks.json`. Public JSON and the
-GitHub Pages site never receive the notes or the marking controls.
-
-With `python -m scripts.review_server --v2`, finish the open document review
-before editing the completed catalog. No PDF upload or AI call is needed.
+Notes stay in SQLite. Public JSON and GitHub Pages omit notes and editing
+controls. Finish the open document review before editing the completed
+catalog. No PDF upload or AI call is needed for a direct correction.
 
 1. Open **Felmarkeringar** and select **Rätta uppgift** on a report. You can
    also choose **Redigera uppgift** on a course or session without a report.
@@ -197,20 +69,31 @@ when the accepted rows agree. Missing or conflicting headings give **Övrigt**.
 
 | Location | Contents | How to update it |
 | --- | --- | --- |
-| `.review/catalog.json` | Working catalog from completed reviews | Finish a document or use **Granska igen** |
-| [data/courses.json](data/courses.json) | Exported syllabi, course codes and aliases | Export the reviewed catalog |
-| [data/sessions.json](data/sessions.json) | Exported sessions, course links and dated parts | Export the reviewed catalog or apply CSV edits |
+| `.review/v2/catalog.sqlite3` | Private catalog, drafts, evidence and decisions | Finish a document or save a correction |
+| `.review/v2/pdf/` | Uploaded PDFs | Upload through the review page |
+| `.review/v2/backups/` | Database copies with matching JSON manifests | Created after a completed revision |
+| `reports/v2/` | Staged files and private reports | Run `python -m scripts.v2 export` |
+| [data/courses.json](data/courses.json), [data/sessions.json](data/sessions.json) | Published courses, variants and sessions | Run `python -m scripts.v2 publish` after checking the preview |
 | `_site/` | Generated website | Run `python -m scripts.build_site` |
 
-**Back up the entire ignored `.review/` folder.** It also holds uploaded PDFs,
-drafts, decisions and the history needed to revisit a review. A new workspace
-starts empty, even if `data/` already contains a published catalog. The review
-server never imports manual changes from `data/`.
+**Back up the entire ignored `.review/` folder** outside the checkout.
+The database copy alone omits the PDF files. To check a backup, keep its
+matching JSON manifest beside it and run `python -m scripts.v2 verify-backup`
+with the path to the backup SQLite file.
 
-For a correction that should survive future exports, use **Granska igen**.
-The next export replaces **both** JSON files, including changes made directly
-or through CSV. Keep the two exported files under version control. PDFs,
-review history, cached extractions and local reports are ignored by Git.
+### Start a separate verification run
+
+A missing workspace starts empty. The importer never seeds from `data/` or
+scans `input/`. To preserve an existing run, stop the server and archive the
+whole `.review/` folder outside the active workspace. Keep its caches, PDFs,
+backup manifests and database together. The ignored `.review_old/`,
+`.cache_old/` and `reports_old/` folders are private archives. Leave existing
+archives intact. The importer ignores them.
+
+Start the server normally and upload one PDF at a time. Review each
+document before continuing. Compare against the archived run after review
+so previous decisions do not influence the new extraction. Keep the
+published files unchanged until you have verified the new catalog.
 
 ## Review a document
 
@@ -306,7 +189,7 @@ Under **Granskade dokument**, choose **Granska igen** or upload the identical
 PDF. Use **Avvisade** or **Behållna befintliga** to find earlier decisions.
 This restores the saved proposals and decisions against the catalog as it
 stood before that document. It does not rerun extraction. Finishing again
-replays later decisions in order. A conflict leaves the completed catalog
+shows the affected records for confirmation, then replays later decisions and direct corrections in order. A conflict leaves the completed catalog
 unchanged. **Stäng utkast** discards unfinished edits. A PDF with changed
 contents starts a separate review.
 
@@ -317,82 +200,63 @@ tables locally. Extraction sends catalog text to the configured OpenAI API.
 Matching and comparison can send selected schedule rows, prior records and
 relevant corrections. AI suggestions never approve records.
 
-The importer caches extracted documents by content hash in
-`.cache/extractions/`. Comparisons and grouping have separate caches, so a
-cached document can still trigger AI requests. Validation, CSV processing
-and website builds work offline without PDFs or credentials.
+The importer caches extractions and comparisons privately under `.review/v2/`.
+A cached extraction may still trigger a comparison request. Set `HVKURS_MAX_CALLS`
+(default 60) and `HVKURS_MAX_TOKENS` (default 180000) to adjust automatic
+request limits. The last response can exceed the token limit. A failed
+comparison leaves a manual review. Retrying an incomplete extraction can
+reuse cached chunks.
 
-## Check and publish
+## Audit and publish
 
-Before exporting, you can inspect completed reviews without changing either
-JSON file. These commands exclude unfinished drafts.
+Check the completed SQLite revision locally. The read-only audit at
+`http://127.0.0.1:8766/` shows findings with source evidence when available.
+Use **Kontrollera först** for priority findings. Stop the audit with Ctrl+C.
 
 ```powershell
-python -m scripts.validate --reviewed --report reports/reviewed.json
-python -m scripts.sessions_csv export reports/reviewed.csv --reviewed
+python -m scripts.validate --reviewed
+python -m scripts.v2 audit --serve
 ```
 
-When the working catalog is ready, run the following commands. **The first
-command replaces both files in `data/`.** It backs up their previous contents
-to `.review/before-export.json`. Check the Git diff before committing.
+Stage the two [public JSON arrays](schemas/v2) and build a private preview.
+The export reports differences from the previous staging run and refuses
+to overwrite manual edits to staged files.
 
 ```powershell
-python -m scripts.review_server --export
-python -m scripts.validate --report reports/catalog-review.json
+python -m scripts.v2 export
+python -m scripts.build_site --data-dir reports/v2 --output reports/v2/site
+python -m http.server 8000 --bind 127.0.0.1 --directory reports/v2/site
+```
+
+Open `http://127.0.0.1:8000/`. When satisfied, stop that server and run the
+following commands to update the two tracked JSON files locally.
+
+```powershell
+python -m scripts.v2 publish
+python -m scripts.validate
 python -m scripts.build_site
-python -m http.server 8000 --bind 127.0.0.1 --directory _site
+git diff --stat -- data
 ```
 
-Validation reports structural errors separately from warnings about unresolved
-links, ambiguous codes, dates and duration. Errors cause a nonzero exit status.
-The website build runs structural validation automatically. Run
-`scripts.validate` separately when you want the warning list.
+`publish` checks the staged files, database revision and current `data/`
+files. It saves the previous pair under `reports/v2/before-publish/`.
+It does not commit, push or deploy. Review and commit both JSON files
+together. The Pages workflow builds only from `data/`. The builder can read
+the existing flat JSON export until you replace it with a reviewed V2 pair.
+Private PDFs, SQLite files, caches, reports and API credentials stay local.
 
-Open [the local site](http://127.0.0.1:8000/). Browsers block the JavaScript
-module and catalog request when opening `index.html` directly via `file://`.
-Choose **Alla** to include past and cancelled sessions.
-
-In GitHub, set **Settings → Pages → Build and deployment → Source** to
-**GitHub Actions**. The [Pages workflow](.github/workflows/pages.yml) runs
-tests and builds on pull requests, then deploys pushes to `main`. You can also
-run **Actions → Course catalog** manually on `main`. The artifact contains the
-static site and generated public catalog. It omits local provenance, internal
-review notes and contact email fields. Committed JSON is separately visible
-if the repository is public.
-
-## Optional spreadsheet edits
-
-The default CSV commands operate on **`data/`**. The review workspace remains
-unchanged. Export a fresh file with a new filename. Older CSV layouts need
-a new export.
+### Optional CSV review
 
 ```powershell
-python -m scripts.sessions_csv export reports/sessions.csv
+python -m scripts.v2 csv-export reports/v2/check.csv
+python -m scripts.v2 csv-preview reports/v2/check.csv
 ```
 
-Open as UTF-8 comma-delimited text. Keep IDs, dates, weeks and codes formatted
-as text. Save in the same format.
-
-- Keep `session_id` and `revision` intact. Use `YYYY-MM-DD` dates and
-  `true` or `false` flags. Removing a row from the CSV leaves the session
-  in the catalog.
-- Separate multiple `kurskoder` with `|`. Approved aliases resolve to primary
-  codes. Unknown codes go to `olosta_kurskoder`. Check both columns in the
-  preview. CSV edits do not create courses or aliases.
-- Each session has one row. Edit existing parts in columns such as
-  `del_1_benamning`, `del_1_dagar`, `del_1_vecka`, `del_1_startdatum` and `del_1_slutdatum`.
-  Calculated overall dates follow those parts. For a session without parts,
-  edit `startdatum` and `slutdatum` directly. The year follows a changed start.
-- Leave `raw_kurskod`, `datum_raw`, `ansokan_raw` and each part's
-  `datum_raw` unchanged. They preserve the source text.
-
-Preview the changes first. Only the second command writes to `data/sessions.json`.
-Edited rows based on stale values are rejected.
-
-```powershell
-python -m scripts.sessions_csv import reports/sessions.csv
-python -m scripts.sessions_csv import reports/sessions.csv --apply
-```
+Use a new CSV filename for each export. The semicolon-delimited CSV allows
+changes to `ort`, `ansvarig_enhet`, `sista_ansokningsdag` and `installd`.
+The preview checks the revision and reports proposed changes without
+writing them. Apply confirmed edits through **Redigera uppgift** in the local
+preview. Omitting rows does not remove sessions.
 
 ## Maintenance and tests
 

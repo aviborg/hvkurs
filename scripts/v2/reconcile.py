@@ -10,9 +10,8 @@ from difflib import SequenceMatcher
 from dotenv import load_dotenv
 from pydantic import BaseModel
 
-from ..catalog import fingerprint
+from ..catalog import file_hash, fingerprint
 from ..comparisons import Comparisons, classify_courses, conflicting_facts
-from ..import_queue import file_hash
 from ..review import build_proposals
 from ..review_extract import (PROMPT, Records, ask, extract_document, suggest_parts, suggest_schedule,
                               usage_meter)

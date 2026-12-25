@@ -10,11 +10,12 @@ from unittest.mock import patch
 
 import pypdfium2 as pdfium
 
-from scripts.catalog import write_json
 from scripts.models import Course, Session
 from scripts.review_extract import Records, Suggestion, MergeText, advise
-from scripts.uploads import UploadReview
-from scripts.review_server import Handler, export
+from scripts.v2.workspace import SQLiteReview
+from scripts.v2.reconcile import GroupAnswer
+from scripts.v2.exchange import stage
+from scripts.review_server import Handler
 from scripts.session_matching import link_courses
 
 
@@ -25,6 +26,16 @@ def course(code="MAHGK9090001"):
 def session(raw=None):
     return Session(session_id="", canonical_kurskod="", raw_kurskod=raw, kursbenamning="IK 1",
                    ar=2027, region="MR M", ansokningsstatus="unknown")
+
+
+def group_reply(match, reason, uncertain_fields, conflicting_fields=()):
+    def reply(cache, schema, instruction, content):
+        return GroupAnswer(results=[
+            dict(id=key, match=match, reason=reason, uncertain_fields=uncertain_fields,
+                 conflicting_fields=list(conflicting_fields), course_codes=[], evidence=item["evidence"])
+            for key, item in json.loads(content).items()
+        ])
+    return reply
 
 
 class TestUploads(unittest.TestCase):
@@ -81,7 +92,8 @@ class TestUploads(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.review = UploadReview(self.root)
+        self.enterContext(patch("scripts.v2.reconcile.ask", side_effect=RuntimeError("Offline test")))
+        self.review = SQLiteReview(self.root)
 
     def upload(self, n, courses=(), sessions=()):
         pdf = self.root / f"{n}.pdf"
@@ -90,14 +102,16 @@ class TestUploads(unittest.TestCase):
             doc.save(pdf)
         content = pdf.read_bytes()
         digest = hashlib.sha256(content).hexdigest()
-        write_json(self.root/".cache/extractions"/(digest+".json"),
-                   dict(origin="test",courses=[c.model_dump() for c in courses],
-                        sessions=[s.model_dump() for s in sessions]))
+        extracted = dict(origin="test",courses=[c.model_dump() for c in courses],
+                         sessions=[s.model_dump() for s in sessions])
         self.review.select(self.review.state()["revision"],name=pdf.name,content=content)
-        self.change("prepare")
+        with patch("scripts.v2.reconcile.extract_document",return_value=extracted):
+            self.change("prepare")
         return digest
 
     def change(self, action, **kwargs):
+        if action == "finish" and self.review.state()["current"].get("version"):
+            kwargs["impact"] = self.review.impact(self.review.state()["revision"])["token"]
         self.review.change(dict(action=action,revision=self.review.state()["revision"],**kwargs))
 
     def decide(self, action="accept", **opts):
@@ -342,9 +356,9 @@ class TestUploads(unittest.TestCase):
             state = self.review.state()
             self.assertFalse(state["package"]["items"][0].get("alias_pairs"))
         path = self.review.package_path(state["current"], None)
-        before = path.read_bytes()
+        before = self.review.read_package(path)
         items = self.review.state()["package"]["items"]
-        self.assertEqual(before, path.read_bytes())
+        self.assertEqual(before, self.review.read_package(path))
         self.assertEqual([i["alias_pairs"] for i in items], [pairs] * 3)
         for index in range(3):
             item = self.review.state()["package"]["items"][index]
@@ -404,10 +418,10 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(item["candidate"]["canonical_kurskoder"], [existing.canonical_kurskod])
         self.decide()
         self.assertEqual(len(self.review.base()["courses"]), 1)
-        export(self.review)
-        saved, = json.loads((self.root / "data/sessions.json").read_bytes())
+        directory = Path(stage(self.root)["directory"])
+        saved, = self.review.preview()["sessions"]
         self.assertEqual(saved["kursbenamning"], "Stabschefskurs")
-        self.assertTrue((self.root / "data/courses.json").exists())
+        self.assertTrue((directory / "courses.json").exists())
 
     @patch("scripts.review.page_text", return_value=["Kursnamn Vecka Kursstart FFU N8 545 ESO"])
     def test_eso_and_printed_abbreviation_in_cached_schedule(self, pages):
@@ -421,7 +435,7 @@ class TestUploads(unittest.TestCase):
         row = item["candidate"]
         self.assertEqual(row["kursbenamning"], "FFU N8")
         self.assertEqual((row["startdatum"], row["slutdatum"]), ("2025-11-03", "2025-11-09"))
-        self.assertNotIn("startdatum", item["flags"])
+        self.assertIn("Beräknat från kursvecka", item["flags"]["startdatum"])
 
     def test_uppercase_syllabus_and_acronyms(self):
         from scripts.session_links import course_title
@@ -449,7 +463,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(item["candidate"]["kursbenamning"], prior.kursbenamning)
         self.assertNotIn("advice", item)
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.v2.reconcile.ask")
     def test_compare_on_import_latest_wins_after_conflict_review(self, ask):
         old = course()
         old.syfte = "Tidigare."
@@ -461,12 +475,11 @@ class TestUploads(unittest.TestCase):
         new = course()
         new.syfte = "Senaste."
         new.omfattning.dagar = 5
-        ask.return_value = Suggestion(match=old.canonical_kurskod, reason="Ändrat mål.",
-            conflicting_fields=["syfte", "okänd"], uncertain_fields=[],
-            merges=[MergeText(field="syfte", fragments=["Tidigare.", "Senaste."])])
+        ask.side_effect = group_reply(match=old.canonical_kurskod, reason="Ändrat mål.",
+            conflicting_fields=["syfte", "okänd"], uncertain_fields=[])
         self.upload(2, [new])
         ask.assert_called_once()
-        payload = json.loads(ask.call_args.args[-1])
+        payload = next(iter(json.loads(ask.call_args.args[-1]).values()))
         self.assertEqual(payload["source"]["syfte"], "Senaste.")
         self.assertEqual(payload["choices"][old.canonical_kurskod]["syfte"], "Tidigare.")
         item = self.review.state()["package"]["items"][0]
@@ -483,7 +496,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(saved["omfattning"]["dagar"], 5)
         self.assertEqual(saved["kurslitteratur"], ["Handbok"])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.v2.reconcile.ask")
     def test_skip_unchanged_then_compare_code_change_and_correction(self, ask):
         self.upload(1, [course()])
         self.decide()
@@ -491,14 +504,14 @@ class TestUploads(unittest.TestCase):
         self.upload(2, [course()])
         ask.assert_not_called()
         self.decide(target=code)
-        ask.return_value = Suggestion(match=code, reason="Nytt kursnummer.", uncertain_fields=[])
+        ask.side_effect = group_reply(match=code, reason="Nytt kursnummer.", uncertain_fields=[])
         updated = course("MAHGK9090002")
         self.upload(3, [updated])
         self.assertEqual(self.review.state()["package"]["items"][0]["advice"]["match"], code)
         self.decide(target=code)
         self.upload(4, [updated])
         self.assertEqual(ask.call_count, 2)
-        corrections = json.loads(ask.call_args.args[-1])["reviewed_corrections"]
+        corrections = next(iter(json.loads(ask.call_args.args[-1]).values()))["corrections"]
         self.assertIn("code:" + updated.canonical_kurskod, corrections)
 
     def test_failed_comparison_preserves_review_and_local_conflicts(self):
@@ -512,7 +525,7 @@ class TestUploads(unittest.TestCase):
         self.assertTrue(item["advice"]["unavailable"])
         self.assertIn("omfattning", item["advice"]["conflicting_fields"])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.v2.reconcile.ask")
     def test_compare_session_update_and_preserve_printed_code(self, ask):
         self.upload(1, [course()])
         self.decide()
@@ -524,7 +537,7 @@ class TestUploads(unittest.TestCase):
         ask.assert_not_called()
         key = self.review.base()["sessions"][0]["session_id"]
         event.ort = "Stockholm"
-        ask.return_value = Suggestion(match=key, reason="Samma kurstillfälle.", uncertain_fields=[])
+        ask.side_effect = group_reply(match=key, reason="Samma kurstillfälle.", uncertain_fields=[])
         self.upload(3, sessions=[event])
         item, = self.review.state()["package"]["items"]
         self.assertEqual(item["advice"]["target"], key)
@@ -534,16 +547,16 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(saved["ort"], "Stockholm")
         self.assertEqual(saved["raw_kurskod"], event.raw_kurskod)
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.v2.reconcile.ask")
     def test_ambiguous_match_needs_a_human_choice(self, ask):
         self.upload(1, [course(), course("MAHGK9090002")])
         for item in self.review.state()["package"]["items"]:
             self.change("save", id=item["id"], decision=dict(action="accept", row=item["candidate"]))
         self.change("finish")
-        ask.return_value = Suggestion(match=None, reason="Två alternativ.", uncertain_fields=[])
+        ask.side_effect = group_reply(match=None, reason="Två alternativ.", uncertain_fields=[])
         self.upload(2, [course("MAHGK9090003")])
         item, = self.review.state()["package"]["items"]
-        self.assertEqual(len(json.loads(ask.call_args.args[-1])["choices"]), 2)
+        self.assertEqual(len(next(iter(json.loads(ask.call_args.args[-1]).values()))["choices"]), 2)
         self.assertEqual(item["advice"]["target"], "")
         self.assertIn("kursbenamning", item["advice"]["uncertain_fields"])
 

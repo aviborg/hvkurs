@@ -12,10 +12,8 @@ from urllib.parse import urlsplit, unquote, parse_qs
 
 from .build_site import ASSETS
 from . import preview_marks
-from .catalog import data_lock, write_json
-from .import_queue import ROOT
-from .uploads import UploadReview
-from .review import validate
+from .catalog import ROOT
+from .v2.workspace import SQLiteReview
 
 
 # PDFium cannot run concurrently across HTTP worker threads.
@@ -143,51 +141,12 @@ class Handler(BaseHTTPRequestHandler):
     do_POST = do_GET
 
 
-def export(review):
-    if review.folder != review.root / ".review":
-        raise ValueError("Use the dedicated exporter for this workspace.")
-    base = review.base()
-    if not base["reviewed"]:
-        raise ValueError("Granska minst ett dokument först.")
-    validate(base)
-    folder = review.root / "data"
-    folder.mkdir(parents=True, exist_ok=True)
-    with data_lock(folder):
-        files = [folder / "courses.json", folder / "sessions.json"]
-        previous = {file.stem: json.loads(file.read_bytes()) if file.exists() else None for file in files}
-        write_json(review.folder / "before-export.json", previous)
-        try:
-            for file in files:
-                write_json(file, base[file.stem])
-        except OSError:
-            for file in files:
-                if previous[file.stem] is None:
-                    file.unlink(missing_ok=True)
-                else:
-                    write_json(file, previous[file.stem])
-            raise
-
-
 def main():
     parser = argparse.ArgumentParser(description="Review one catalog at a time")
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--fresh", action="store_true", help="Compatibility option. New workspaces already start empty.")
-    parser.add_argument("--export", action="store_true", help="Replace data files with the reviewed catalog")
     parser.add_argument("--no-browser", action="store_true")
-    parser.add_argument("--v2", action="store_true", help="Use the separate local SQLite workspace")
     args = parser.parse_args()
-    if args.v2:
-        from .v2.workspace import SQLiteReview
-        if args.export:
-            from .v2.exchange import stage
-            print(stage(ROOT))
-            return
-        review = SQLiteReview(ROOT)
-    else:
-        review = UploadReview(ROOT)
-    if args.export:
-        export(review)
-        return
+    review = SQLiteReview(ROOT)
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.review = review
         url = f"http://127.0.0.1:{server.server_port}/"

@@ -1,16 +1,12 @@
-import csv
 import json
-import tempfile
 import unittest
 from datetime import date
-from pathlib import Path
 
 from scripts.session_matching import link_courses
 from scripts.review import apply_decisions, build_proposals
 from scripts.build_site import public_catalog
-from scripts.catalog import application_status, json_text, save_records
+from scripts.catalog import application_status
 from scripts.models import Course, Session, SessionPart
-from scripts.sessions_csv import export_csv, import_csv
 from scripts.validate import check_catalog
 
 
@@ -29,13 +25,6 @@ def session(**changes):
 
 
 class CatalogTest(unittest.TestCase):
-    def setUp(self):
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.root = Path(folder.name)
-        self.courses = self.root / "courses.json"
-        self.courses.write_text(json_text([course().model_dump()]), encoding="utf-8")
-
     def test_explicit_course_replacement_retains_identity_and_provenance(self):
         old = course(alternativa_kurskoder=["ABC 123"], kallor=["old.pdf"], faststallande_datum="2020-01-01")
         new = course("ABC 123", innehall="Reviderat innehåll", faststallande_datum="2025-01-01")
@@ -59,28 +48,6 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(conflict.canonical_kurskoder, [])
         self.assertTrue(conflict.needs_human_review)
 
-    def test_csv_round_trip_and_stale_edit(self):
-        original = session(session_id="test", delar=[SessionPart(vecka="711")], ovrigt="Åäö,\ntext")
-        path = self.root / "sessions.csv"
-        export_csv(path, [original])
-        self.assertEqual(import_csv(path, [original])[0], [original])
-        with path.open(encoding="utf-8-sig", newline="") as handle:
-            reader = csv.DictReader(handle)
-            row = next(reader)
-            fields = reader.fieldnames
-        row["ort"] = "Lund"
-        with path.open("w", encoding="utf-8-sig", newline="") as handle:
-            writer = csv.DictWriter(handle, fields)
-            writer.writeheader()
-            writer.writerow(row)
-        updated = import_csv(path, [original])[0][0]
-        self.assertEqual(updated.ort, "Lund")
-        self.assertEqual(updated.delar, original.delar)
-        self.assertEqual(updated.kallor, original.kallor)
-        self.assertEqual(updated.ovrigt, original.ovrigt)
-        with self.assertRaisesRegex(ValueError, "stale"):
-            import_csv(path, [original.model_copy(update={"ort": "Umeå"})])
-
     def test_validation_and_deadlines(self):
         bad = session(session_id="test", canonical_kurskod="DEF456", canonical_kurskoder=["DEF456"])
         self.assertTrue(check_catalog([course()], [bad])["errors"])
@@ -100,13 +67,6 @@ class CatalogTest(unittest.TestCase):
         self.assertNotIn("datum_raw", projection["sessions"][0]["delar"][0])
         for value in ("local.pdf", "Internal note", "internal@example.invalid"):
             self.assertNotIn(value, json.dumps(projection))
-
-    def test_stale_snapshot_leaves_file_intact(self):
-        original = self.courses.read_bytes()
-        with self.assertRaisesRegex(ValueError, "changed"):
-            save_records(self.courses, [course("DEF456")], b"[]")
-        self.assertEqual(self.courses.read_bytes(), original)
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,16 +17,12 @@ from scripts.v2.__main__ import audit
 from scripts.v2.audit import findings
 from scripts.v2.contracts import Part, schemas, validate
 from scripts.v2.dates import infer_dates, period_hint, week_window
-from scripts.v2.evaluate import inventory, replay
 from scripts.v2.evidence import facts
-from scripts.v2.exchange import csv_export, csv_preview, current, stage
+from scripts.v2.exchange import csv_export, csv_preview, current, publish, stage
 from scripts.v2.publication import project, read_public, site_catalog
 from scripts.v2.reconcile import GroupAnswer, reconcile, schedule_alternatives
 from scripts.v2.store import EMPTY, commit, connection, load_public, verify_backup
 from scripts.v2.workspace import SQLiteReview
-from scripts.v2.trial import trial
-from scripts.uploads import UploadReview
-from scripts.review_server import export
 
 
 def course(code="AAA123456789", **fields):
@@ -249,7 +245,7 @@ class ReviewRoundTrip(unittest.TestCase):
         self.change("reopen",sha256=digest)
         self.decide("reject")
         self.assertEqual(self.review.preview()["sessions"],[])
-        self.assertEqual(len(audit(self.root,True)["issues"]),2)
+        self.assertEqual(len(audit(self.root)["issues"]),2)
         with connection(self.review.path,readonly=True) as db:
             self.assertEqual(load_public(db,1),pair)
             self.assertEqual(db.execute("SELECT count(*) FROM observation").fetchone()[0],2)
@@ -402,35 +398,6 @@ class ReviewRoundTrip(unittest.TestCase):
         self.assertIn("kursgrupp",item["advice"]["conflicting_fields"])
         self.assertEqual(item["category"],"conflict")
 
-    def test_trial_replays_fixtures_only_in_new_destination(self):
-        self.review = UploadReview(self.root)
-        for n in (1,2):
-            pdf = self.root / f"{n}.pdf"
-            with pdfium.PdfDocument.new() as doc:
-                doc.new_page(200+n,300)
-                doc.save(pdf)
-            self.review.select(self.review.state()["revision"],name=pdf.name,content=pdf.read_bytes())
-            digest = self.review.state()["current"]["sha256"]
-            doc = dict(origin="test",courses=[course()] if n==1 else [],
-                       sessions=[] if n==1 else [session(vecka="714",datum_raw="ESO")])
-            write_json(self.root/".cache/extractions"/(digest+".json"),doc)
-            self.change("prepare")
-            self.decide()
-        export(self.review)
-        original = inventory(self.root)
-        self.assertEqual(replay(self.root)["agreement_only"]["paired"],2)
-        target = self.root/"trial"
-        result = trial(self.root,target)
-        self.assertTrue(result["verified"])
-        self.assertFalse(result["sessions"]["removed"])
-        self.assertEqual(SQLiteReview(target).base(),self.review.base())
-        self.assertEqual(inventory(self.root),original)
-        with self.assertRaises(FileExistsError):
-            trial(self.root,target)
-        write_json(self.root/"data/sessions.json",[])
-        with self.assertRaises(ValueError):
-            trial(self.root,self.root/"divergent")
-
     def test_staged_site_and_manual_edits(self):
         self.complete()
         folder = Path(stage(self.root)["directory"])
@@ -441,12 +408,55 @@ class ReviewRoundTrip(unittest.TestCase):
         self.assertFalse(stage(self.root)["diff"]["sessions.json"]["changed"])
         self.assertEqual((folder/"sessions.json").read_bytes(),before)
         output = self.root/"site"
-        with patch.object(sys,"argv",["build_site","--v2","--data-dir",str(folder),"--output",str(output)]):
+        with patch.object(sys,"argv",["build_site","--data-dir",str(folder),"--output",str(output)]):
             build_site.main()
         self.assertEqual(json.loads((output/"catalog.json").read_bytes()),self.review.preview())
         (folder/"sessions.json").write_bytes(b"[]")
         with self.assertRaises(ValueError):
             stage(self.root)
+
+    def test_publish_requires_a_current_unmodified_preview(self):
+        self.complete()
+        with self.assertRaisesRegex(ValueError,"export"):
+            publish(self.root)
+        directory = Path(stage(self.root)["directory"])
+        data = self.root / "data"
+        self.assertFalse(data.exists())
+        write_json(data / "courses.json", [course()])
+        write_json(data / "sessions.json", [session()])
+        self.assertEqual(len(build_site.read_catalog(data)["courses"]), 1)
+        with self.assertRaisesRegex(ValueError,"changed since"):
+            publish(self.root)
+        stage(self.root)
+        previous = (data / "courses.json").read_bytes()
+        self.assertTrue(publish(self.root)["changed"])
+        self.assertEqual(previous, (directory / "before-publish/courses.json").read_bytes())
+        self.assertEqual(build_site.read_catalog(data), self.review.preview())
+        self.assertFalse(publish(self.root)["changed"])
+        self.upload(2, courses=[course("BBB123456789")], sessions=[])
+        self.decide()
+        with self.assertRaisesRegex(ValueError, "newer review"):
+            publish(self.root)
+        stage(self.root)
+        (directory / "courses.json").write_bytes(b"[]")
+        with self.assertRaisesRegex(ValueError, "staged"):
+            publish(self.root)
+        self.assertEqual(len(read_public(data)[0]), 1)
+
+    def test_publish_rolls_back_both_files_on_failure(self):
+        self.complete()
+        data = self.root / "data"
+        for name in ("courses.json","sessions.json"):
+            write_json(data / name, [])
+        stage(self.root)
+        replace = Path.replace
+        def fail_second(source, dest):
+            if dest == data / "sessions.json":
+                raise OSError("locked")
+            return replace(source, dest)
+        with patch.object(Path, "replace", fail_second), self.assertRaisesRegex(OSError, "locked"):
+            publish(self.root)
+        self.assertEqual(read_public(data), ([], []))
 
     def test_csv_preview_does_not_mutate(self):
         digest = self.complete()

@@ -1,14 +1,13 @@
 ﻿import tempfile
 import unittest
-import json
+import pypdfium2 as pdfium
 from pathlib import Path
 from unittest.mock import patch
 
 from scripts.catalog import write_json
-from scripts.import_queue import file_hash, load_queue, next_item
 from scripts.models import Course
-from scripts.review import Review
-from scripts.review_server import export
+from scripts.v2.workspace import SQLiteReview
+from scripts.v2.exchange import stage
 
 
 class ReviewTest(unittest.TestCase):
@@ -21,36 +20,36 @@ class ReviewTest(unittest.TestCase):
         (self.root / "data").mkdir()
         for name in ("courses", "sessions"):
             write_json(self.root / "data" / f"{name}.json", [])
-        self.review = Review(self.root)
+        self.review = SQLiteReview(self.root)
+        self.enterContext(patch("scripts.v2.reconcile.ask", side_effect=RuntimeError("Offline test")))
+        self.extract = self.enterContext(patch("scripts.v2.reconcile.extract_document"))
         self.pages = patch("scripts.review.page_text", return_value=["Kurskod A1 Testkurs"])
         self.pages.start()
         self.addCleanup(self.pages.stop)
 
     def document(self, name, code):
         pdf = self.root / "input" / name
-        pdf.write_bytes(code.encode())
+        with pdfium.PdfDocument.new() as doc:
+            doc.new_page(250+len(name),300)
+            doc.save(pdf)
         row = Course(canonical_kurskod=code, kursbenamning="Testkurs", kursgrupp="Övrigt")
-        write_json(self.root / ".cache/extractions" / f"{file_hash(pdf)}.json",
-                   {"courses": [row.model_dump()], "sessions": [], "origin": "fixture"})
+        self.extract.return_value = dict(courses=[row.model_dump()],sessions=[],origin="fixture")
+        self.review.select(self.review.state()["revision"],name=name,content=pdf.read_bytes())
         return pdf
 
     def change(self, action, **kwargs):
         self.review.change(dict(action=action, revision=self.review.state()["revision"], **kwargs))
 
-    def test_discovery_renames_removals_and_new_versions(self):
-        path = self.document("brand new.PDF", "A1")
-        key = next_item(self.root)["sha256"]
-        self.change("prepare")
-        renamed = path.rename(path.with_name("new name.pdf"))
-        self.assertIsNotNone(self.review.state()["package"])
-        self.document("another.pdf", "A1")
-        self.assertEqual(len(load_queue(self.root)["documents"]), 1)
-        renamed.unlink()
-        self.document("another.pdf", "NEW")
-        self.assertNotEqual(next_item(self.root)["sha256"], key)
-        self.assertIsNone(self.review.state()["package"])
-        (self.root / "input/another.pdf").unlink()
-        self.assertIsNone(next_item(self.root))
+    def test_empty_start_ignores_archives_public_files_and_input(self):
+        for name in (".review_old/catalog.json", ".cache_old/import-queue.json",
+                     "reports_old/manifest.json", "data/courses.json"):
+            write_json(self.root/name, {"invalid": "unused"})
+        (self.root/"input/new.pdf").write_bytes(b"not an upload")
+        state = SQLiteReview(self.root).state()
+        self.assertEqual(state["queue"], [])
+        self.assertIsNone(state["current"])
+        self.assertEqual(state["catalog"]["courses"], [])
+        self.assertFalse((self.root/".review/catalog.json").exists())
 
     def test_bulk_acceptance_rejects_stale_or_already_reviewed_items(self):
         self.document("first.pdf", "A1")
@@ -69,11 +68,9 @@ class ReviewTest(unittest.TestCase):
             self.change("bulk", ids=[match["id"]])
 
     def test_approval_clears_old_comments_but_keeps_manual_notes(self):
-        pdf = self.document("first.pdf", "A1")
-        cache = self.root / ".cache/extractions" / f"{file_hash(pdf)}.json"
-        document = json.loads(cache.read_bytes())
+        self.document("first.pdf", "A1")
+        document = self.extract.return_value
         document["courses"][0].update(review_note="kursgrupp: Osäker grupp", needs_human_review=True)
-        write_json(cache, document)
         self.change("prepare")
         item = self.review.state()["package"]["items"][0]
         self.assertEqual(set(item["flags"]), {"kursgrupp"})
@@ -90,11 +87,12 @@ class ReviewTest(unittest.TestCase):
         first = self.document("one.pdf", "A1")
         self.change("prepare")
         first_state = self.review.state()
-        self.document("next.pdf", "B2")
+        with self.assertRaises(ValueError):
+            self.document("next.pdf", "B2")
         item = first_state["package"]["items"][0]
         decision = dict(action="later", row={**item["candidate"], "syfte": "Reviewed"}, marks=["syfte"])
         self.change("save", id=item["id"], decision=decision)
-        self.review = Review(self.root)
+        self.review = SQLiteReview(self.root)
         saved = self.review.state()["package"]["items"][0]["decision"]
         self.assertEqual(saved, decision)
         with self.assertRaises(ValueError):
@@ -105,6 +103,7 @@ class ReviewTest(unittest.TestCase):
         self.change("save", id=item["id"], decision=decision)
         self.change("finish")
         first.unlink()
+        self.document("next.pdf","B2")
         self.change("prepare")
         state = self.review.state()
         self.assertEqual(state["catalog"]["courses"][0]["syfte"], "Reviewed")
@@ -113,6 +112,6 @@ class ReviewTest(unittest.TestCase):
         self.change("save", id=new["id"], decision=dict(action="accept", target="A1", row=decision["row"]))
         self.change("finish")
         self.assertEqual(self.review.base()["courses"][0]["alternativa_kurskoder"], ["B2"])
-        self.assertIsNone(next_item(self.root))
-        export(self.review)
-        self.assertIn("Reviewed", (self.root / "data/courses.json").read_text())
+        self.assertIsNone(self.review.state()["current"])
+        folder = Path(stage(self.root)["directory"])
+        self.assertIn("Reviewed", (folder / "courses.json").read_text())

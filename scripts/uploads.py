@@ -1,49 +1,22 @@
 """Local, content-addressed uploads. Completed versions stay immutable during edits."""
-import json
 import hashlib
 import re
 from uuid import uuid4
 
-from .catalog import data_lock, fingerprint, write_json
+from .catalog import data_lock, fingerprint
 from .syllabus import CONTENT
-from .review import Review, apply_decisions
+from .review import ReviewActions, apply_decisions
 from .review_notes import refresh_course_notes
 from .review_rules import GROUP_RULES
 from .review_sessions import part_offers, refresh_pending_combinations
 from .references import learn_edits
 
 
-class UploadReview(Review):
-    def preview(self):
-        from .build_site import public_catalog
-        from .models import Course, Session
-        base = self.base()
-        return public_catalog([Course.model_validate(c) for c in base["courses"]],
-                              [Session.model_validate(s) for s in base["sessions"]])
-
-    def read_package(self, path):
-        return json.loads(path.read_bytes()) if path.exists() else None
-
-    def discard_active(self):
-        self.active.unlink(missing_ok=True)
-
-    def publish_revision(self, current, updated):
-        write_json(self.path, updated)
-        self.discard_active()
-
-    def __init__(self, root, fresh=True):
-        super().__init__(root, fresh)
-        self.active = self.folder / "active.json"
-        self._lessons = None
+class UploadWorkflow(ReviewActions):
+    """Manage a single active upload and replay later decisions on re-review."""
 
     def package_path(self, item, base):
         return self.folder / "drafts" / (item["draft"] + ".json")
-
-    def previous_pdf(self, item, path):
-        return path
-
-    def after_document(self, rows, current):
-        return rows
 
     def with_lessons(self, base):
         # Reconstruct missing lessons from older reviews without editing history.
@@ -57,16 +30,6 @@ class UploadReview(Review):
             memory = learn_edits(self.read_version(version)["items"], memory, base["courses"])
         self._lessons = versions, memory
         return {**base, "learning": memory}
-
-    def snapshot(self, value):
-        key = fingerprint(value)
-        file = self.folder / "history" / (key + ".json")
-        if not file.exists():
-            write_json(file, value)
-        return key
-
-    def read_version(self, key):
-        return json.loads((self.folder / "history" / (key + ".json")).read_bytes())
 
     def state(self):
         current = self.base()
@@ -117,8 +80,6 @@ class UploadReview(Review):
             if content is not None:
                 pdf.parent.mkdir(parents=True, exist_ok=True)
                 pdf.write_bytes(content)
-            elif previous and not pdf.exists():
-                pdf = self.previous_pdf(item, pdf)
             if not pdf.exists():
                 raise ValueError("Ladda upp samma PDF igen.")
             item["path"] = pdf.relative_to(self.root).as_posix()

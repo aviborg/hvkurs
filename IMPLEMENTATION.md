@@ -1,28 +1,19 @@
-# Catalog v2 implementation plan
+# Catalog architecture and verification
 
-**Status — opt-in implementation with a local migration wizard.**
-[README.md](README.md) describes the read-only audit, separate SQLite review
-server, offline comparison, staging, trial and migration commands. The existing importer
-and Pages build remain the defaults.
+**SQLite is the only review backend.** Start it with `python -m scripts.review_server`.
+[README.md](README.md) covers the operating commands. [scripts/v2](scripts/v2)
+owns evidence, reconciliation, revisions, checks and public contracts. Shared
+modules handle PDF extraction, proposals, upload and human decisions.
 
-The implementation in [scripts/v2](scripts/v2) reuses the upload, extraction
-and decision logic. SQLite keeps immutable versions alongside a relational
-publication model. The adapter retains the earlier internal record shapes in
-private snapshots so decisions can be replayed. A description from a schedule
-can be preserved with `typ = beskrivning` even without a formal syllabus.
-Public JSON excludes raw source fields. Legacy exports remain unchanged.
+The review database stores source-shaped snapshots and a relational public
+projection for each revision. Course descriptions without a formal syllabus
+can use `typ = beskrivning`. Direct edits require a preview and confirmation.
+They replay at their document boundary. Source conflicts remain visible to
+the reviewer. The audit and CSV preview are advisory.
 
-The migration wizard requires explicit decisions on high-priority findings.
-It previews the resulting registration counts and records approved corrections
-in a separate revision after the historical documents. Replaying a historical
-document reapplies those decisions at that boundary. Incompatible values stop
-the replay. Legacy exports and the default Pages workflow remain unchanged.
-
-Coverage detection uses headings and timetable patterns and can
-miss rows. The audit is advisory. It does not settle findings or apply CSV
-proposals. Group comparison uses retrieved candidates and source excerpts.
-Live model quality, latency, cost and a genuinely unseen document still need
-evaluation before switching. The remaining sections describe the target design.
+The following sections describe the design and quality goals. Coverage
+checks can miss rows. Live model accuracy, latency and cost still need to
+be measured on the fresh import.
 
 ## 1. Decisions and success criteria
 
@@ -42,7 +33,7 @@ must see which interpretation the importer proposes and why.
 - A clean clone can validate and build the site offline once dependencies are
   installed. The build needs neither private documents nor API credentials.
 - Measure missed records, incorrect merges, review effort, runtime and token
-  use against the current importer before switching over.
+  use against independently checked records and the archived run.
 
 ## 2. Current system and target architecture
 
@@ -53,8 +44,7 @@ codes often serve as identity. Matching, grouping and corrections are spread
 across several steps. A correction can affect many references, and a later
 document can expose an incorrect decision in a finished review.
 
-Keep the working adapters during the transition. Introduce a shared model
-between extraction, reconciliation, review and publication.
+The SQLite workspace connects extraction, reconciliation, review and publication.
 
 ```mermaid
 flowchart TD
@@ -86,8 +76,8 @@ retrieval, AI and auditing can propose changes without editing accepted facts.
 **Never upload the SQLite database or its backups to GitHub.** Store the
 working database locally at `.review/v2/catalog.sqlite3`.
 The current [ignore rules](.gitignore) already
-cover that path and SQLite journal, WAL and shared-memory files. The separate
-directory keeps v2 isolated from the existing review workspace.
+cover that path and SQLite journal, WAL and shared-memory files. The server
+uses only this workspace and ignores archived runs.
 
 | Location | Ownership and retention |
 | --- | --- |
@@ -123,7 +113,7 @@ and check examples in CI. Keep SQL migrations and schema tests in Git.
 
 Use stable opaque text IDs, allocated once, for courses, variants, sessions
 and parts. A corrected name, code, location or date must leave the ID intact.
-Preserve existing `session_id` values during migration where unique. Never
+Preserve existing `session_id` values across revisions where unique. Never
 derive identity from a mutable title or make a code the primary key.
 
 The tables below are proposed logical schemas. Each row has an ID unless a
@@ -232,10 +222,9 @@ course does not exist.
 
 ## 6. Example public contracts
 
-Proposed v2 excerpts use Swedish field names. These are illustrative
-records with synthetic IDs. During transition keep a separate adapter for the
-current JSON arrays and [site builder](scripts/build_site.py). Change the
-published format only when its readers and schema tests are ready together.
+The following examples use synthetic IDs. The [public schemas](schemas/v2)
+define the export format. The [site builder](scripts/build_site.py) can
+also read the existing flat export until the first verified publication.
 
 A shared course with audience-specific registration codes can appear in
 `courses.json` as follows.
@@ -438,14 +427,13 @@ only the two published JSON files as catalog data. Preserve course links and fil
 including past and cancelled sessions. Calculate time-sensitive application
 status at display time using the Swedish calendar date.
 
-Keep CSV as an optional editing interface. In v2, import edits as proposed
-changes keyed by stable IDs and revision. Show a dry run, reject stale edits
-and protect derived fields. An omitted row never means deletion. Until that
-adapter exists, the current CSV commands still edit only exported data.
+CSV review is optional. Preview proposed edits against stable IDs and the
+exported revision. Omitted rows never mean deletion. Save corrections in
+the review UI so that future exports use the accepted values.
 
-## 10. Evaluation before migration
+## 10. Verification from an empty workspace
 
-Freeze a baseline from the existing importer. Use synthetic fixtures in Git
+Keep the previous run as a separate reference. Use synthetic fixtures in Git
 and private, read-only replay inputs locally. Run all writes in disposable
 workspaces. Replay in document order with only earlier accepted information
 available at each step. Hold out at least one catalog from tuning. Never give
@@ -474,33 +462,15 @@ Compare cold and warm runs on the same fixtures. Require all safety cases to
 pass, no silent destructive changes and no regression in verified matching
 quality. Agree on numerical improvement targets after recording the baseline.
 
-## 11. Delivery sequence and rollback
+## 11. Release and recovery
 
-Each phase ends with an independently testable result. Keep the existing
-workflow usable until the final switch.
-
-| Phase | Deliverable | Exit check |
-| --- | --- | --- |
-| 1. Baseline | Isolated replay harness and independently checked examples | Reproducible current results, disputed cases separated |
-| 2. Contracts | Pydantic contracts, JSON Schemas, SQLite migrations and ID mapping | Example round trips, constraints and backup restore pass |
-| 3. Evidence | Page-aware observations, coverage report and separate caches | Missing rows are visible. Reconciliation reruns without extraction |
-| 4. Matching | Local retrieval, grouped comparisons and bounded AI proposals | Compare accuracy, review burden and cost with phase 1 |
-| 5. Review and audit | Existing UI backed by proposed changes, reversible decisions and historical audit | Saved draft protections, conflict review and replay tests pass |
-| 6. Export | Compatibility adapter, v2 JSON, CSV preview and Pages build | Clean clone builds offline. Links, privacy and deterministic output verified |
-| 7. Migration | Explicitly initiated copy into a new workspace, comparison report and controlled cutover | Reviewer approves differences and a restore rehearsal succeeds |
-
-Migration begins with a read-only inventory of the existing working catalog,
-history, drafts and exported JSON. Report any divergence. Preserve source
-hashes, original IDs, decisions, import order and unresolved references.
-Never silently treat exported edits as reviewed facts. If only published JSON
-survives, label its origin and missing evidence explicitly.
-
-Run trial conversions on isolated copies. Compare counts, identities,
-relationships, course text, registration codes, dates, parts and public output
-per record. Require an explanation for every split, merge or omission.
-Do not overwrite or automatically migrate a live workspace on server startup.
-
-Before switching, back up the original workspace and finish or explicitly
-transfer open drafts. Keep the old implementation and workspace available.
-If verification fails, discard the trial copy and continue with the old
-workflow. After cutover, preserve any new decisions before switching back.
+1. Keep the previous workspace and caches private and separate. The active
+   server reads `.review/v2/` only. Verify each upload before continuing.
+2. Run the audit and resolve material discrepancies using the PDF evidence.
+   Independent imports can allocate different opaque IDs. Compare course
+   codes, aliases, names, audience, region and meeting dates as well as counts.
+3. Stage and preview the public files. Only an explicit `python -m scripts.v2 publish`
+   updates `data/`. Keep the checked-in pair until the comparison is complete.
+4. Commit both JSON files together. The Pages build needs no review workspace.
+   To recover a previous publication, use the matching pair from Git. Keep a
+   separate backup of the full private workspace for recovering review history.

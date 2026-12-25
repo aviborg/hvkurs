@@ -250,31 +250,28 @@ function render() {
   }));
   $("position").textContent=current?.version?"GRANSKA IGEN":"LOKAL IMPORT";
   const info=$("evidenceInfo");
-  info.hidden=!state.v2;
   info.replaceChildren();
-  if(state.v2) {
-    $("position").textContent+=" · V2 · SEPARAT ARBETSKATALOG";
-    if(state.backupWarning) info.append(el("p",state.backupWarning,"warning"));
-    const usage=state.package?.usage;
-    if(usage) info.append(el("p",[
-      state.package.observations.length+" källposter",usage.calls+" AI-anrop",
-      usage.hits+" cacheträffar",(usage.input_tokens+usage.output_tokens)+" token"
-    ].join(" · ")));
-    const coverage=state.package?.coverage || [];
-    if(coverage.length) {
-      const box=el("details"), list=el("ul");
-      const labels={unlocated:"Sidträff saknas",unpaired:"Saknar kopplat förslag",
-        missing_syllabus:"Möjlig saknad kursplan",check_schedule_count:"Kontrollera antalet schemarader"};
-      box.append(el("summary","Kontrollera källan · "+coverage.length+" möjliga avvikelser"));
-      for(const c of coverage) {
-        const li=el("li",[labels[c.kind],c.name,c.count&&"skillnad "+c.count].filter(Boolean).join(" · "));
-        if(c.page) li.append(button("Sida "+c.page,()=>showPage(c.page)));
-        list.append(li);
-      }
-      box.append(list);
-      info.append(box);
+  if(state.backupWarning) info.append(el("p",state.backupWarning,"warning"));
+  const usage=state.package?.usage;
+  if(usage) info.append(el("p",[
+    state.package.observations.length+" källposter",usage.calls+" AI-anrop",
+    usage.hits+" cacheträffar",(usage.input_tokens+usage.output_tokens)+" token"
+  ].join(" · ")));
+  const coverage=state.package?.coverage || [];
+  if(coverage.length) {
+    const box=el("details"), list=el("ul");
+    const labels={unlocated:"Sidträff saknas",unpaired:"Saknar kopplat förslag",
+      missing_syllabus:"Möjlig saknad kursplan",check_schedule_count:"Kontrollera antalet schemarader"};
+    box.append(el("summary","Kontrollera källan · "+coverage.length+" möjliga avvikelser"));
+    for(const c of coverage) {
+      const li=el("li",[labels[c.kind],c.name,c.count&&"skillnad "+c.count].filter(Boolean).join(" · "));
+      if(c.page) li.append(button("Sida "+c.page,()=>showPage(c.page)));
+      list.append(li);
     }
+    box.append(list);
+    info.append(box);
   }
+  info.hidden=!info.childElementCount;
   $("file").textContent=current?.name || "Välj en kurskatalog";
   $("choose").hidden=!!current;
   $("close").hidden=!current;
@@ -297,7 +294,7 @@ function render() {
   main.disabled=!!state.package && count!==items.length;
   main.onclick=()=>{
     if(!confirmLeave()) return;
-    if(state.v2 && current?.version && state.package) return previewRevision();
+    if(current?.version && state.package) return previewRevision();
     if(state.package && !confirm("Spara godkända poster i arbetskatalogen och gå vidare?")) return;
     $("filter").value="all";
     $("search").value="";
@@ -998,7 +995,7 @@ for(const id of ["search","filter"]) {
 if ("BroadcastChannel" in window) {
   const updates = new BroadcastChannel("catalog-review");
   updates.onmessage = event => {
-    if(event.data==="corrected" && state?.v2 && !state.current && !dirty) request();
+    if(event.data==="corrected" && state && !state.current && !dirty) request();
   };
 }
 request();

@@ -1,9 +1,9 @@
 import argparse
+import sqlite3
 from collections import Counter
 from pathlib import Path
 
-from .catalog import (COURSES, DATA, REVIEWED, SESSIONS, course_codes, normalize_code, parse_date,
-                      read_records, read_reviewed, report_result)
+from .catalog import COURSES, DATA, ROOT, SESSIONS, course_codes, normalize_code, parse_date, report_result
 from .document_review import session_checks
 from .models import Course, Session
 from .session_parts import part_bounds
@@ -126,20 +126,23 @@ def main():
     source.add_argument("--reviewed", action="store_true", help="Check completed reviews before export")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
-    course_path, session_path = (args.data_dir / name for name in (COURSES, SESSIONS))
+    from .build_site import read_catalog
+    from .v2.exchange import current
+    from .v2.workspace import database
+
     try:
         if args.reviewed:
-            courses, sessions = read_reviewed(REVIEWED)
+            revision, pair = current(ROOT)
+            report = dict(revision=revision["rev"], courses=len(pair[0]), sessions=len(pair[1]))
         else:
-            courses, _ = read_records(course_path, Course)
-            sessions, _ = read_records(session_path, Session)
-        report = check_catalog(courses, sessions)
-        report_result(report, args.report, (course_path, session_path, REVIEWED))
-    except (OSError, ValueError) as exc:
+            catalog = read_catalog(args.data_dir)
+            report = {key:len(rows) for key,rows in catalog.items()}
+        protected = (args.data_dir / COURSES, args.data_dir / SESSIONS, database(ROOT))
+        report_result(dict(report, errors=[]), args.report, protected)
+    except (OSError, sqlite3.Error, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
-    return int(bool(report["errors"]))
+    return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -54,6 +54,7 @@ def project(snapshot, registry, basis=None):
     active = {k:ids[c["canonical_kurskod"]] for c in view["courses"]
               for k in [c["canonical_kurskod"], *c["alternativa_kurskoder"]]}
     raw = {s.session_id:s for s in sessions}
+    shared = snapshot.get("shared", {})
     grouped, names = {}, {}
 
     def reference(ref):
@@ -67,19 +68,21 @@ def project(snapshot, registry, basis=None):
     for c in view["courses"]:
         key, name = c["canonical_kurskod"], c["kursbenamning"]
         cid, vid = ids[key]
+        imported = shared.get("variants", {}).get(vid, {})
+        audience = c.get("malgrupp") or imported.get("audience")
         group = grouped.setdefault(cid, dict(id=cid, kursbenamning=name, kursgrupp=c["kursgrupp"],
                                             varianter=[], befattningstaggar=[], komponenter=[]))
         if group["kursbenamning"] != name:
             raise ValueError(f"Confirm the name of the shared course {key}")
         group["befattningstaggar"] += [t for t in c["befattningstaggar"]
-                                       if t not in group["befattningstaggar"] and t != c.get("malgrupp")]
+                                       if t not in group["befattningstaggar"] and t != audience]
         if "|" in key:
             group["komponenter"] = [active[k][0] for k in course_codes(key) if k in active]
-        group["varianter"].append(dict(id=vid, kurskod=key if "|" not in key and
-                                        normalize_code(name) != key else None,
+        coded = imported["coded"] if imported.get("key")==key else normalize_code(name) != key
+        group["varianter"].append(dict(id=vid, kurskod=key if "|" not in key and coded else None,
                                         alternativa_kurskoder=c["alternativa_kurskoder"],
-                                        malgrupp=c.get("malgrupp")))
-        names[vid] = (name, c.get("malgrupp"))
+                                        malgrupp=audience))
+        names[vid] = (name, audience)
         if c["har_kursplan"] or has_description(c):
             content = {field:c[field] for field in Syllabus.model_fields if field in c}
             content["typ"] = "kursplan" if c["har_kursplan"] else "beskrivning"
@@ -90,6 +93,9 @@ def project(snapshot, registry, basis=None):
             content["ger_behorighet_till"] = [reference(r) for r in c["ger_behorighet_till"]]
             if group.setdefault("kursplan", content) != content:
                 raise ValueError(f"Review differing syllabi before combining variants of {name}")
+    imported_variants = shared.get("variants", {})
+    for group in grouped.values():
+        group["varianter"].sort(key=lambda v: imported_variants.get(v["id"], {}).get("position",len(ids)))
     public_sessions = []
     for s in view["sessions"]:
         row = raw[s["session_id"]]
@@ -104,6 +110,7 @@ def project(snapshot, registry, basis=None):
             if k in active and active[k][1] in variants and k not in keys:
                 registration[active[k][1]] = k
         parts = []
+        prior_parts = shared.get("parts", {}).get(row.session_id, [])
         for n, p in enumerate(row.delar or [row]):
             label = getattr(p, "benamning", row.del_av_kurs)
             days = getattr(p, "dagar", None)
@@ -112,10 +119,16 @@ def project(snapshot, registry, basis=None):
             part = dict(benamning=label, form=mode, dagar=days, startdatum=p.startdatum, slutdatum=p.slutdatum)
             if not (p.startdatum or p.slutdatum) and not (days and mode == "distans"):
                 part["period"] = period_hint(p.datum_raw, row.ar)
+            prior = prior_parts[n] if n < len(prior_parts) else {}
+            if prior and all(prior.get(k)==part.get(k) for k in ("benamning","dagar","startdatum","slutdatum")):
+                part["form"] = prior["form"]
+                part["period"] = prior.get("period")
             for field in ("startdatum", "slutdatum"):
                 origin = (basis or {}).get((row.session_id, n, field))
                 if origin and origin[0] == part[field] and part[field]:
                     part[field + "_kalla"] = origin[1]
+                elif part[field] and prior.get(field)==part[field]:
+                    part[field + "_kalla"] = prior.get(field + "_kalla")
             parts.append(part)
         public_sessions.append(Session(
             id=row.session_id, variant_ids=variants, registreringskoder=registration,

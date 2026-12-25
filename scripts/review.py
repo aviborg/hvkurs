@@ -361,6 +361,8 @@ def apply_decisions(base, package):
         table[row[key]] = row
 
     rows = {kind: list(table.values()) for kind, table in tables.items()}
+    if "shared" in base:
+        rows["shared"] = base["shared"]
     if retained:
         rows["retained"] = retained
     learning = learn_edits(package["items"], base.get("learning", {}), rows["courses"])

@@ -117,6 +117,10 @@ def date_sources(packages, edits=()):
         for event in edits:
             if event["documents"] != pos:
                 continue
+            if "sync" in event:
+                # The synchronized projection records the provenance through
+                # this boundary. Only later reviews should supersede it.
+                basis.clear()
             for edit in event["changes"]:
                 field = edit["field"]
                 if field in ("startdatum", "slutdatum"):
@@ -214,7 +218,7 @@ def record_review(db, rev, digest, package):
                            [(rev,pid,field,obs,origin) for obs in item.get("observations") or [None]])
 
 
-def commit(path, snapshot, versions, expected, *, marks=None):
+def commit(path, snapshot, versions, expected, *, marks=None, synchronization=None):
     """Record a full accepted snapshot and its rebuildable public projection atomically."""
     with connection(path) as db:
         db.execute("BEGIN IMMEDIATE")
@@ -223,9 +227,19 @@ def commit(path, snapshot, versions, expected, *, marks=None):
             raise ValueError("Katalogen har ändrats. Ladda om sidan.")
         history = snapshot["history"]
         ids = registry(db)
+        if synchronization:
+            from .sync import remember
+            state, imported, expected_pair = synchronization
+            for key, identity in imported.items():
+                if key in ids and ids[key] != identity:
+                    raise ValueError(f"{key} har en annan identitet i den lokala katalogen.")
+                ids[key] = identity
+            remember(db,state)
         basis = date_sources((versions[h["version"]] for h in history),
                              snapshot.get("direct_edits", []))
         projection = project(snapshot, ids, basis)
+        if synchronization and projection != expected_pair:
+            raise ValueError("Synkronisering avbruten. Alla publicerade uppgifter kunde inte bevaras.")
         rev = db.execute("INSERT INTO revision(digest,snapshot) VALUES(?,?)",
                          (fingerprint(snapshot), encode(snapshot))).lastrowid
         for pos, entry in enumerate(history):

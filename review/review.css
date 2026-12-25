@@ -8,6 +8,14 @@ header span{color:#beda8d;margin:0 10px}
 header a{color:#e2f2c9;font-size:.92rem}
 header nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 main{max-width:1700px;margin:auto}
+#sync {padding:1.2rem;background:white;border:1px solid var(--line);border-radius:.7rem;margin-bottom:2rem}
+#sync fieldset{margin:1rem 0;border:1px solid var(--line);min-width:0}
+#sync legend{font-weight:650}
+#sync pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.5rem 0}
+.syncOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin-top:.7rem}
+.syncOptions label{cursor:pointer;background:#f3f5ef;padding:1rem;border:2px solid transparent;border-radius:.5rem}
+.syncOptions label:has(:checked){background:#e2f2c9;border-color:var(--green)}
+.syncOptions input[type=radio]{width:auto;margin-right:.5rem;accent-color:var(--green)}
 #document{padding-block:20px 10px}
 #document>div:first-child{flex:1;min-width:0}
 h1,h2{font-size:clamp(1.3rem,2vw,1.75rem);letter-spacing:-.03em;line-height:1.25;margin-block:5px 10px;overflow-wrap:anywhere}

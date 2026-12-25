@@ -7,6 +7,8 @@ from tempfile import TemporaryDirectory
 from ..catalog import COURSES, SESSIONS, data_lock, file_hash, write_json
 from ..review_rules import course_group
 from .contracts import Session, validate
+from .baseline import content_digest, read_files, serialize, verify_handoff
+from .sync import check_current, remember
 from .publication import read_public, site_catalog
 from .store import connection, load_public
 from .workspace import database
@@ -40,6 +42,7 @@ def changes(before, after):
 
 
 def stage(root):
+    check_current(root, database(root))
     folder = root / "reports/v2"
     folder.mkdir(parents=True, exist_ok=True)
     with data_lock(folder), TemporaryDirectory(dir=folder) as temp:
@@ -50,6 +53,7 @@ def stage(root):
             write_json(work / name, [r.model_dump(exclude_none=True) for r in rows])
         if read_public(work) != pair:
             raise ValueError("Export round trip failed")
+        verify_handoff(pair)
         preview = site_catalog(*pair)
         manifest = folder / "manifest.json"
         previous = json.loads(manifest.read_bytes()) if manifest.exists() else {}
@@ -83,13 +87,14 @@ def stage(root):
                     preview={k:len(v) for k,v in preview.items()})
 
 
-def publish(root):
+def publish(root, *, replace=False):
     """Only copy a staged revision to tracked files when explicitly requested."""
     folder, data = root / "reports/v2", root / "data"
     if not (folder / "manifest.json").is_file():
         raise ValueError("Run python -m scripts.v2 export first.")
     data.mkdir(exist_ok=True)
-    with data_lock(folder), data_lock(data), TemporaryDirectory(dir=data) as temp:
+    path = database(root)
+    with data_lock(path.parent), data_lock(folder), data_lock(data), TemporaryDirectory(dir=data) as temp:
         manifest = json.loads((folder / "manifest.json").read_bytes())
         revision, pair = current(root)
         if any(manifest.get(k) != v for k, v in revision.items()):
@@ -100,10 +105,15 @@ def publish(root):
         if published_hashes(work) != manifest["files"] or read_public(work) != pair:
             raise ValueError("The staged files do not match the reviewed catalog.")
         existing = published_hashes(data)
+        if existing not in (manifest["published"],manifest["files"]):
+            raise ValueError("The published files changed since export. Synchronize before publishing.")
+        state = check_current(root,path)
+        if state["empty"] and state["digest"] and not replace:
+            raise ValueError("This workspace started empty. Check the preview and use publish --replace to replace the existing catalog.")
         if existing == manifest["files"]:
+            with connection(path) as db:
+                remember(db,dict(digest=content_digest(read_files(root)),base=serialize(pair),empty=False))
             return dict(revision=revision["rev"], changed=False)
-        if existing != manifest["published"]:
-            raise ValueError("The published files changed since export. Check the changes and export again.")
         saved = folder / "before-publish"
         saved.mkdir(exist_ok=True)
         for name in FILES:
@@ -114,7 +124,9 @@ def publish(root):
             for name in FILES:
                 (work / name).replace(data / name)
                 replaced.append(name)
-        except OSError:
+            with connection(path) as db:
+                remember(db,dict(digest=content_digest(read_files(root)),base=serialize(pair),empty=False))
+        except Exception:
             for name in replaced:
                 if existing[name]:
                     (saved / name).replace(data / name)

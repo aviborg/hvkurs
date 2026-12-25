@@ -30,6 +30,38 @@ scripts or files in `input/` are required. Choose **Slutför dokument** before
 uploading the next PDF. Open **Granskad katalog** to preview finished reviews.
 Stop the server with Ctrl+C. Starting it again resumes the workspace.
 
+**A new checkout starts from both files in `data/`.** The review server
+validates `courses.json` and `sessions.json` together, then loads them into
+local SQLite. They supply the earlier courses, aliases, prerequisites,
+variants and sessions for matching and AI comparison. A new clone has no
+local PDF history, so **Granskade dokument** is empty until you complete a
+local review. Check **Granskad katalog** to see the imported records.
+
+### Continue on another computer
+
+1. On the first computer, finish the review, [export, preview and publish](#audit-and-publish).
+   Commit and push the code and **both** files in `data/` together. Staging
+   under `reports/v2/` alone does not update the files in Git.
+2. Clone or pull that commit on the next computer, install the dependencies
+   and configure the API key locally. Run `python -m scripts.review_server`.
+   Check the preview and upload the next PDF. Earlier PDFs are unnecessary.
+3. Before continuing on the first computer, pull the updated pair and start
+   the server normally. Each checkout keeps its own SQLite database.
+
+The server compares changes on disk with your local work and the last shared
+version. Independent changes merge on startup. If both sides changed the same
+field differently, **Synkronisera katalogen** shows the previous value and
+both alternatives. Select a value for each conflict and choose **Spara lokalt
+och fortsätt**. Removing a published record also requires review. If a
+document is open, finish or close the draft first. A refresh shows pending
+changes if the files changed while the server was running.
+
+Export and publication stop if the on-disk files changed since synchronization.
+The server reads the local checkout. It never fetches new commits from GitHub.
+Resolve Git conflicts and keep the JSON pair consistent before restarting.
+Only published facts travel between machines. Source excerpts, PDFs, drafts,
+review history and private error reports stay local.
+
 ### Report or correct an error in the local preview
 
 Select **Markera fel** on a course, its detail page or a session. Choose the
@@ -83,17 +115,29 @@ with the path to the backup SQLite file.
 
 ### Start a separate verification run
 
-A missing workspace starts empty. The importer never seeds from `data/` or
-scans `input/`. To preserve an existing run, stop the server and archive the
+For a clean verification run **only**, use this command on the first start.
+
+```powershell
+python -m scripts.review_server --empty
+```
+
+This skips the published baseline and refuses to reset an existing workspace.
+Resume with the normal command, without `--empty`. The server never scans
+`input/`. To preserve an existing run, stop the server and archive the
 whole `.review/` folder outside the active workspace. Keep its caches, PDFs,
 backup manifests and database together. The ignored `.review_old/`,
 `.cache_old/` and `reports_old/` folders are private archives. Leave existing
 archives intact. The importer ignores them.
 
-Start the server normally and upload one PDF at a time. Review each
+Upload one PDF at a time. Review each
 document before continuing. Compare against the archived run after review
 so previous decisions do not influence the new extraction. Keep the
 published files unchanged until you have verified the new catalog.
+If the run intentionally replaces an existing catalog, its first publication
+requires `python -m scripts.v2 publish --replace` after export and preview.
+This replaces the entire previous pair, even if you reviewed only a few PDFs.
+It cannot bypass a change to the files since synchronization. Use ordinary
+`publish` on subsequent runs and on the second computer.
 
 ## Review a document
 

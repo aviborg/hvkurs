@@ -103,6 +103,25 @@ Use one authoritative review workspace initially. If concurrent editors
 become necessary, put the review service behind a shared application API.
 Do not synchronize open database files between machines or branches.
 
+### Sharing a published baseline
+
+The two arrays in `data/` are the handoff between checkouts. On first startup
+[baseline.py](scripts/v2/baseline.py) validates the pair, restores the local
+review representation and maps codes and aliases to the published course and
+variant IDs. Session IDs, part dates, date provenance and links survive the
+round trip. A flat export without durable IDs receives deterministic starting
+IDs. No PDF, approval or extraction history is synthesized.
+
+[sync.py](scripts/v2/sync.py) compares the last shared pair in SQLite, the
+latest local projection and the incoming files by ID. Independent dictionary
+fields merge separately. Lists are treated as units to preserve ordered parts,
+variants and prerequisites. Conflicts and incoming removals require a decision.
+A sync records a new local revision only if the projection changes. Deltas
+replay at the corresponding document boundary. A pending draft defers sync.
+The database transaction checks the merged projection before advancing the
+shared baseline. Staging and publication check for intervening file changes.
+The server does not pull from Git. Contributors exchange both files in one commit.
+
 ## 4. Data contracts and identity
 
 Define three contracts separately. The extraction model accepts missing,
@@ -464,8 +483,9 @@ quality. Agree on numerical improvement targets after recording the baseline.
 
 ## 11. Release and recovery
 
-1. Keep the previous workspace and caches private and separate. The active
-   server reads `.review/v2/` only. Verify each upload before continuing.
+1. Keep the previous workspace and caches private and separate. Use
+   `python -m scripts.review_server --empty` once for a clean verification
+   run. Normal startup uses the tracked catalog. Verify each upload before continuing.
 2. Run the audit and resolve material discrepancies using the PDF evidence.
    Independent imports can allocate different opaque IDs. Compare course
    codes, aliases, names, audience, region and meeting dates as well as counts.

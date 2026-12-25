@@ -41,15 +41,20 @@ class ReviewTest(unittest.TestCase):
         self.review.change(dict(action=action, revision=self.review.state()["revision"], **kwargs))
 
     def test_empty_start_ignores_archives_public_files_and_input(self):
+        root = self.root / "isolated"
         for name in (".review_old/catalog.json", ".cache_old/import-queue.json",
-                     "reports_old/manifest.json", "data/courses.json"):
-            write_json(self.root/name, {"invalid": "unused"})
-        (self.root/"input/new.pdf").write_bytes(b"not an upload")
-        state = SQLiteReview(self.root).state()
+                     "reports_old/manifest.json", "data/courses.json","data/sessions.json"):
+            write_json(root/name, {"invalid": "unused"})
+        (root/"input").mkdir()
+        (root/"input/new.pdf").write_bytes(b"not an upload")
+        state = SQLiteReview(root,empty=True).state()
         self.assertEqual(state["queue"], [])
         self.assertIsNone(state["current"])
         self.assertEqual(state["catalog"]["courses"], [])
-        self.assertFalse((self.root/".review/catalog.json").exists())
+        self.assertFalse((root/".review/catalog.json").exists())
+        self.assertEqual(SQLiteReview(root).state()["catalog"],state["catalog"])
+        with self.assertRaisesRegex(ValueError,"left intact"):
+            SQLiteReview(root,empty=True)
 
     def test_bulk_acceptance_rejects_stale_or_already_reviewed_items(self):
         self.document("first.pdf", "A1")

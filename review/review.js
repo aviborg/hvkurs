@@ -239,18 +239,59 @@ async function previewRevision() {
   }
 }
 
+function renderSync(plan) {
+  const panel=$("sync");
+  panel.hidden=!plan;
+  panel.replaceChildren();
+  if(!plan) return;
+  const heading=el("h2","Synkronisera katalogen");
+  heading.id="syncTitle";
+  panel.append(heading,el("p","Filerna i data/ har ändrats. Välj vilka värden som ska sparas lokalt innan du fortsätter. Övriga ändringar sammanförs automatiskt."));
+  const choices={};
+  const apply=button("Spara lokalt och fortsätt",()=>request("sync",{token:plan.token,choices}),"primary");
+  apply.disabled=plan.conflicts.length>0;
+  for(const conflict of plan.conflicts) {
+    const box=el("fieldset");
+    const field=conflict.field ? conflict.field.split(" · ").map(title).join(" · ") : "Hela posten";
+    box.append(el("legend",conflict.title+" · "+field),el("small",conflict.key));
+    const display=v=>v==null?(conflict.field?"Saknas":"Posten borttagen"):format(v);
+    const old=el("details");
+    old.append(el("summary","Tidigare gemensamt värde"),el("pre",display(conflict.previous)));
+    box.append(old);
+    const options=el("div",undefined,"syncOptions");
+    for(const [key,label] of [["local","Min arbetskatalog"],["published","Från data/"]]) {
+      const option=el("label");
+      const input=el("input");
+      input.type="radio";
+      input.name=conflict.id;
+      input.onchange=()=>{
+        choices[conflict.id]=key;
+        apply.disabled=Object.keys(choices).length!==plan.conflicts.length;
+      };
+      option.append(input,el("strong",label),el("pre",display(conflict[key])));
+      options.append(option);
+    }
+    box.append(options);
+    panel.append(box);
+  }
+  panel.append(apply);
+}
 function render() {
   $("importInfo").hidden=true;
+  renderSync(state.sync);
   const {queue,current,catalog}=state;
   $("queue").hidden=!queue.length;
   $("queue").querySelector("ol").replaceChildren(...queue.map(entry=>{
     const li=el("li",entry.name+" ");
-    if(!current) li.append(button("Granska igen",()=>request("reopen",{sha256:entry.sha256})));
+    if(!current && !state.sync) li.append(button("Granska igen",()=>request("reopen",{sha256:entry.sha256})));
     return li;
   }));
   $("position").textContent=current?.version?"GRANSKA IGEN":"LOKAL IMPORT";
   const info=$("evidenceInfo");
   info.replaceChildren();
+  if(catalog.shared && !current && !state.sync && !queue.length) {
+    info.append(el("p","Katalogen har lästs in från data/courses.json och data/sessions.json. Tidigare PDF-granskningar finns på den dator där de gjordes."));
+  }
   if(state.backupWarning) info.append(el("p",state.backupWarning,"warning"));
   const usage=state.package?.usage;
   if(usage) info.append(el("p",[
@@ -273,7 +314,7 @@ function render() {
   }
   info.hidden=!info.childElementCount;
   $("file").textContent=current?.name || "Välj en kurskatalog";
-  $("choose").hidden=!!current;
+  $("choose").hidden=!!current || !!state.sync;
   $("close").hidden=!current;
   $("togglePDF").hidden=!state.package;
   if(!state.package) clearPage();
@@ -289,6 +330,10 @@ function render() {
   $("meter").max=items.length||1;
   $("meter").value=count;
   const main=$("mainAction");
+  if(state.sync) {
+    $("file").textContent="Publicerade ändringar";
+    $("progress").textContent=state.sync.conflicts.length+" konflikter att granska";
+  }
   main.hidden=!current;
   main.textContent=state.package?"Slutför dokument":"Försök igen";
   main.disabled=!!state.package && count!==items.length;
@@ -735,7 +780,7 @@ function renderPanel(item) {
         const files=state.catalog.retained?.[target.value]?.[key] || old.kallor;
         if(missing(source[key])) {
           const keep=el("div",undefined,"retain");
-          keep.append(el("small","Saknas i senaste PDF. Tidigare källa · "+files.join(", ")));
+          keep.append(el("small","Saknas i senaste PDF. Tidigare källa · "+(files.join(", ") || "data/courses.json")));
           const remove=el("input");
           remove.type="checkbox";
           remove.checked=cleared.has(key);

@@ -222,6 +222,10 @@ def replay_edits(rows, current):
     for event in edits:
         if event["documents"]!=count:
             continue
+        if "sync" in event:
+            from .sync import apply_sync
+            apply_sync(rows, event["sync"])
+            continue
         for change in event["changes"]:
             kind,key,field = change["kind"],change["key"],change["field"]
             id_field = "session_id" if kind=="sessions" else "canonical_kurskod"

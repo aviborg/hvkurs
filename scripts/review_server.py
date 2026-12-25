@@ -145,8 +145,12 @@ def main():
     parser = argparse.ArgumentParser(description="Review one catalog at a time")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--empty", action="store_true", help="Start a new workspace without the published catalog")
     args = parser.parse_args()
-    review = SQLiteReview(ROOT)
+    try:
+        review = SQLiteReview(ROOT, empty=args.empty)
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f"{exc}\n")
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.review = review
         url = f"http://127.0.0.1:{server.server_port}/"

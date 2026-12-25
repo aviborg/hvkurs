@@ -1,5 +1,6 @@
 """V2 never opens the checkout's catalog or calls a live model in tests."""
 import csv
+import shutil
 import json
 import sys
 import tempfile
@@ -422,11 +423,14 @@ class ReviewRoundTrip(unittest.TestCase):
         directory = Path(stage(self.root)["directory"])
         data = self.root / "data"
         self.assertFalse(data.exists())
-        write_json(data / "courses.json", [course()])
-        write_json(data / "sessions.json", [session()])
+        write_json(data / "courses.json", [course("CCC123456789")])
+        write_json(data / "sessions.json", [])
         self.assertEqual(len(build_site.read_catalog(data)["courses"]), 1)
         with self.assertRaisesRegex(ValueError,"changed since"):
             publish(self.root)
+        with self.assertRaisesRegex(ValueError,"sync"):
+            stage(self.root)
+        self.review = SQLiteReview(self.root)
         stage(self.root)
         previous = (data / "courses.json").read_bytes()
         self.assertTrue(publish(self.root)["changed"])
@@ -441,13 +445,14 @@ class ReviewRoundTrip(unittest.TestCase):
         (directory / "courses.json").write_bytes(b"[]")
         with self.assertRaisesRegex(ValueError, "staged"):
             publish(self.root)
-        self.assertEqual(len(read_public(data)[0]), 1)
+        self.assertEqual(len(read_public(data)[0]), 2)
 
     def test_publish_rolls_back_both_files_on_failure(self):
         self.complete()
         data = self.root / "data"
         for name in ("courses.json","sessions.json"):
             write_json(data / name, [])
+        self.review = SQLiteReview(self.root)
         stage(self.root)
         replace = Path.replace
         def fail_second(source, dest):
@@ -457,6 +462,167 @@ class ReviewRoundTrip(unittest.TestCase):
         with patch.object(Path, "replace", fail_second), self.assertRaisesRegex(OSError, "locked"):
             publish(self.root)
         self.assertEqual(read_public(data), ([], []))
+
+    def checkout(self, name="clone"):
+        other = self.root / name
+        shutil.copytree(self.root/"data",other/"data")
+        return SQLiteReview(other)
+
+    def test_continue_from_published_on_a_second_machine(self):
+        self.complete()
+        stage(self.root)
+        publish(self.root)
+        original = current(self.root)[1]
+        other = self.checkout()
+        self.assertEqual(current(other.root)[1],original)
+        self.assertFalse(other.state()["queue"])
+        self.assertFalse((other.folder/"pdf").exists())
+        self.assertEqual(other.preview(),self.review.preview())
+        self.root, self.review = other.root, other
+        digest = self.upload(2,courses=[course(syfte="Ny text")],sessions=[])
+        item, = self.review.state()["package"]["items"]
+        self.assertIn("AAA123456789",item["matches"])
+        self.change("save",id=item["id"],decision=dict(action="accept",target="AAA123456789",
+                    row=item["candidate"],marks=[],confirmed=True))
+        self.change("finish")
+        self.change("reopen",sha256=digest)
+        self.change("finish")
+        stage(self.root)
+        publish(self.root)
+        pair = read_public(self.root/"data")
+        self.assertEqual(pair[0][0].id,original[0][0].id)
+        self.assertEqual(pair[0][0].kursplan.syfte,"Ny text")
+        self.assertEqual(pair[1],original[1])
+        self.assertEqual(current(self.checkout("third").root)[1],pair)
+
+    def test_published_audiences_survive_a_new_import(self):
+        self.upload(courses=[],sessions=self.audience_rows()[:1])
+        self.decide()
+        stage(self.root)
+        publish(self.root)
+        before = current(self.root)[1]
+        self.review = self.checkout()
+        self.root = self.review.root
+        self.upload(2,courses=[course()],sessions=[])
+        self.decide()
+        courses,sessions = current(self.root)[1]
+        self.assertIn(before[0][0],courses)
+        self.assertEqual(before[1],sessions)
+        self.assertTrue(all(r["malgruppsalternativ"] for r in self.review.preview()["sessions"]))
+
+    def test_published_references_parts_aliases_and_periods_round_trip(self):
+        first, second = "AAA123456789","BBB123456789"
+        courses = [course(first,alternativa_kurskoder=["OLD123456789"]),
+                   dict(course(second),kursbenamning="Påbyggnad",
+                        forkunskapskrav_strukturerad={"kurser":[dict(typ="AND",alternativ=[{"kurskod":first}])]}),
+                   dict(course(first+" | "+second),kursbenamning="Kombination"),
+                   dict(course("UTAN KOD"),kursbenamning="Utan kod")]
+        parts = [dict(benamning="Del 1",startdatum="2027-04-08",slutdatum="2027-04-11",dagar=4),
+                 dict(benamning="Distans",dagar=8)]
+        sessions = [dict(session(delar=parts),raw_kurskod="OLD123456789"),
+                    dict(session(datum_raw="Nov 2027"),session_id="combined",canonical_kurskoder=[first,second])]
+        pair = project(dict(courses=courses,sessions=sessions),{})
+        for kind, rows in zip(("courses","sessions"),pair):
+            write_json(self.root / "data" / (kind+".json"),[r.model_dump(exclude_none=True) for r in rows])
+        other = self.checkout()
+        self.assertEqual(current(other.root)[1],pair)
+        self.assertEqual(read_public(Path(stage(other.root)["directory"])),pair)
+        self.assertTrue(any(s.registreringskoder for s in pair[1]))
+        self.assertTrue(any(p.period=="2027-11" for s in pair[1] for p in s.delar))
+
+    def test_remote_removal_requires_review_and_active_draft_is_preserved(self):
+        self.complete()
+        stage(self.root)
+        publish(self.root)
+        self.upload(2,courses=[course("CCC123456789")],sessions=[])
+        draft = self.review.state()["package"]
+        write_json(self.root/"data/sessions.json",[])
+        self.review = SQLiteReview(self.root)
+        self.assertEqual(self.review.state()["package"],draft)
+        self.assertIsNone(self.review.state()["sync"])
+        self.decide()
+        info = self.review.state()["sync"]
+        removal, = info["conflicts"]
+        self.assertIsNone(removal["published"])
+        self.change("sync",token=info["token"],choices={removal["id"]:"local"})
+        self.assertEqual(len(current(self.root)[1][1]),1)
+        self.assertEqual(len(current(self.root)[1][0]),2)
+
+    def test_missing_or_invalid_published_pair_cannot_reset_workspace(self):
+        self.complete()
+        stage(self.root)
+        publish(self.root)
+        before = current(self.root)
+        data = self.root / "data"
+        write_json(data/"courses.json",[])
+        with self.assertRaisesRegex(ValueError,"unknown variant"):
+            SQLiteReview(self.root)
+        (data/"sessions.json").unlink()
+        with self.assertRaisesRegex(ValueError,"Both"):
+            SQLiteReview(self.root)
+        self.assertEqual(current(self.root),before)
+
+    def test_empty_first_publication_needs_confirmation(self):
+        self.complete()
+        stage(self.root)
+        publish(self.root)
+        root = self.root/"clean"
+        shutil.copytree(self.root/"data",root/"data")
+        self.root = root
+        self.review = SQLiteReview(root,empty=True)
+        self.assertEqual(self.review.preview()["courses"],[])
+        self.upload(2,courses=[course("BBB123456789")],sessions=[])
+        self.decide()
+        self.assertEqual(len(SQLiteReview(root).base()["courses"]),1)
+        stage(root)
+        with self.assertRaisesRegex(ValueError,"--replace"):
+            publish(root)
+        publish(root,replace=True)
+        self.assertFalse(publish(root)["changed"])
+
+    def test_sync_incoming_edits_with_local_history_and_conflict(self):
+        digest = self.complete()
+        stage(self.root)
+        publish(self.root)
+        other = self.checkout()
+        def edit(review, section, **fields):
+            req = dict(target="courses:AAA123456789",section=section,values=fields,
+                       revision=preview_marks.state(review)["revision"])
+            plan = preview_marks.change(review,dict(req,action="edit-preview"))
+            preview_marks.change(review,dict(req,action="edit-save",token=plan["token"],confirmed=True))
+        edit(other,"Kursplan",syfte="Från andra datorn")
+        edit(self.review,"Kursgrupp",kursgrupp="Musikutbildningar")
+        stage(other.root)
+        publish(other.root)
+        shutil.copytree(other.root/"data",self.root/"data",dirs_exist_ok=True)
+        with self.assertRaisesRegex(ValueError,"sync"):
+            stage(self.root)
+        self.review = SQLiteReview(self.root)
+        row, = self.review.base()["courses"]
+        self.assertEqual((row["syfte"],row["kursgrupp"]),("Från andra datorn","Musikutbildningar"))
+        self.change("reopen",sha256=digest)
+        self.change("finish")
+        self.assertEqual(self.review.base()["courses"][0]["syfte"],"Från andra datorn")
+        edit(other,"Kursplan",syfte="Nytt gemensamt")
+        edit(self.review,"Kursplan",syfte="Lokalt")
+        stage(other.root)
+        publish(other.root)
+        shutil.copytree(other.root/"data",self.root/"data",dirs_exist_ok=True)
+        self.review = SQLiteReview(self.root)
+        info = self.review.state()["sync"]
+        conflict, = info["conflicts"]
+        self.assertEqual(conflict["local"],"Lokalt")
+        with self.assertRaises(ValueError):
+            self.change("sync",token=info["token"],choices={})
+        with self.assertRaises(ValueError):
+            self.change("sync",token="stale",choices={conflict["id"]:"local"})
+        with self.assertRaises(ValueError):
+            stage(self.root)
+        self.change("sync",token=info["token"],choices={conflict["id"]:"published"})
+        self.assertIsNone(self.review.state()["sync"])
+        self.assertEqual(self.review.base()["courses"][0]["syfte"],"Nytt gemensamt")
+        stage(self.root)
+        publish(self.root)
 
     def test_csv_preview_does_not_mutate(self):
         digest = self.complete()

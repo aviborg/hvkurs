@@ -8,6 +8,7 @@ from .direct_edits import correct, current_corrections, replay_edits
 from .publication import site_catalog
 from .reconcile import prepare
 from .store import backup, commit, connection, encode, initialize, latest, load_public
+from .sync import check_current, pending, synchronize
 
 
 def database(root):
@@ -15,7 +16,7 @@ def database(root):
 
 
 class SQLiteReview(UploadWorkflow):
-    def __init__(self, root):
+    def __init__(self, root, *, empty=False):
         self.root = root
         self.path = database(root)
         self.folder = self.path.parent
@@ -23,13 +24,19 @@ class SQLiteReview(UploadWorkflow):
         self.backups = self.folder / "backups"
         self.progress = self._lessons = self.warning = None
         initialize(self.path, self.backups)
+        synchronize(self, empty=empty)
 
     def base(self):
         with connection(self.path, readonly=True) as db:
             return latest(db)
 
     def correct(self, data, request, mark):
+        check_current(self.root, self.path)
         return correct(self, data, request, mark)
+
+    def select(self, revision, **kwargs):
+        check_current(self.root, self.path)
+        return super().select(revision, **kwargs)
 
     def after_document(self, rows, current):
         return replay_edits(rows, current)
@@ -41,7 +48,9 @@ class SQLiteReview(UploadWorkflow):
             return site_catalog(*load_public(db))
 
     def state(self):
-        return dict(super().state(), backupWarning=self.warning)
+        state = super().state()
+        plan = pending(self) if not state["current"] else None
+        return dict(state, backupWarning=self.warning, sync=plan[0] if plan else None)
 
     def impact(self, revision):
         state = self.state()
@@ -65,6 +74,8 @@ class SQLiteReview(UploadWorkflow):
                     later=[step["name"] for step in after["history"][idx+1:]])
 
     def change(self, request):
+        if request["action"] == "sync":
+            return synchronize(self, request=request)
         if request["action"] == "finish" and (self.read_package(self.active) or {}).get("version"):
             if self.impact(request["revision"])["token"] != request.get("impact"):
                 raise ValueError("Kontrollera och bekräfta följderna av omgranskningen.")
@@ -120,9 +131,9 @@ class SQLiteReview(UploadWorkflow):
             entry.setdefault("corrected", {})[field] = value
         return prepare(self.folder, pdf, item["sha256"], pages, report, base, prior)
 
-    def publish_revision(self, current, updated, *, marks=None):
+    def publish_revision(self, current, updated, *, marks=None, synchronization=None):
         versions = {h["version"]: self.read_version(h["version"]) for h in updated["history"]}
-        commit(self.path, updated, versions, fingerprint(current), marks=marks)
+        commit(self.path, updated, versions, fingerprint(current), marks=marks, synchronization=synchronization)
         try:
             backup(self.path, self.backups)
             self.warning = None

@@ -63,7 +63,8 @@ def main():
     review.add_argument("--no-browser", action="store_true")
     review.add_argument("--port", type=int, default=8766)
     commands.add_parser("export", help="Stage public JSON in reports/v2 for preview")
-    commands.add_parser("publish", help="Replace the two local data/ files with the staged revision")
+    publish_cmd = commands.add_parser("publish", help="Update the two local data/ files with the staged revision")
+    publish_cmd.add_argument("--replace", action="store_true", help="Confirm first publication from an --empty workspace")
     for cmd in ("csv-export", "csv-preview", "verify-backup"):
         commands.add_parser(cmd).add_argument("path", type=Path)
     args = parser.parse_args()
@@ -79,7 +80,7 @@ def main():
         elif args.command == "export":
             result = stage(ROOT)
         elif args.command == "publish":
-            result = publish(ROOT)
+            result = publish(ROOT, replace=args.replace)
         else:
             result = (csv_preview if args.command == "csv-preview" else csv_export)(ROOT, args.path)
         print(json.dumps(result, indent=2, ensure_ascii=False))

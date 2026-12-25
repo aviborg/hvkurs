@@ -16,7 +16,7 @@ from .part_review import fold_previous
 from .references import Directory, REQUIRED, compact, course_matches, learn_edits
 from .review_extract import EvidenceIndex, extract_document, page_text, suggest_parts, suggest_schedule
 from .review_notes import clean_note, clean_syllabus, note_flags
-from .review_rules import chapter_pages, normalize_approval, past_date, wording
+from .review_rules import chapter_pages, course_group, group_rule, normalize_approval, past_date, wording
 from .review_sessions import refresh_pending_combinations, refresh_sessions, review_directory, session_aliases
 from .session_links import SessionLinks, course_title, printed_abbreviation, printed_code, schedule_courses
 from .session_parts import combine_parts, part_bounds
@@ -86,7 +86,7 @@ def reconcile_catalog(rows, memory):
     return directory
 
 
-def build_proposals(document, base, filename, pages, suggest=None, match_schedule=None):
+def build_proposals(document, base, filename, pages, suggest=None, match_schedule=None, *, calendar_review=False):
     evidence = EvidenceIndex(pages)
     chapters = chapter_pages(pages)
     approved = {c["canonical_kurskod"]: c for c in base["courses"]}
@@ -140,7 +140,12 @@ def build_proposals(document, base, filename, pages, suggest=None, match_schedul
                 row = record.model_dump()
                 source = evidence.find(row)
                 chapter = chapters.get(source.get("page"))
-                if chapter:
+                group = group_rule(row["canonical_kurskod"], row["kursbenamning"])
+                if group:
+                    source["fallback_group"] = chapter or row["kursgrupp"]
+                    row["kursgrupp"] = group["group"]
+                    source["group_rule"] = group["hint"]
+                elif chapter:
                     row["kursgrupp"] = source["chapter"] = chapter
                 matches = course_matches(row, courses)
                 kept = memory.get("keep:" + compact(row["kursbenamning"]), [])
@@ -197,7 +202,7 @@ def build_proposals(document, base, filename, pages, suggest=None, match_schedul
                     flags["startdatum"] = session.datum_raw or "Exakt startdatum saknas."
             row["kallor"] = [filename]
             if kind == "courses":
-                ignore = {"kursgrupp"} if chapter else set()
+                ignore = {"kursgrupp"} if chapter or group else set()
                 if (record.canonical_kurskod, record.kursbenamning) in reviewed_titles:
                     ignore.add("kursbenamning")
                 if past_date(row["faststallande_datum"]):
@@ -237,6 +242,10 @@ def build_proposals(document, base, filename, pages, suggest=None, match_schedul
                 proposals[pid].update(source_link={k: row[k] for k in keys}, source_flags=flags)
     items = list(proposals.values())
     expand_audiences(items)
+    if calendar_review:
+        for item in items:
+            if item["kind"] == "sessions":
+                item["calendar"] = None
     refresh_sessions(items, base)
     classify_courses(items, base)
     return items
@@ -282,6 +291,7 @@ def apply_decisions(base, package):
     tables = {kind: {r[KEYS[kind]]: r for r in base[kind]} for kind in MODELS}
     touched = set()
     changes = {}
+    headings = {}
     aliases = {a: c["canonical_kurskod"] for c in base["courses"] for a in c["alternativa_kurskoder"]}
     for item in package["items"]:
         decision = item.get("decision", {})
@@ -346,6 +356,8 @@ def apply_decisions(base, package):
         if (kind, row[key]) in touched:
             raise ValueError(f"Flera godkända förslag för {row[key]}. Välj en version.")
         touched.add((kind, row[key]))
+        if kind == "sessions" and item.get("schedule_group"):
+            headings[row[key]] = item["schedule_group"]
         if not row["kursbenamning"].strip():
             raise ValueError("Kursbenämning saknas.")
         table[row[key]] = row
@@ -358,7 +370,7 @@ def apply_decisions(base, package):
         learning = promote_codes(rows, learning, changes)
     accepted = [s for s in rows["sessions"] if ("sessions", s["session_id"]) in touched]
     directory = [Course.model_validate(c) for c in rows["courses"]]
-    rows["courses"].extend(c.model_dump() for c in schedule_courses(directory, accepted))
+    rows["courses"].extend(c.model_dump() for c in schedule_courses(directory, accepted, headings))
     directory = reconcile_catalog(rows, learning)
     links = SessionLinks(directory)
     for row in rows["sessions"]:
@@ -369,6 +381,20 @@ def apply_decisions(base, package):
 
 
 class Review:
+    def save_package(self, path, package):
+        write_json(path, package)
+
+    def prepare_package(self, item, pdf, pages, report, base):
+        doc = extract_document(self.root, pdf, item["sha256"], pages, report)
+        report("Jämför kursplaner med schemat i dokumentet", records=doc)
+        if file_hash(pdf) != item["sha256"]:
+            raise ValueError("PDF-filen ändrades under importen.")
+        items = build_proposals(doc, base, pdf.name, pages, suggest_parts(self.root, report),
+                                suggest_schedule(self.root, report))
+        compare_import(self.root, base, items, report)
+        classify_courses(items, base)
+        return {"items": items, "origin": doc["origin"], "sha256": item["sha256"]}
+
     def __init__(self, root, fresh=False):
         self.progress = None
         self.root = root
@@ -418,16 +444,9 @@ class Review:
             pdf = self.root / item["path"]
             report("Öppnar PDF-filen")
             pages = page_text(pdf, report)
-            doc = extract_document(self.root, pdf, item["sha256"], pages, report)
-            report("Jämför kursplaner med schemat i dokumentet", records=doc)
-            if file_hash(pdf) != item["sha256"]:
-                raise ValueError("PDF-filen ändrades under importen.")
-            items = build_proposals(doc, base, pdf.name, pages, suggest_parts(self.root, report),
-                                    suggest_schedule(self.root, report))
-            compare_import(self.root, base, items, report)
-            classify_courses(items, base)
-            report("Sparar granskningsförslag", records=doc)
-            write_json(path, {"items": items, "origin": doc["origin"], "sha256": item["sha256"]})
+            package = self.prepare_package(item, pdf, pages, report, base)
+            report("Sparar granskningsförslag")
+            self.save_package(path, package)
         finally:
             self.progress = None
 
@@ -472,7 +491,7 @@ class Review:
                     raise ValueError("Förslaget saknas.")
                 kind = entry["kind"]
                 if action == "advise":
-                    Comparisons(base, package["items"]).compare(self.root, entry, request.get("target"))
+                    Comparisons(base, package["items"]).compare(getattr(self, "cache_root", self.root), entry, request.get("target"))
                     classify_courses([entry], base)
                 else:
                     decision = request["decision"]
@@ -501,10 +520,14 @@ class Review:
                         if kind == "sessions" and (entry.get("part_match") or request.get("groupParts")):
                             if len(row["delar"]) < 2:
                                 raise ValueError("Kontrollera att alla kursdelar finns kvar.")
-                        if entry.get("advice", {}).get("conflicting_fields") and decision.get("confirmed") is not True:
+                        if (entry.get("advice", {}).get("conflicting_fields") or
+                                (entry.get("calendar") or {}).get("field")) and decision.get("confirmed") is not True:
                             raise ValueError("Granska motsägelserna och bekräfta vilka uppgifter som ska sparas.")
                         if kind == "courses":
                             normalize_decision(kind, decision, base["courses"])
+                            course = decision["row"]
+                            code = (decision.get("target") if not decision.get("promote") else None) or course["canonical_kurskod"]
+                            course["kursgrupp"] = course_group(code, course["kursbenamning"], course["kursgrupp"])
                         row = decision["row"]
                         if not decision.get("marks") and row.get("review_note") == entry["candidate"]["review_note"]:
                             row["review_note"] = None
@@ -529,4 +552,4 @@ class Review:
                 raise ValueError("Okänd åtgärd.")
             if action in {"bulk","save"}:
                 refresh_sessions(package["items"], base)
-            write_json(path, package)
+            self.save_package(path, package)

@@ -5,6 +5,7 @@ from pathlib import Path
 from .audiences import audience_codes
 from .catalog import COURSES, DATA, SESSIONS, course_codes, read_records, write_json
 from .models import Course, Session
+from .review_rules import course_group
 from .session_links import SessionLinks
 from .session_parts import part_bounds
 from .validate import require_valid
@@ -40,6 +41,7 @@ def public_catalog(courses, sessions):
         if not course.aktiv:
             continue
         row = course.model_dump(include=COURSE_FIELDS)
+        row["kursgrupp"] = course_group(course.canonical_kurskod, course.kursbenamning, course.kursgrupp)
         if "|" in course.canonical_kurskod:
             row["delkurser"] = course_codes(course.canonical_kurskod)
         duration = course.omfattning
@@ -93,13 +95,18 @@ def main():
     parser = argparse.ArgumentParser(description="Build the static GitHub Pages catalog")
     parser.add_argument("--data-dir", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
+    parser.add_argument("--v2", action="store_true", help="Read public v2 JSON")
     args = parser.parse_args()
     output = args.output.resolve()
     try:
-        courses, _ = read_records(args.data_dir / COURSES, Course)
-        sessions, _ = read_records(args.data_dir / SESSIONS, Session)
-        require_valid(courses, sessions)
-        catalog = public_catalog(courses, sessions)
+        if args.v2:
+            from .v2.publication import read_public, site_catalog
+            catalog = site_catalog(*read_public(args.data_dir))
+        else:
+            courses, _ = read_records(args.data_dir / COURSES, Course)
+            sessions, _ = read_records(args.data_dir / SESSIONS, Session)
+            require_valid(courses, sessions)
+            catalog = public_catalog(courses, sessions)
 
         if output.exists():
             unexpected = {path.name for path in output.iterdir()} - {*ASSETS, "catalog.json"}

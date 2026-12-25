@@ -54,6 +54,7 @@ function startOf(session) {
 }
 
 function upcoming(session, today) {
+  if (session.period) return !session.installd && session.period >= today.slice(0, session.period.length);
   const last = [session.startdatum, session.slutdatum, ...session.delar.flatMap((part) => [
     part.startdatum, part.slutdatum,
   ])].filter(Boolean).sort().at(-1);
@@ -75,6 +76,14 @@ function deadline(session, today) {
 }
 
 function dates(item) {
+  if (item.period) return item.period + " · exakta datum saknas";
+  const estimated = [item, ...(item.delar || [])].some(p =>
+    p.startdatum_kalla === "vecka" || p.slutdatum_kalla === "vecka");
+  const weeks = item.form && item.vecka && item.startdatum && item.slutdatum ? " · v. " + item.vecka : "";
+  return dateRange(item) + weeks + (estimated ? " · beräknat från kursvecka" : "");
+}
+
+function dateRange(item) {
   const format = (value) => prettyDate.format(new Date(value));
   const { startdatum, slutdatum, vecka } = item;
   if (startdatum && slutdatum && startdatum !== slutdatum) return format(startdatum) + " – " + format(slutdatum);
@@ -101,16 +110,19 @@ function sessionCard(session, today, showCourses = true) {
     span = session.startdatum || session.slutdatum ? count + " · " + span : count;
   }
   extras.append(el("p", span), el("p", deadline(session, today), "meta"));
+  window.catalogReview?.attach(extras, "sessions", session.session_id);
   li.append(heading, extras);
   const detail = el("details");
   detail.append(el("summary", "Visa detaljer"));
+  const registrations = Object.values(session.registreringskoder || {});
+  if (registrations.length) detail.append(el("p", "Anmälningskod: " + registrations.join(" · "), "meta"));
   if (session.needs_human_review) detail.append(el("p", "Kontrollera uppgifterna med arrangören.", "notice"));
   if (session.ansvarig_enhet) detail.append(el("p", "Arrangör: " + session.ansvarig_enhet, "meta"));
   if (session.del_av_kurs) detail.append(el("p", session.del_av_kurs));
   if (session.delar.length) {
     const parts = el("ul");
     session.delar.forEach((part, index) => {
-      const scheduled = part.startdatum || part.slutdatum || part.vecka;
+      const scheduled = part.startdatum || part.slutdatum || part.vecka || part.period;
       parts.append(el("li", [part.benamning || "Del " + (index + 1),
         part.dagar && part.dagar + (part.dagar === 1 ? " dag" : " dagar"),
         (scheduled || !part.dagar) && dates(part)].filter(Boolean).join(" · ")));
@@ -145,7 +157,10 @@ function courseCard(course, today) {
     (item) => matchesSchedule(item) && upcoming(item, today),
   );
   const summary = scheduled.length ? scheduled.length + " kommande" : "Inga kommande tillfällen";
-  li.append(body, el("p", summary, "meta right"));
+  const extra = el("div", "", "right");
+  extra.append(el("p", summary, "meta"));
+  window.catalogReview?.attach(extra, "courses", course.canonical_kurskod);
+  li.append(body, extra);
   return li;
 }
 
@@ -221,6 +236,7 @@ function renderDetail(code) {
   }
   const today = swedishDate();
   card.prepend(el("p", course.canonical_kurskod + " · " + course.kursgrupp, "course-code"));
+  window.catalogReview?.attach(card, "courses", course.canonical_kurskod);
   if (course.malgrupp) card.append(el("p", "Målgrupp · " + course.malgrupp));
   audienceLinks(card, course);
   const length = [

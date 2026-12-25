@@ -10,12 +10,12 @@ from threading import Lock
 from time import monotonic
 from urllib.parse import urlsplit, unquote, parse_qs
 
-from .build_site import ASSETS, public_catalog
+from .build_site import ASSETS
+from . import preview_marks
 from .catalog import data_lock, write_json
 from .import_queue import ROOT
 from .uploads import UploadReview
-from .models import Course, Session
-from .review import Review, validate
+from .review import validate
 
 
 # PDFium cannot run concurrently across HTTP worker threads.
@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
                     review.select(self.headers.get("X-Revision"), name=unquote(self.headers.get("X-Filename","")),
                                   content=content)
                 return self.respond(review.state())
-            if (self.headers.get("Origin") != "http://" + host or path != "/api"
+            if (self.headers.get("Origin") != "http://" + host or path not in ("/api","/preview/marks")
                     or self.headers.get_content_type() != "application/json"):
                 self.send_error(403)
                 return
@@ -86,6 +86,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(400)
                 return
             request = json.loads(self.rfile.read(size))
+            if path == "/preview/marks":
+                return self.respond(preview_marks.change(review,request))
+            if request["action"] == "impact" and hasattr(review, "impact"):
+                return self.respond(review.impact(request["revision"]))
             with pdf_lock if request["action"] == "prepare" else nullcontext():
                 review.change(request)
             return self.respond(review.state())
@@ -108,18 +112,24 @@ class Handler(BaseHTTPRequestHandler):
                     return self.respond(png, "image/png", page_count=count)
                 return self.respond(pdf.read_bytes(), "application/pdf")
         if path == "/preview/catalog.json":
-            base = review.base()
-            return self.respond(public_catalog([Course.model_validate(c) for c in base["courses"]],
-                                               [Session.model_validate(s) for s in base["sessions"]]))
+            return self.respond(review.preview())
+        if path == "/preview/marks":
+            return self.respond(preview_marks.state(review))
         files = {"/preview/" + asset: ROOT / "site" / asset for asset in ASSETS}
         files["/preview/"] = ROOT / "site/index.html"
+        files["/preview/marks.js"] = ROOT / "review/marks.js"
+        files["/preview/marks.css"] = ROOT / "review/marks.css"
         files.update({"/": ROOT / "review/index.html", "/review.js": ROOT / "review/review.js",
                       "/references.js": ROOT / "review/references.js",
                       "/review.css": ROOT / "review/review.css"})
         if path in files:
             file = files[path]
             mime = "text/javascript" if file.suffix == ".js" else mimetypes.guess_type(file)[0]
-            return self.respond(file.read_bytes(), mime + "; charset=utf-8")
+            content = file.read_bytes()
+            if path in ("/preview/","/preview/index.html"):
+                content = content.replace(b"</head>", b'<link rel="stylesheet" href="marks.css">'
+                                          b'<script src="marks.js"></script></head>')
+            return self.respond(content, mime + "; charset=utf-8")
         self.send_error(404)
 
     def do_GET(self):
@@ -134,6 +144,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def export(review):
+    if review.folder != review.root / ".review":
+        raise ValueError("Use the dedicated exporter for this workspace.")
     base = review.base()
     if not base["reviewed"]:
         raise ValueError("Granska minst ett dokument först.")
@@ -162,8 +174,17 @@ def main():
     parser.add_argument("--fresh", action="store_true", help="Compatibility option. New workspaces already start empty.")
     parser.add_argument("--export", action="store_true", help="Replace data files with the reviewed catalog")
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--v2", action="store_true", help="Use the separate local SQLite workspace")
     args = parser.parse_args()
-    review = UploadReview(ROOT)
+    if args.v2:
+        from .v2.workspace import SQLiteReview
+        if args.export:
+            from .v2.exchange import stage
+            print(stage(ROOT))
+            return
+        review = SQLiteReview(ROOT)
+    else:
+        review = UploadReview(ROOT)
     if args.export:
         export(review)
         return

@@ -105,7 +105,7 @@ def suggested_years(session):
     return {"startdatum": first.isoformat(), "slutdatum": last.isoformat()}
 
 
-def session_checks(session, courses, flags):
+def session_checks(session, courses, flags, *, check_weeks=True):
     """Flag conflicting facts. Never manufacture dates for a gap in instruction."""
     try:
         start, end, deadline = map(parse_date, (session.startdatum, session.slutdatum, session.sista_ansokningsdag))
@@ -120,6 +120,8 @@ def session_checks(session, courses, flags):
         flags["slutdatum"] = "Slutdatum ligger före kursstarten."
     # A split session's top-level week can describe only its first meeting.
     for index, period in enumerate(session.delar or [session], 1):
+        if not check_weeks:
+            break
         week = re.fullmatch(WEEK + r"(?:\s*[-–—]\s*" + WEEK + r")?", (period.vecka or "").strip(), re.I)
         if not week:
             continue

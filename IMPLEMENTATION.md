@@ -1,8 +1,28 @@
 # Catalog v2 implementation plan
 
-**Status — proposed architecture.** This document describes the target design
-and the order in which to build it. [README.md](README.md) describes the
-working commands today. No database or migration is required to use them.
+**Status — opt-in implementation with a local migration wizard.**
+[README.md](README.md) describes the read-only audit, separate SQLite review
+server, offline comparison, staging, trial and migration commands. The existing importer
+and Pages build remain the defaults.
+
+The implementation in [scripts/v2](scripts/v2) reuses the upload, extraction
+and decision logic. SQLite keeps immutable versions alongside a relational
+publication model. The adapter retains the earlier internal record shapes in
+private snapshots so decisions can be replayed. A description from a schedule
+can be preserved with `typ = beskrivning` even without a formal syllabus.
+Public JSON excludes raw source fields. Legacy exports remain unchanged.
+
+The migration wizard requires explicit decisions on high-priority findings.
+It previews the resulting registration counts and records approved corrections
+in a separate revision after the historical documents. Replaying a historical
+document reapplies those decisions at that boundary. Incompatible values stop
+the replay. Legacy exports and the default Pages workflow remain unchanged.
+
+Coverage detection uses headings and timetable patterns and can
+miss rows. The audit is advisory. It does not settle findings or apply CSV
+proposals. Group comparison uses retrieved candidates and source excerpts.
+Live model quality, latency, cost and a genuinely unseen document still need
+evaluation before switching. The remaining sections describe the target design.
 
 ## 1. Decisions and success criteria
 

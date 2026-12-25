@@ -5,6 +5,7 @@ from collections import defaultdict
 from .audiences import audience_codes
 from .catalog import course_codes, normalize_code
 from .models import Course
+from .review_rules import course_group
 
 
 TITLE_INSTRUCTIONS = """
@@ -50,11 +51,12 @@ def printed_code(value):
     return bool(value and len(value) == 12 and value.isalnum() and any(c.isdigit() for c in value))
 
 
-def schedule_courses(courses, sessions):
+def schedule_courses(courses, sessions, headings=None):
     """Create only unambiguous single-code entries from accepted schedule rows."""
     known = {key for course in courses for key in
              (course.canonical_kurskod, *course.alternativa_kurskoder)}
     grouped = defaultdict(list)
+    groups = defaultdict(set)
     audiences = {}
     for row in sessions:
         codes = row["canonical_kurskoder"] + row.get("olosta_kurskoder", [])
@@ -78,13 +80,16 @@ def schedule_courses(courses, sessions):
             continue
         raw = row.get("raw_kurskod")
         grouped[code].append((name, raw if raw and normalize_code(raw) == code else None, row["kallor"]))
+        if headings and (heading := headings.get(row["session_id"])):
+            groups[code].add(heading)
     additions = []
     for code, candidates in grouped.items():
         name, _, _ = max(candidates, key=lambda x: (bool(x[1]), len(x[0])))
         if code not in audiences and matching_titles(name, courses + additions):
             continue
+        group = next(iter(groups[code])) if len(groups[code]) == 1 else "Övrigt"
         additions.append(Course(
-            canonical_kurskod=code, kursbenamning=course_title(name), kursgrupp="Övrigt",
+            canonical_kurskod=code, kursbenamning=course_title(name), kursgrupp=course_group(code,name,group),
             har_kursplan=False, raw_kurskoder=[code] if code in audiences else sorted({raw for _, raw, _ in candidates if raw}),
             befattningstaggar=[audiences[code]] if code in audiences else [],
             kallor=sorted({source for _, _, files in candidates for source in files}),

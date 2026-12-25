@@ -11,6 +11,35 @@ for group in get_args(Course.model_fields["kursgrupp"].annotation):
     if group.endswith("utbildningar"):
         GROUPS[group.removesuffix("utbildningar").casefold() + "kurser"] = group
 GROUPS["grundläggande militärutbildning"] = "Övrigt"
+GROUP_RULES = [
+    dict(field="canonical_kurskod", prefix="FMUS", group="Musikutbildningar", hint="Från kurskoden FMUS"),
+    dict(field="kursbenamning", prefix="IK", group="Instruktörsutbildningar", hint="Från kursnamnet IK"),
+]
+
+
+def group_rule(code, name):
+    """A registration code takes precedence over a name prefix, then the chapter."""
+    fields = dict(canonical_kurskod=code, kursbenamning=name)
+    return next((rule for rule in GROUP_RULES
+                 if (fields[rule["field"]] or "").lstrip().upper().startswith(rule["prefix"])), None)
+
+
+def course_group(code, name, fallback):
+    rule = group_rule(code, name)
+    return rule["group"] if rule else fallback
+
+
+TABLE_HEADER = re.compile(r"\b(?:kurskod\s+(?:kursbenämning|kursnamn)|(?:kursbenämning|kursnamn)\s+kurskod)\b", re.I)
+TABLE_GROUP = re.compile(r"\b(" + "|".join(re.escape(k) for k in GROUPS) + r")\s*[:–-]?\s*$", re.I)
+
+
+def schedule_heading(page, position):
+    """Only use the heading immediately above the row's own table on this page."""
+    headers = list(TABLE_HEADER.finditer(page, 0, position))
+    if headers:
+        heading = TABLE_GROUP.search(page, 0, headers[-1].start())
+        if heading:
+            return GROUPS[heading[1].casefold()]
 
 
 def chapter_pages(pages):
@@ -70,6 +99,6 @@ def settled_fields(row, old, chapter=None):
     fields = {k for k in row if k in old and wording(row[k]) == wording(old[k])}
     if past_date(row.get("faststallande_datum")):
         fields.add("faststallande_datum")
-    if chapter:
+    if chapter or group_rule(row.get("canonical_kurskod"), row.get("kursbenamning")):
         fields.add("kursgrupp")
     return fields

@@ -1,0 +1,397 @@
+{
+  "$defs": {
+    "Course": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kursbenamning": {
+          "minLength": 1,
+          "title": "Kursbenamning",
+          "type": "string"
+        },
+        "kursgrupp": {
+          "default": "Övrigt",
+          "title": "Kursgrupp",
+          "type": "string"
+        },
+        "varianter": {
+          "items": {
+            "$ref": "#/$defs/Variant"
+          },
+          "minItems": 1,
+          "title": "Varianter",
+          "type": "array"
+        },
+        "komponenter": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Komponenter",
+          "type": "array"
+        },
+        "befattningstaggar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Befattningstaggar",
+          "type": "array"
+        },
+        "kursplan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Syllabus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "kursbenamning",
+        "varianter"
+      ],
+      "title": "Course",
+      "type": "object"
+    },
+    "Prerequisites": {
+      "additionalProperties": false,
+      "properties": {
+        "kurser": {
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "title": "Kurser",
+          "type": "array"
+        },
+        "ovriga_krav": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ovriga Krav",
+          "type": "array"
+        }
+      },
+      "title": "Prerequisites",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "variant_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant Id"
+        },
+        "kursbenamning": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kursbenamning"
+        },
+        "villkor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Villkor"
+        }
+      },
+      "title": "Reference",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "typ": {
+          "enum": [
+            "AND",
+            "OR"
+          ],
+          "title": "Typ",
+          "type": "string"
+        },
+        "alternativ": {
+          "items": {
+            "$ref": "#/$defs/Reference"
+          },
+          "minItems": 1,
+          "title": "Alternativ",
+          "type": "array"
+        }
+      },
+      "required": [
+        "typ",
+        "alternativ"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "Syllabus": {
+      "additionalProperties": false,
+      "properties": {
+        "typ": {
+          "default": "kursplan",
+          "enum": [
+            "kursplan",
+            "beskrivning"
+          ],
+          "title": "Typ",
+          "type": "string"
+        },
+        "omfattning": {
+          "$ref": "#/$defs/Workload"
+        },
+        "syfte": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Syfte"
+        },
+        "innehall": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Innehall"
+        },
+        "slutmal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slutmal"
+        },
+        "delmal": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Delmal",
+          "type": "array"
+        },
+        "kursansvarig": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kursansvarig"
+        },
+        "genomforande_skola": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Genomforande Skola"
+        },
+        "examination": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Examination"
+        },
+        "urval": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Urval"
+        },
+        "ovrigt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovrigt"
+        },
+        "faststallande_datum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Faststallande Datum"
+        },
+        "kurslitteratur": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kurslitteratur",
+          "type": "array"
+        },
+        "forkunskaper": {
+          "$ref": "#/$defs/Prerequisites"
+        },
+        "ger_behorighet_till": {
+          "items": {
+            "$ref": "#/$defs/Reference"
+          },
+          "title": "Ger Behorighet Till",
+          "type": "array"
+        }
+      },
+      "title": "Syllabus",
+      "type": "object"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kurskod": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kurskod"
+        },
+        "alternativa_kurskoder": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Alternativa Kurskoder",
+          "type": "array"
+        },
+        "malgrupp": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Malgrupp"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Variant",
+      "type": "object"
+    },
+    "Workload": {
+      "additionalProperties": false,
+      "properties": {
+        "dagar": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dagar"
+        },
+        "timmar": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timmar"
+        }
+      },
+      "title": "Workload",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Course"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hemvärnets kurskatalog v2 – courses"
+}

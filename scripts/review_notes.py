@@ -52,6 +52,14 @@ def refresh_course_notes(items):
         item["flags"].update(note_flags(row, set()))
 
 
+def has_syllabus_evidence(course):
+    requirements = course.forkunskapskrav_strukturerad
+    goals = course.innehall or course.syfte or course.slutmal or course.delmal
+    detail = (course.omfattning.dagar or course.omfattning.timmar or requirements.raw_text
+              or requirements.kurser or requirements.ovriga_krav)
+    return bool(goals and detail)
+
+
 def clean_syllabus(course):
     """Keep extraction commentary visible to the reviewer only."""
     for field in ("syfte", "innehall", "slutmal", "examination", "urval_raw", "ovrigt"):
@@ -67,8 +75,7 @@ def clean_syllabus(course):
             course.review_note = "\n".join(filter(None, [course.review_note,
                 *(field + ": " + s.strip() for s in commentary)]))
             course.needs_human_review = True
-    if (course.innehall or course.syfte or course.slutmal) and (
-            course.omfattning.dagar or course.omfattning.timmar or course.forkunskapskrav_strukturerad.raw_text):
+    if has_syllabus_evidence(course):
         course.har_kursplan = True
 
 

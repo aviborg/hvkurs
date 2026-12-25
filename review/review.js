@@ -28,7 +28,8 @@ const statusText = {accept:"Godkänd", reject:"Avvisad", keep:"Behåller befintl
 const categories = {new:"Ny kursplan", unchanged:"Oförändrad kursplan", update:"Komplettering",
   conflict:"Motstridiga uppgifter", duplicate:"Möjlig dubblett"};
 const done = item => ["accept","reject","keep"].includes(item.decision?.action);
-const conflicts = item => item.part_match?.messages.length ? ["delar"] : item.advice?.conflicting_fields || [];
+const conflicts = item => item.part_match?.messages.length ? ["delar"] :
+  [...new Set([...(item.advice?.conflicting_fields || []),item.calendar?.field].filter(Boolean))];
 const partOffer = item => state.partOffers?.find(o=>o.group_ids.includes(item.id));
 const flags = item => item.decision?.marks ?? [...new Set([...Object.keys(item.flags), ...(item.advice?.uncertain_fields || []), ...conflicts(item)])];
 const format = value => typeof value === "object" && value !== null ? JSON.stringify(value,null,2) : String(value ?? "");
@@ -206,6 +207,38 @@ function matches(item) {
   return filter==="all" || filter===item.kind || filter===item.decision?.action;
 }
 
+async function previewRevision() {
+  const revision=state.revision;
+  try {
+    const result=await send("impact",{});
+    if(revision!==state.revision) return;
+    const dialog=el("dialog"), list=el("section");
+    dialog.className="impact";
+    dialog.append(el("h2","Följder av omgranskningen"),
+      el("p",result.effects.length+" poster påverkas i den granskade katalogen."));
+    if(result.later.length) dialog.append(el("p","Senare dokument som räknats om · "+result.later.join(", ")));
+    for(const effect of result.effects) {
+      const d=el("details");
+      d.append(el("summary",[effect.op,effect.title,effect.key].join(" · ")));
+      for(const [k,[before,after]] of Object.entries(effect.fields)) {
+        const row=el("div");
+        row.append(el("b",title(k)),el("del",format(before)||"—"),el("ins",format(after)||"—"));
+        d.append(row);
+      }
+      list.append(d);
+    }
+    dialog.append(list,button("Avbryt",()=>dialog.close()),button("Bekräfta och slutför",()=>{
+      dialog.close();
+      if(revision===state.revision) request("finish",{impact:result.token});
+    }));
+    dialog.onclose=()=>dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+  } catch(error) {
+    $("message").textContent=error.message;
+  }
+}
+
 function render() {
   $("importInfo").hidden=true;
   const {queue,current,catalog}=state;
@@ -216,6 +249,32 @@ function render() {
     return li;
   }));
   $("position").textContent=current?.version?"GRANSKA IGEN":"LOKAL IMPORT";
+  const info=$("evidenceInfo");
+  info.hidden=!state.v2;
+  info.replaceChildren();
+  if(state.v2) {
+    $("position").textContent+=" · V2 · SEPARAT ARBETSKATALOG";
+    if(state.backupWarning) info.append(el("p",state.backupWarning,"warning"));
+    const usage=state.package?.usage;
+    if(usage) info.append(el("p",[
+      state.package.observations.length+" källposter",usage.calls+" AI-anrop",
+      usage.hits+" cacheträffar",(usage.input_tokens+usage.output_tokens)+" token"
+    ].join(" · ")));
+    const coverage=state.package?.coverage || [];
+    if(coverage.length) {
+      const box=el("details"), list=el("ul");
+      const labels={unlocated:"Sidträff saknas",unpaired:"Saknar kopplat förslag",
+        missing_syllabus:"Möjlig saknad kursplan",check_schedule_count:"Kontrollera antalet schemarader"};
+      box.append(el("summary","Kontrollera källan · "+coverage.length+" möjliga avvikelser"));
+      for(const c of coverage) {
+        const li=el("li",[labels[c.kind],c.name,c.count&&"skillnad "+c.count].filter(Boolean).join(" · "));
+        if(c.page) li.append(button("Sida "+c.page,()=>showPage(c.page)));
+        list.append(li);
+      }
+      box.append(list);
+      info.append(box);
+    }
+  }
   $("file").textContent=current?.name || "Välj en kurskatalog";
   $("choose").hidden=!!current;
   $("close").hidden=!current;
@@ -238,6 +297,7 @@ function render() {
   main.disabled=!!state.package && count!==items.length;
   main.onclick=()=>{
     if(!confirmLeave()) return;
+    if(state.v2 && current?.version && state.package) return previewRevision();
     if(state.package && !confirm("Spara godkända poster i arbetskatalogen och gå vidare?")) return;
     $("filter").value="all";
     $("search").value="";
@@ -422,14 +482,19 @@ function renderPanel(item) {
       }
     }
     panel.append(schedule);
+    if(item.schedule_group) panel.append(el("p","Kursgrupp enligt schemats rubrik · "+item.schedule_group,"resultInfo"));
+    if(item.calendar?.derived && !item.calendar.field) {
+      panel.append(el("p","Vecka "+item.calendar.derived+" enligt datumen · tryckt vecka "+source.vecka,"resultInfo"));
+    }
     if(item.suggested_dates) {
       const {startdatum,slutdatum}=item.suggested_dates;
       const correction=el("div",undefined,"warning");
-      correction.append(el("p","Årtalet avviker från kursveckan. Kontrollera förslaget mot källan."),
+      correction.append(el("p",item.calendar?.reason || "Årtalet avviker från kursveckan. Kontrollera förslaget mot källan."),
         button("Använd "+startdatum+" – "+slutdatum,()=>{
           for(const [key,value] of Object.entries(item.suggested_dates)) {
+            if(item.calendar?.field && key!==item.calendar.field) continue;
             const input=inputs.get(key);
-            if(input.readOnly) continue;
+            if(!input || input.readOnly) continue;
             input.value=value;
             input.dispatchEvent(new Event("input",{bubbles:true}));
             const field=input.closest(".field");
@@ -444,6 +509,21 @@ function renderPanel(item) {
       links.length?"resultInfo":"warning"));
   }
   if(item.excerpt) panel.append(el("blockquote",item.excerpt));
+  if(item.inferred) {
+    for(const [index,fields] of Object.entries(item.inferred)) {
+      const values=Object.entries(fields).map(([field,value])=>field+" "+value);
+      panel.append(el("p",[(row.delar?.length?"Del "+(Number(index)+1):""),"Beräknat från kursvecka",...values].filter(Boolean).join(" · "),"warning"));
+    }
+  }
+  if(item.prior && Object.keys(item.prior).length) {
+    const details=el("details");
+    details.append(el("summary","Underlag från tidigare granskningar"));
+    for(const [key,old] of Object.entries(item.prior)) {
+      details.append(el("p",[key,old.page&&"sida "+old.page,...old.changed].filter(Boolean).join(" · ")));
+      if(old.excerpt) details.append(el("blockquote",old.excerpt));
+    }
+    panel.append(details);
+  }
   if(row.review_note) panel.append(el("p",row.review_note,"warning"));
   const catalog=item.part_match?[item.part_match.before]:state.catalog[item.kind];
   const target=el("select");
@@ -514,7 +594,29 @@ function renderPanel(item) {
       primary.textContent="Huvudkod · "+(promote.checked?code:existing)+"    Alias · "+(promote.checked?existing:code);
     }
   }
-  promote.onchange=()=>{dirty=true;showPrimary();};
+  function syncGroup() {
+    const input=inputs.get("kursgrupp");
+    if(!input || !state.groupRules) return;
+    const values={
+      canonical_kurskod: !target.hidden && target.value && !promote.checked ? target.value : inputs.get("canonical_kurskod").value,
+      kursbenamning: inputs.get("kursbenamning").value
+    };
+    const rule=state.groupRules.find(r=>values[r.field].trimStart().toUpperCase().startsWith(r.prefix));
+    const field=input.closest(".field");
+    const hint=field.querySelector(".groupHint");
+    hint.textContent=rule?.hint || item.group_correction || (item.chapter ? "Från kapitlet "+item.chapter : "");
+    if(rule && !input.readOnly) input.dataset.manual=item.fallback_group || input.value;
+    if(rule || input.readOnly) {
+      input.value=rule?.group || input.dataset.manual;
+      if(input.value!==source.kursgrupp) {
+        field.classList.remove("unchanged");
+        field.hidden=false;
+      }
+    }
+    input.readOnly=!!rule;
+    field.querySelectorAll("button.copy").forEach(b=>b.disabled=!!rule);
+  }
+  promote.onchange=()=>{dirty=true;showPrimary();syncGroup();};
   function showCombination() {
     const code=inputs.get("canonical_kurskod");
     if(!code) return;
@@ -525,6 +627,7 @@ function renderPanel(item) {
     combinationHint.hidden=!combined;
     matchHint.hidden=separate;
     target.hidden=separate;
+    syncGroup();
     table.classList.toggle("single",separate || !target.value);
     table.classList.toggle("separate",separate);
     table.querySelector(".headings span:last-child").textContent="Sparas vid godkännande";
@@ -625,7 +728,7 @@ function renderPanel(item) {
         label.append(el("small","Beräknas från Kursdelar","derivedDate"));
       }
       if(key==="ar") label.append(el("small","Följer startdatum när det finns."));
-      if(key==="kursgrupp" && item.chapter) label.append(el("small","Från kapitlet "+item.chapter));
+      if(key==="kursgrupp") label.append(el("small",item.group_rule || item.group_correction || (item.chapter ? "Från kapitlet "+item.chapter : ""),"groupHint"));
       if(old && key==="alternativa_kurskoder") label.append(el("small","Tidigare alias behålls."));
       if(conflicts(item).includes(key)) {
         field.classList.add("disputed");
@@ -772,6 +875,7 @@ function renderPanel(item) {
       resize();
       editor.oninput=()=>{dirty=true;resize();};
       if(key==="startdatum") editor.addEventListener("input",syncYear);
+      if(key==="kursbenamning") editor.addEventListener("input",syncGroup);
       if(key==="canonical_kurskod") {
         label.append(el("small","Kombinerad kurs: KOD1 | KOD2"));
         editor.addEventListener("input",()=>{
@@ -889,5 +993,12 @@ $("togglePDF").onclick=()=>{
 };
 for(const id of ["search","filter"]) {
   $(id).oninput=()=>{if(state?.package && confirmLeave()) renderItems();};
+}
+// A correction in the preview changes the revision required for the next upload.
+if ("BroadcastChannel" in window) {
+  const updates = new BroadcastChannel("catalog-review");
+  updates.onmessage = event => {
+    if(event.data==="corrected" && state?.v2 && !state.current && !dirty) request();
+  };
 }
 request();

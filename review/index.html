@@ -10,11 +10,13 @@
 </head>
 <body>
 <header><strong>HV <span>/</span> Kursgranskning</strong>
-<a href="/preview/" target="_blank" id="preview">Granskad katalog ↗</a></header>
+<nav><a href="/preview/?marks" target="_blank">Felmarkeringar ↗</a>
+<a href="/preview/" target="_blank" id="preview">Granskad katalog ↗</a></nav></header>
 <main>
 <section id="document">
 <div><small id="position"></small><h1 id="file">Läser in …</h1>
 <p id="progress" role="status"></p><progress id="meter" aria-labelledby="progress" max="1" value="0"></progress>
+<div id="evidenceInfo" hidden></div>
 <div id="importInfo" hidden><span id="counts"></span><span id="elapsed"></span></div></div>
 <div class="tools"><input type="file" id="upload" accept=".pdf,application/pdf" hidden><button class="primary" id="choose" hidden>Ladda upp PDF</button><button id="close" hidden>Stäng utkast</button><button id="togglePDF" hidden>Dölj PDF</button><button id="bulk" hidden></button><button class="primary" id="mainAction" hidden></button></div>
 </section>

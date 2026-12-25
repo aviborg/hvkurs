@@ -6,6 +6,7 @@ header,#document,.tools,.actions{display:flex;align-items:center;justify-content
 header{background:#153d32;color:white;padding-block:15px}
 header span{color:#beda8d;margin:0 10px}
 header a{color:#e2f2c9;font-size:.92rem}
+header nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 main{max-width:1700px;margin:auto}
 #document{padding-block:20px 10px}
 #document>div:first-child{flex:1;min-width:0}
@@ -124,3 +125,13 @@ article{height:80dvh;padding:14px}
 .actions{gap:4px;justify-content:space-between}
 .actions button{font-size:.8rem;padding:8px 6px}
 }
+.impact { width:min(65rem,94vw); border:0; border-radius:.6rem; padding:1.5rem; }
+.impact::backdrop { background:#12282099; }
+.impact section { max-height:55vh; overflow:auto; margin:1rem 0; }
+.impact details { border-top:1px solid #ddd; padding:.6rem 0; }
+.impact details div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:.6rem 0; }
+.impact b { grid-column:1/-1; }
+.impact del,.impact ins { padding:.5rem; white-space:pre-wrap; overflow-wrap:anywhere; text-decoration:none; }
+.impact del { background:#fbe2df; }
+.impact ins { background:#ddf4e3; }
+.impact button { margin-right:.6rem; }

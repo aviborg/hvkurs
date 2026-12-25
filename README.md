@@ -4,6 +4,131 @@ Review Swedish course catalogs one PDF at a time, then publish the accepted
 syllabi and sessions as a static website. Removing a source PDF from `input/`
 does not delete any courses or sessions.
 
+## Reviewing the v2 transition
+
+The [implementation plan](IMPLEMENTATION.md) is being rolled out alongside the
+existing importer. After installing the dependencies below, start with the
+read-only audit of your **existing** reviews.
+
+```powershell
+python -m scripts.v2 audit --serve
+```
+
+The report opens on this computer at `http://127.0.0.1:8766/`. Filter by
+**Kontrollera först**, search by course or document, and expand a finding to
+compare the saved value, proposed interpretation and available source excerpts.
+The report is a snapshot. It cannot change a decision. A flagged date, an
+unlinked name or a past rejection can be correct. Stop it with Ctrl+C.
+
+**Veckor från datum** lists plausible dates whose printed weeks differ. V2
+derives the displayed YWW labels from each meeting's ISO week-year. It keeps
+printed weeks in the evidence. Check **Datum och omfattning** for proposed
+repairs when dates conflict with the course length, deadline or another
+registration. In the v2 import form, **Använd** fills the proposed correction.
+Verify the result and confirm it before accepting. A proposed Sunday based
+only on the final week stays labelled as an estimate on the site.
+
+These commands read the existing local catalog without calling AI or creating a database.
+
+```powershell
+python -m scripts.v2 inventory
+python -m scripts.v2 compare
+python -m scripts.v2 baseline
+python -m scripts.v2 baseline --v2
+```
+
+`inventory` compares the working catalog and tracked exports. `compare` projects
+the current review into the new site format in memory and reports differences.
+It ignores private fields, printed weeks and equivalent derived statuses.
+The two baselines replay cached extractions in review order using the original
+pre-document snapshots. Counts measure agreement with prior decisions.
+The replay skips missing extractions and reports missing PDFs as zero pages.
+
+### Migrate completed reviews with explicit approval
+
+If you want to bring your existing reviews into v2, run this **before**
+starting the v2 review server. The wizard needs a new `.review/v2/` directory.
+Keep an independent backup of the original workspace.
+
+```powershell
+python -m scripts.v2 migrate
+```
+
+The local wizard opens at `http://127.0.0.1:8767/`. It requires no API key.
+It checks for an open review, a previous v2 workspace and differences between
+the reviewed catalog and `data/`. It stops on any of these conditions.
+
+1. Choose **Godkänn förslaget** or **Behåll befintligt** for each high-priority
+   finding. Findings without a supported correction can only be kept.
+2. For a possible duplicate, **Rätta datum, behåll två tillfällen** changes
+   the date only. **Rätta och slå ihop** keeps the earlier registration ID,
+   both sources and complementary details. Conflicting details block merging.
+3. Select **Förhandsgranska** to check the counts, changes and remaining
+   findings. You can go back or close the page without saving.
+4. Confirm and select **Skapa v2-katalog**. This creates a staged copy, saves
+   your decisions as a new revision, verifies a restored SQLite backup and
+   moves the verified workspace into place. Read the local report in
+   `.review/v2/migration.json`. Stop the wizard with Ctrl+C.
+5. Run `python -m scripts.v2 audit --v2 --serve` to check the result. Without
+   `--v2` the audit still reads the original reviews. Lower-priority findings
+   remain advisory. Nothing is published by migration.
+
+The original review history, exports and PDFs stay in place. V2 can reopen
+an earlier PDF from the original workspace if its hash matches. If it is
+missing, upload the same PDF again. Back up the PDFs separately.
+
+### Using the separate importer
+
+```powershell
+python -m scripts.review_server --v2
+```
+
+This opens the migrated workspace or creates an empty one if none exists. Uploading a PDF
+can send extracted content and relevant earlier evidence to the configured AI
+provider. The first upload needs the same dependencies and key as the normal
+importer. `HVKURS_MAX_CALLS` (default 60) and `HVKURS_MAX_TOKENS` (default
+180000) stop new automatic requests once the threshold is reached. The last
+response can exceed the token threshold. A comparison failure leaves a manual
+review. An incomplete extraction needs a retry and reuses cached chunks.
+
+Look for **V2 · SEPARAT ARBETSKATALOG**. Check coverage warnings and dates
+marked **Beräknat från kursvecka**. On a reopened review, **Slutför dokument**
+shows affected records and later documents before confirmation. The preview
+uses the last completed revision. Keep `.review/v2/` private, including its
+SQLite database, PDFs, caches and backups. Keep an independent backup outside
+the checkout. To verify a database backup, pass its path to
+`python -m scripts.v2 verify-backup` and keep its matching JSON manifest beside it.
+
+After a completed v2 review, use these commands for a private preview.
+
+```powershell
+python -m scripts.v2 audit --v2 --serve
+python -m scripts.v2 export
+python -m scripts.build_site --v2 --data-dir reports/v2 --output reports/v2/site
+python -m http.server 8000 --bind 127.0.0.1 --directory reports/v2/site
+```
+
+Stop each server with Ctrl+C before the next command in the same terminal.
+The versioned [schemas](schemas/v2) describe the two JSON arrays. The staging
+export writes under `reports/v2/`, keeps the previous pair and rejects manual
+changes. The default Pages workflow continues to build from `data/`.
+
+```powershell
+python -m scripts.v2 csv-export reports/v2/check.csv
+python -m scripts.v2 csv-preview reports/v2/check.csv
+```
+
+Choose a new CSV filename each time. Edit only `ort`, `ansvarig_enhet`,
+`sista_ansokningsdag` and `installd` (0 or 1). Preview checks the revision,
+lists proposed edits and ignores omitted rows. It never writes to the catalog.
+
+For a deliberate migration rehearsal, `python -m scripts.v2 trial example1`
+creates a **new private copy** under `reports/trial-example1/` only if no active
+draft or export divergence exists. It checks historical hashes, reconstructs
+completed revisions, verifies a restored backup and writes `comparison.json`.
+It leaves PDFs in the original workspace. The trial does not activate the copy
+or switch publication. Do this only after reviewing the comparison.
+
 ## Start here
 
 From the repository root, install the dependencies once in a Python 3.12
@@ -29,6 +154,44 @@ The server opens [the local review page](http://127.0.0.1:8765/). Choose
 scripts or files in `input/` are required. Choose **Slutför dokument** before
 uploading the next PDF. Open **Granskad katalog** to preview finished reviews.
 Stop the server with Ctrl+C. Starting it again resumes the workspace.
+
+### Report or correct an error in the local preview
+
+Select **Markera fel** on a course, its detail page or a session. Choose the
+field, describe the problem and select **Spara markering**. Use
+**Felmarkeringar** in the review header or preview to see all notes, including
+those outside the current filters. You can edit an open note, mark it as
+resolved or reopen it. Resolving a note only changes its status. It does not
+edit the catalog or your import decisions.
+
+Notes stay in the local review workspace. V2 stores them in SQLite and the
+original importer uses `.review/preview-marks.json`. Public JSON and the
+GitHub Pages site never receive the notes or the marking controls.
+
+With `python -m scripts.review_server --v2`, finish the open document review
+before editing the completed catalog. No PDF upload or AI call is needed.
+
+1. Open **Felmarkeringar** and select **Rätta uppgift** on a report. You can
+   also choose **Redigera uppgift** on a course or session without a report.
+2. Check the field and value. If a **Kursgrupp** comment matches a group
+   name, the form suggests it. Choose **Förhandsgranska** to see the old and
+   proposed values, affected codes and number of reports that will close.
+3. Choose **Ändra** to revise the proposal or **Bekräfta och spara** to save
+   a new local SQLite revision. A shared course keeps its separate registration
+   codes. Matching group reports for those codes close together. Reopening
+   a report only changes its status. Use the editor again to change a value.
+
+You can edit course text, groups, duration, dates, session details and
+existing parts. Use **Granska igen** for code, link and structural changes.
+The importer compares new information with earlier corrections and flags
+conflicting groups. Export separately when ready to refresh the staged files.
+
+Course codes beginning with **FMUS** use **Musikutbildningar**. Other course
+names beginning with **IK** use **Instruktörsutbildningar**. These rules take
+precedence over the chapter and also apply to schedule-only courses and older
+records in the preview and site build. For a new course found only in a
+schedule, the importer uses the heading above its table on the same page
+when the accepted rows agree. Missing or conflicting headings give **Övrigt**.
 
 ### Where changes go
 

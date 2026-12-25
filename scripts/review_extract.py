@@ -3,11 +3,13 @@ import json
 import os
 import re
 from contextlib import closing
+from contextvars import ContextVar
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from difflib import SequenceMatcher
 from .session_links import TITLE_INSTRUCTIONS, title_key
+from .review_rules import schedule_heading
 
 from .catalog import fingerprint, normalize_code, write_json
 from .models import Course, Session
@@ -33,9 +35,13 @@ tecken. Slå inte ihop separata koder eller ord i kursnamn.
 Versaler i en tabell anger inte en annan kurs.
 Sätt har_kursplan när katalogen ger kursbeskrivning med mål eller innehåll
 och omfattning eller förkunskapskrav, även om koden bara finns i schemat.
+En sådan tabell är en kursplan även när ordet kursplan, ett beslutsdatum
+eller kurskod saknas. Skilj den från en ren schemarad.
 Lägg alla kommentarer om källan, upprepningar och tolkningar enbart i
 review_note. Publicerbara fält ska bara beskriva själva utbildningen.
-Hämta kursgrupp från huvudkapitlet i katalogen, även om kursens tabell anger
+En kurskod som börjar med FMUS ger alltid Musikutbildningar. Annars ger ett
+kursnamn som börjar med IK alltid Instruktörsutbildningar.
+Hämta övriga kursgrupper från huvudkapitlet i katalogen, även om kursens tabell anger
 en annan grupp. Ta bara med ÅÅÅÅ-MM-DD för faststallande_datum, utan beslutsfattare.
 Markera inte ett giltigt passerat fastställelsedatum. Utbildningsgrupp och
 MR-grupp är likvärdiga beteckningar. Använd den senaste formuleringen.
@@ -47,6 +53,8 @@ källans koder, ÅÄÖ, namn, krav, mål och litteratur. Lämna saknad kod
 tom. Skapa inga alias. Ange bara uttryckliga datum i ISO-format. Bevara originalet
 för osäkra uppgifter. För scheman, bevara samtliga koder i raw_kurskod och
 canonical_kurskoder, separata delar med datum, veckor, målgrupp och ansvarig enhet.
+Håll isär sista ansökningsdag och kursdatum. Återge tryckta datum och veckor var för sig
+även vid motsägelser. Bevara uttryckligt angivet antal utbildningsdagar i ovrigt.
 Om koderna på samma schemarad har varsin målgrupp inom parentes, behåll raden
 samlad med hela kodcellen och parenteserna ordagrant i raw_kurskod. Importören
 delar sedan upp tillfället per målgrupp. Det är inte alias eller en kombinerad
@@ -81,15 +89,22 @@ Ta med alla nivåer var för sig även när en annan nivå nämns som förkunska
 Ta med kursplaner även om utbildningen ges av en annan skola."""
 
 
-def ask(cache, schema, instruction, content):
-    from openai import OpenAI, OpenAIError
+usage_meter = ContextVar("usage_meter", default=None)
 
+
+def ask(cache, schema, instruction, content):
     load_dotenv()
     model = os.getenv("OPENAI_EXTRACT_MODEL", "gpt-6-luna")
     key = fingerprint([model, instruction, schema.model_json_schema(), content])
     path = cache / f"{key}.json"
+    meter = usage_meter.get()
     if path.exists():
+        if meter is not None:
+            meter.hit()
         return schema.model_validate_json(path.read_bytes())
+    if meter is not None:
+        meter.start()
+    from openai import OpenAI, OpenAIError
     try:
         response = OpenAI().responses.parse(
             model=model, text_format=schema,
@@ -97,6 +112,8 @@ def ask(cache, schema, instruction, content):
         )
     except OpenAIError as exc:
         raise RuntimeError(f"AI-tjänsten kunde inte svara ({type(exc).__name__}).") from exc
+    if meter is not None:
+        meter.record(getattr(response, "usage", None))
     if response.output_parsed is None:
         raise ValueError("Ofullständigt svar. Försök igen.")
     write_json(path, response.output_parsed.model_dump())
@@ -304,6 +321,14 @@ class EvidenceIndex:
                     pos = week_hit.start()
                 if date and (date in text or date.replace("-", "")[-6:] in text):
                     score += 4
+                    # The same course often has several rows on one page. Anchor
+                    # the excerpt at the occurrence immediately preceding its date.
+                    if name:
+                        choices = [m for m in title.finditer(text)
+                                   if any(d in text[m.end():m.end()+85] for d in (date,date.replace("-", "")[-6:]))]
+                        if choices:
+                            pos = choices[-1].start()
+                            score += 4
                 if location and location in text:
                     score += 2
             else:
@@ -316,6 +341,8 @@ class EvidenceIndex:
                 best = score
                 start = max(0, pos - 55)
                 result = {"page": number, "excerpt": page[start:start + 340]}
+                if session and (group := schedule_heading(page, pos)):
+                    result["schedule_group"] = group
         return result
 
 

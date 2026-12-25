@@ -9,6 +9,7 @@ from .part_review import draft_groups, reconcile_parts
 from .document_review import session_checks, suggested_years
 from .review_notes import note_flags
 from .session_links import LEVELS, printed_code
+from .v2.dates import schedule_advice
 
 
 def session_aliases(item, decision):
@@ -133,7 +134,11 @@ def refresh_sessions(items, base, pending=None):
                 flags["canonical_kurskoder"] = "Kontrollera kurs utan officiell kod."
             updated = session.model_dump()
             flags.update(note_flags(updated, set()))
-            session_checks(session, directory, flags)
+            calendar = None
+            if "calendar" in item:
+                calendar = item["calendar"] = schedule_advice(session, directory, existing)
+                item.pop("suggested_dates", None)
+            session_checks(session, directory, flags, check_weeks=not calendar)
             if dates := suggested_years(session):
                 item["suggested_dates"] = dates
             if row["canonical_kurskoder"] != codes:
@@ -143,8 +148,15 @@ def refresh_sessions(items, base, pending=None):
                 item["matches"] = item["part_match"]["ids"]
             else:
                 item["matches"] = [s.session_id for s in existing if related(s, session)]
+                if not item["matches"] and item.get("schedule_alternatives"):
+                    item["matches"] = item["schedule_alternatives"]
             if item["matches"] and not item.get("part_match"):
                 flags["startdatum"] = "Kontrollera om detta är ett befintligt tillfälle."
+            if calendar and calendar.get("dates"):
+                item["suggested_dates"] = calendar["dates"]
+                flags[calendar["field"]] = calendar["reason"]
+                if calendar.get("candidates"):
+                    item["matches"] = list(dict.fromkeys([*calendar["candidates"], *item["matches"]]))
         if start := first_date(session):
             for other, other_flags in same_day[start]:
                 if related(other, session):

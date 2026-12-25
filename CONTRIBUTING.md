@@ -6,9 +6,10 @@ förbättra dokumentationen eller skicka ändringar i en pull request.
 ## Rapportera fel eller föreslå funktioner
 
 Sök gärna bland befintliga ärenden först. Skapa sedan ett ärende och använd
-mallen för felrapport eller funktionsförslag. Beskriv gärna kurskod och källa
-vid fel i katalogen, men dela inte personuppgifter, hemligheter eller material
-som inte får publiceras. Ärenden och annat innehåll i ett offentligt
+mallen för felrapport, funktionsförslag eller **Fel i kursinnehåll**.
+Använd den sistnämnda för faktafel i kursbeskrivningar och ange gärna kurskod
+och en källa som styrker rättelsen. Dela inte personuppgifter, hemligheter
+eller material som inte får publiceras. Ärenden och annat innehåll i ett offentligt
 repository kan läsas av alla.
 
 ## Utveckla och testa

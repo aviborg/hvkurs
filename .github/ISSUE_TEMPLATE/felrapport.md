@@ -1,6 +1,6 @@
 ---
 name: Felrapport
-about: Rapportera ett fel i kurskatalogen eller webbplatsen
+about: Rapportera ett fel på webbplatsen
 title: ""
 ---
 

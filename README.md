@@ -21,7 +21,148 @@ The default model is `gpt-6-luna`, carried over from the previous importer.
 Extraction sends parsed catalog text to the API. Validation, CSV edits and
 pruning work without the original PDFs or credentials.
 
-## Import PDFs
+## Review PDFs locally
+
+Start the local server from the repository root.
+
+```powershell
+python -m scripts.review_server
+```
+
+Open [the review page](http://127.0.0.1:8765/). A new workspace starts
+empty and subsequent launches resume it. Back up the ignored `.review/`
+directory to retain PDFs, drafts, saved decisions and version history.
+The working review catalog lives in `.review/catalog.json`. Use **Granska igen**
+for lasting review corrections. Replaying a review can replace manual changes
+to this file. For manual edits to the published catalog, export first, edit
+`data/courses.json` or `data/sessions.json`, then run `python -m scripts.validate`.
+The next export replaces both files. The review server does not read edits back
+from `data/`. Generated files under `_site/` are rebuilt from those two files.
+
+**Nya kursplaner** shows possible new courses. **Nya kurstillfällen** shows
+new scheduled occurrences, including new dates for existing courses.
+Deleting `.review/` discards decisions but leaves `.cache/extractions/` intact.
+On upload the server checks labeled PDF syllabus tables for missing entries.
+When using cached data, it recovers available sections locally and marks
+incomplete proposals for review. Proposals appear in estimated PDF page order.
+
+1. Choose **Ladda upp PDF** and select one catalog. The browser sends the
+   file to the server on this computer only. The review server does not
+   scan `input/`. Extraction starts automatically. A cached PDF
+   reuses the extraction. For a new PDF, parsed text goes to the configured
+   AI service. Use **Dölj PDF** to hide the adjacent source pane.
+   The progress bar tracks the current step. During AI analysis you can
+   see the current text section, running counts and elapsed import time.
+   Refreshing the page reconnects to an import running on the same server.
+2. When earlier reviews exist, the server automatically sends changed
+   matches, ambiguous links and proposals with relevant corrections to the
+   configured AI service. It sends a shortlist of candidates and caches
+   comparisons separately from extraction. Even a cached PDF can trigger
+   new comparisons. Reopening a completed review restores its decisions.
+   If the service is unavailable the proposals remain open for manual review.
+   Use **AI-bedömning** to retry or compare with a different selected record.
+   AI suggestions never approve a record.
+
+   For an update, the last document added takes precedence regardless of
+   its filename or publication year. Red and green show the differences
+   between the earlier record and the latest PDF. The editable field under
+   **Sparas vid godkännande** shows the result. Choose **Använd tidigare**,
+   **Använd senaste** or edit it directly. Inspect any proposed merge
+   before choosing **Använd förslag**.
+   Only verbatim sentences from the same field of the two records are offered.
+   Filter by **Motsägelser att granska** to review conflicting facts. Check
+   the result and confirm it before approval. These items cannot be bulk approved.
+
+   For recognized PDF chapters, **Kursgrupp** comes from the heading above
+   the syllabus. A valid past **Fastställd** date takes precedence without
+   a date warning. A two-digit year can reuse an earlier reviewed date
+   when its year suffix, month and day all match. Changes between
+   *Utbildningsgrupp* and *MR-grupp* alone do not trigger a conflict.
+
+   If the prerequisite wording is unchanged, the importer prefers the
+   previously reviewed grouping and links. For abbreviated references in
+   prerequisites or follow-on courses, it can reuse an unambiguous link
+   already reviewed for that course. New conditions and explicit code
+   changes remain visible. A reviewed spelling correction applies only
+   when the same original title returns under the same course code.
+3. Use **Osäkra fält** to find flagged proposals. Select a field name to
+   toggle its marker. The local preview shows the estimated source page.
+   Use the page and zoom controls or **Hämta PDF** for the original file. Edit
+   prerequisites and follow-on courses by searching for a name or code.
+   Type a name directly for an unlisted course. Use **Ny kravgrupp** for
+   another requirement and **Kurs i gruppen** for members of an AND/OR group.
+   For a merge, select an existing record and choose which values to keep.
+   The comparison shows changed and marked fields by default. Choose **Visa
+   även oförändrade fält** to see everything. When correcting a course code,
+   select **Använd den angivna kurskoden som huvudkod**. The previous code
+   becomes an alias and linked sessions keep the code printed in the PDF.
+   Leave it unchecked to keep the existing primary code.
+   If a syllabus field is missing from the new PDF, the old value is
+   prefilled. Choose **Ta bort befintligt värde** to clear it. The review
+   workspace records the earlier sources of retained fields. A new set of
+   prerequisites or a new reading list replaces the corresponding field as
+   a whole.
+4. Choose **Godkänn**, **Avvisa** or **Spara till senare** to save. Clearing
+   the last marker and approving clears the original extraction comment.
+   An edited comment or remaining marker keeps the record flagged. **Nya utan
+   markeringar** filters to new proposals eligible for bulk approval. The bulk
+   button applies only to eligible items in the current search and filter. Resolve
+   deferred items before choosing **Slutför dokument**. That saves accepted
+   records together in the local working catalog. **Granskad katalog** opens
+   its website preview. The next document uses these accepted records.
+5. To replace both repository data files with the completed working catalog,
+   run `python -m scripts.review_server --export`. This includes only finished
+   documents when starting fresh. A backup goes to `.review/before-export.json`.
+   Check the Git diff before committing.
+
+On completion, the importer rechecks links throughout the working catalog.
+It stores a unique match as `{"kurskod":"…"}` and an uncoded reference as
+`{"kursbenamning":"…"}`. Unresolved explicit codes retain any source name.
+The website looks up current names at build time. Conditions and AND/OR groups
+are preserved. The workspace remembers approved code corrections, course groups
+and unambiguous replacements of a name with a code. Conflicting corrections
+require review. This works locally even when the PDF extraction is cached.
+
+### Combined courses
+
+For a syllabus covering several courses, enter `MAHGK2011230 | MAHFK2011181`
+in **Kurskod** or choose **Kombinera källkoder** when the PDF lists both.
+Check the names and choose **Godkänn**. This saves the combined syllabus
+separately and preserves each individual syllabus. Leave **Alternativa koder**
+empty. Use that field only for other codes identifying the same course.
+
+For each matching session, **Kopplade kurskoder** accepts the same pipe
+syntax or one code per line. Sessions store the codes separately. The site
+links a session to the combined syllabus when its full set of codes matches,
+regardless of order, and to each available individual syllabus.
+
+Review courses first. Course decisions refresh links on undecided sessions,
+including corrections and combinations. You can override a suggestion before
+approval. Saved and deferred sessions keep their edits. A separate module
+and a combined course starting on the same day can be distinct sessions.
+For requirements such as “Kurs 1–2”, the importer checks the printed levels
+against individual course names and reviewed abbreviations. It keeps
+alternative requirements separate.
+
+**Kod i källan** preserves the PDF value. Use **Kopplade kurskoder** to
+search for a syllabus or enter a code. Unknown codes stay in
+`olosta_kurskoder` and are checked again on completion of later documents.
+A name match can suggest a different code. Check the original and the
+level before approving an alias. An alias identifies the same syllabus,
+while a combined course covers several distinct syllabi.
+
+### Revisiting a decision
+
+Under **Granskade dokument**, choose **Granska igen** or upload the same PDF
+again. Choose **Avvisade** to find rejected records. Change the decision and
+finish again. The form compares against the catalog as it stood before that
+document. Later decisions are replayed in order. A conflict leaves the
+completed catalog unchanged. **Stäng utkast** discards unfinished edits.
+A changed PDF has a new content hash and starts a separate review.
+
+## Direct imports for maintenance
+
+These commands operate directly on the repository data and bypass the review workspace.
 
 Preview the import, optionally keeping the full proposal as a local report.
 
@@ -36,9 +177,9 @@ import first if the schedule includes new courses. Cached extraction is stored
 under `.cache/catalog/`. Use `--refresh` to extract again.
 
 - **Courses.** The report shows proposed changes with the current and incoming
-  records. For a full replacement, repeat the import with the selected PDF and
+  records. For an update, repeat the import with the selected PDF and
   `--accept-update COURSE_CODE --apply`. This retains the canonical code,
-  approved aliases and source history. For a partial update, edit the
+  approved aliases, omitted fields and source history. For a selective update, edit the
   existing syllabus in `courses.json` and add the source to
   `kallor` as appropriate. Record only verified aliases in
   `alternativa_kurskoder`. The `raw_kurskoder` field preserves historical source
@@ -121,4 +262,3 @@ The Pages artifact contains only the static site and the generated public
 catalog. The build omits local provenance, internal review notes, raw values
 and contact email addresses. If the repository itself is public, any
 committed data is separately visible through GitHub.
-

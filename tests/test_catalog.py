@@ -85,6 +85,20 @@ class CatalogTest(unittest.TestCase):
             self.cli(import_sessions, self.pdf, "--apply")
         self.assertEqual([r["session_id"] for r in json.loads(self.sessions.read_bytes())][:1], [sid])
 
+    def test_schedule_only_course_created_on_apply_and_linked(self):
+        event = session(raw_kurskod="UND424ISF45", kursbenamning="Skyddsvakt grundutbildning")
+        with patch.object(import_sessions, "extract", return_value=[event]):
+            self.cli(import_sessions, self.pdf)
+            self.assertEqual(len(json.loads(self.courses.read_bytes())), 1)
+            self.cli(import_sessions, self.pdf, "--apply")
+            self.cli(import_sessions, self.pdf, "--apply")
+        courses = json.loads(self.courses.read_bytes())
+        self.assertEqual(len(courses), 2)
+        self.assertFalse(courses[1]["har_kursplan"])
+        saved, = json.loads(self.sessions.read_bytes())
+        self.assertEqual(saved["canonical_kurskoder"], ["UND424ISF45"])
+        self.assertNotIn("olosta_kurskoder", saved)
+
     def test_explicit_course_replacement_retains_identity_and_provenance(self):
         old = course(alternativa_kurskoder=["ABC 123"], kallor=["old.pdf"], faststallande_datum="2020-01-01")
         new = course("ABC 123", innehall="Reviderat innehåll", kallor=["new.pdf"], faststallande_datum="2025-01-01")

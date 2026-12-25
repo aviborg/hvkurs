@@ -8,25 +8,29 @@ from .catalog import (
 )
 from .models import Course, Session
 from .pdf_reader import extract
+from .session_links import TITLE_INSTRUCTIONS, course_title
+from .syllabus import merge_syllabus
 from .validate import require_valid
 
 PROMPT = """Extrahera faktiska kursplaner på svenska.
+Skriv alla granskningskommentarer på svenska och utgå bara från källan.
 Utelämna innehållsförteckningar, rena schemarader och kursnamn utan kursplan.
 Behåll kurskod, ÅÄÖ, betydelsefulla mellanslag och källans exakta ursprungliga koder.
 Återge kursplanens uppgifter troget. Bevara ordalydelsen för förkunskapskraven i raw_text.
 Ange explicit fastställandedatum och katalogdatum som YYYY-MM-DD. Gissa inte uppgifter.
 Använd null eller tom lista för okända uppgifter. Skapa inga godkända alias.
-För varje kurs, undersök hela katalogtexten och jämför kursnamn, kursinnehåll,
-syfte, förkunskapskrav, omfattning och publiceringsår. Samma kurs kan ha olika
-kurskoder i äldre och nyare kataloger, ha en kod i schemat och en annan i
-kursplanen, eller förekomma med förkortat namn. Behandla inte ensam kurskod
-eller exakt namnjämförelse som tillräckligt bevis för att två kurser är olika.
-Föreslå den nyare, uttryckligen publicerade kurskoden som kanonisk endast när
-katalogtexten tydligt visar att det är samma kurs. Sätt alla äldre eller
-alternativa koder i raw_kurskoder och alternativa_kurskoder. Slå inte samman
-kurser enbart för att de har liknande namn. Om beläggen är osäkra, markera
-needs_human_review och förklara konflikten i review_note.
-"""
+Jämför kursnamn, innehåll, syfte, krav, omfattning och publiceringsår genom hela
+katalogen. Vid kodbyte, föreslå nyare kod endast med tydliga belägg för samma
+kurs och bevara alla uttryckliga koder i raw_kurskoder. Slå inte samman kurser
+enbart på grund av liknande namn. Beskriv motstridiga uppgifter i review_note.
+Skilj nivåer, delar och inriktningar. Bevara samtliga namngivna förkunskapskurser
+och fortsättningskurser, även utan kod. Skilj obligatoriska krav från alternativ.
+Ange en gemensam kursplan för flera delkurser som "KOD1 | KOD2" i
+canonical_kurskod med separata raw_kurskoder. Använd aldrig | för alias.
+Lämna saknad referenskod tom och behåll namnet. En okänd referens påverkar
+inte huvudkursens kod. Vid konkret osäkerhet ange needs_human_review och
+skriv en rad per berört fält i review_note enligt "fältnamn: skäl och belägg".
+""" + TITLE_INSTRUCTIONS
 
 CONTENT_FIELDS = {
     "kallor", "raw_kurskoder", "aktiv", "alternativa_kurskoder",
@@ -57,6 +61,7 @@ def propose_courses(existing, imported, accept_updates=()):
         code = normalize_code(incoming.canonical_kurskod)
         current = index.get(code)
         candidate = incoming.model_copy(update={
+            "kursbenamning": course_title(incoming.kursbenamning, current.kursbenamning if current else None),
             "canonical_kurskod": current.canonical_kurskod if current else code,
             "alternativa_kurskoder": [], "aktiv": True,
         })
@@ -106,14 +111,17 @@ def propose_courses(existing, imported, accept_updates=()):
         if len(updates[code]) != 1:
             raise ValueError(f"{code}: Select one PDF containing an eligible replacement syllabus.")
         candidate = next(iter(updates[code].values()))
-        updated = candidate.model_copy(update={
+        merged = candidate.model_dump()
+        retained = merge_syllabus(current.model_dump(), candidate.model_dump(), merged)
+        updated = Course.model_validate(merged).model_copy(update={
             "aktiv": current.aktiv,
             "alternativa_kurskoder": current.alternativa_kurskoder,
             "raw_kurskoder": sorted(set(current.raw_kurskoder + candidate.raw_kurskoder)),
             "kallor": sorted(set(current.kallor + candidate.kallor)),
         })
         result.append(updated)
-        report["updates"].append({"current": current.model_dump(), "replacement": updated.model_dump()})
+        report["updates"].append({"current": current.model_dump(), "replacement": updated.model_dump(),
+                                  "retained": retained})
     if requested:
         raise ValueError(f"Unknown --accept-update codes: {', '.join(sorted(requested))}")
     return [*result, *additions], report

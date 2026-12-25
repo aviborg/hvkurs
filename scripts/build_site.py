@@ -2,8 +2,10 @@ import argparse
 import shutil
 from pathlib import Path
 
-from .catalog import COURSES, DATA, SESSIONS, read_records, write_json
+from .catalog import COURSES, DATA, SESSIONS, course_codes, read_records, write_json
 from .models import Course, Session
+from .session_links import SessionLinks
+from .session_parts import part_bounds
 from .validate import require_valid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,30 +27,48 @@ SESSION_FIELDS = {
 
 def public_catalog(courses, sessions):
     active = {course.canonical_kurskod for course in courses if course.aktiv}
+    combinations = {frozenset(course_codes(key)): key for key in active if "|" in key}
+    names = {course.canonical_kurskod: course.kursbenamning for course in courses}
+
+    def display_ref(ref):
+        code = ref.canonical_kurskod
+        return {"canonical_kurskod": code, "kursbenamning": names.get(code) or ref.kursbenamning or code}
+
     public_courses = []
     for course in courses:
         if not course.aktiv:
             continue
         row = course.model_dump(include=COURSE_FIELDS)
+        if "|" in course.canonical_kurskod:
+            row["delkurser"] = course_codes(course.canonical_kurskod)
         duration = course.omfattning
         row["omfattning"] = {"dagar": duration.dagar, "timmar": duration.timmar}
         prerequisites = course.forkunskapskrav_strukturerad
         row["forkunskaper"] = {
-            "kurser": [group.model_dump() for group in prerequisites.kurser],
+            "kurser": [{"typ": group.typ, "alternativ": [display_ref(ref) for ref in group.alternativ]}
+                       for group in prerequisites.kurser],
             "ovriga_krav": prerequisites.ovriga_krav,
         }
         row["ger_behorighet_till"] = [
-            {"canonical_kurskod": ref.canonical_kurskod, "kursbenamning": ref.kursbenamning}
+            {**display_ref(ref), "villkor": ref.villkor}
             for ref in course.ger_behorighet_till
         ]
         row["forkunskaper"]["raw_text"] = prerequisites.raw_text
         public_courses.append(row)
     public_sessions = []
+    links = SessionLinks(courses)
     for session in sessions:
-        if session.canonical_kurskoder and active.isdisjoint(session.canonical_kurskoder):
+        codes = session.canonical_kurskoder
+        if session.olosta_kurskoder:
+            codes, _ = links.split(codes + session.olosta_kurskoder)
+        combined = combinations.get(frozenset(codes))
+        if codes and not combined and active.isdisjoint(codes):
             continue
         row = session.model_dump(include=SESSION_FIELDS)
-        row["canonical_kurskoder"] = [code for code in session.canonical_kurskoder if code in active]
+        row.update(part_bounds(session.delar))
+        row["canonical_kurskoder"] = [code for code in codes if code in active]
+        if combined:
+            row["kombinerad_kurskod"] = combined
         row["delar"] = [part.model_dump(exclude={"datum_raw"}) for part in session.delar]
         public_sessions.append(row)
     return {"courses": public_courses, "sessions": public_sessions}

@@ -2,3 +2,5 @@ docling
 openai
 pydantic
 python-dotenv
+pypdfium2
+Pillow

@@ -1,6 +1,6 @@
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 
 class Record(BaseModel):
@@ -9,9 +9,26 @@ class Record(BaseModel):
 
 class CourseRef(Record):
     canonical_kurskod: str = Field(
-        description="Resolved canonical course code, e.g. MAHGK119KB10"
+        default_factory=str, validation_alias=AliasChoices("canonical_kurskod", "kurskod"),
+        description="Explicit course code if stated. Otherwise leave empty."
     )
-    kursbenamning: str
+    kursbenamning: str = Field(default_factory=str)
+
+    @model_validator(mode="after")
+    def require_reference(self):
+        if not (self.canonical_kurskod.strip() or self.kursbenamning.strip()):
+            raise ValueError("Ange en kurskod eller en kursbenämning.")
+        return self
+
+    @model_serializer(mode="wrap")
+    def compact_reference(self, handler):
+        data = handler(self)
+        code = data.pop("canonical_kurskod", "").strip()
+        if code:
+            data["kurskod"] = code
+        if not data.get("kursbenamning"):
+            data.pop("kursbenamning", None)
+        return data
 
 
 class PrerequisiteGroup(Record):
@@ -30,9 +47,7 @@ class StructuredPrerequisites(Record):
     raw_text: Optional[str] = None
 
 
-class ProgressionTarget(Record):
-    canonical_kurskod: str
-    kursbenamning: str
+class ProgressionTarget(CourseRef):
     villkor: Optional[str] = None
 
 
@@ -113,6 +128,10 @@ class Session(Record):
     canonical_kurskoder: List[str] = Field(
         default_factory=list,
         description="All distinct course codes covered by this single session.",
+    )
+    olosta_kurskoder: List[str] = Field(
+        default_factory=list, exclude_if=lambda codes: not codes,
+        description="Codes awaiting a syllabus. Managed locally, leave empty during extraction.",
     )
     kursbenamning: str
     del_av_kurs: Optional[str] = Field(

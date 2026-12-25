@@ -68,8 +68,29 @@ def save_records(path, records, original, dependencies=()):
     return True
 
 
+def normalize_part(value):
+    value = value.strip().upper()
+    # PDF extraction sometimes returns a literal backslash-n instead of a line break.
+    compact = "".join(value.replace(r"\R", "").replace(r"\N", "").split())
+    # Older identifiers and name-based keys can have meaningful spaces.
+    if (len(compact) == 12 and compact.isalnum() and compact[:3].isalpha()
+            and sum(c.isdigit() for c in compact) >= 3):
+        return compact
+    return value
+
+
 def normalize_code(value):
-    return value.strip().upper()
+    return " | ".join(normalize_part(part) for part in value.split("|"))
+
+
+def course_codes(value):
+    """Split a syllabus key into distinct component codes, preserving display order."""
+    parts = normalize_code(value).split(" | ")
+    if not all(parts) or any("\n" in p or "\r" in p for p in parts):
+        raise ValueError("Ange en kurskod på varje sida om |.")
+    if len(set(parts)) != len(parts):
+        raise ValueError("En kombinerad kurs måste ha olika kurskoder.")
+    return parts
 
 
 def parse_date(value):

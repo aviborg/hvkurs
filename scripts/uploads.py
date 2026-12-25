@@ -1,0 +1,123 @@
+"""Local, content-addressed uploads. Completed versions stay immutable during edits."""
+import json
+import hashlib
+import re
+from uuid import uuid4
+
+from .catalog import data_lock, fingerprint, write_json
+from .syllabus import CONTENT
+from .review import Review, apply_decisions
+from .review_notes import refresh_course_notes
+from .review_sessions import refresh_pending_combinations
+from .references import title_edit
+
+
+class UploadReview(Review):
+    def __init__(self, root, fresh=True):
+        super().__init__(root, fresh)
+        self.active = self.folder / "active.json"
+
+    def package_path(self, item, base):
+        return self.folder / "drafts" / (item["draft"] + ".json")
+
+    def prepare(self, item, base, path):
+        # Older completed reviews predate the code-specific title memory.
+        memory = dict(base.get("learning", {}))
+        for step in base.get("history", []):
+            for entry in self.read_version(step["version"])["items"]:
+                if edit := title_edit(entry):
+                    key, title = edit
+                    memory[key] = sorted(set(memory.get(key, [])) | {title})
+        return super().prepare(item, {**base, "learning": memory}, path)
+
+    def snapshot(self, value):
+        key = fingerprint(value)
+        file = self.folder / "history" / (key + ".json")
+        if not file.exists():
+            write_json(file, value)
+        return key
+
+    def read_version(self, key):
+        return json.loads((self.folder / "history" / (key + ".json")).read_bytes())
+
+    def state(self):
+        current = self.base()
+        history = current.get("history", [])
+        item = json.loads(self.active.read_bytes()) if self.active.exists() else None
+        if item and item["draft"] == current.get("finished"):
+            item = None
+        base = current
+        package = None
+        if item:
+            if "baseline" in item:
+                base = self.read_version(item["baseline"])
+            path = self.package_path(item, base)
+            if path.exists():
+                package = json.loads(path.read_bytes())
+                refresh_course_notes(package["items"])
+                refresh_pending_combinations(package["items"], base)
+        return dict(queue=history, current=item, package=package, catalog=base, uploads=True,
+                    combinedCourses=True, sessionLinkPicker=True, syllabusFields=sorted(CONTENT),
+                    revision=fingerprint([current, item, package]))
+
+    def select(self, revision, digest=None, name=None, content=None):
+        with data_lock(self.folder):
+            state = self.state()
+            if revision != state["revision"]:
+                raise ValueError("Ladda om sidan. Underlaget har ändrats.")
+            if content is not None:
+                import pypdfium2 as pdfium
+                if not content.startswith(b"%PDF-") or not re.fullmatch(r'[^\\/:*?"<>|\x00-\x1f]+\.pdf', name, re.I):
+                    raise ValueError("Välj en PDF-fil med giltigt filnamn.")
+                with pdfium.PdfDocument(content) as pdf:
+                    if not len(pdf):
+                        raise ValueError("PDF-filen saknar sidor.")
+                digest = hashlib.sha256(content).hexdigest()
+            if state["current"]:
+                if state["current"]["sha256"] == digest:
+                    return
+                raise ValueError("Slutför eller stäng pågående granskning först.")
+            previous = next((h for h in state["queue"] if h["sha256"] == digest), None)
+            if not previous and content is None:
+                raise ValueError("Dokumentet saknas.")
+            item = dict(previous or {"name": name, "sha256": digest})
+            item["draft"] = uuid4().hex
+            pdf = self.folder / "pdf" / digest / item["name"]
+            if content is not None:
+                pdf.parent.mkdir(parents=True, exist_ok=True)
+                pdf.write_bytes(content)
+            if not pdf.exists():
+                raise ValueError("Ladda upp samma PDF igen.")
+            item["path"] = pdf.relative_to(self.root).as_posix()
+            if previous:
+                write_json(self.package_path(item, None), self.read_version(previous["version"]))
+            write_json(self.active, item)
+
+    def change(self, request):
+        if request["action"] == "reopen":
+            return self.select(request["revision"], digest=request["sha256"])
+        if request["action"] == "close":
+            with data_lock(self.folder):
+                if request["revision"] != self.state()["revision"]:
+                    raise ValueError("Ladda om sidan.")
+                self.active.unlink(missing_ok=True)
+            return
+        return super().change(request)
+
+    def finish(self, base, item, package):
+        current = self.base()
+        history = current.get("history", [])
+        index = next((i for i,h in enumerate(history) if h["sha256"] == item["sha256"]), len(history))
+        entry = {k:item[k] for k in ("name", "sha256")}
+        entry["version"] = self.snapshot(package)
+        history[index:index+1] = [entry]
+        rows = {k:v for k,v in base.items() if k not in ("history","finished")}
+        for step in history[index:]:
+            step["baseline"] = self.snapshot(rows)
+            try:
+                result = apply_decisions(rows, self.read_version(step["version"]))
+            except ValueError as exc:
+                raise ValueError(f"{step['name']}: {exc} Katalogen är oförändrad.") from exc
+            rows = {**result, "reviewed": [*rows["reviewed"], step["sha256"]]}
+        write_json(self.path, {**rows, "history":history, "finished":item["draft"]})
+        self.active.unlink(missing_ok=True)

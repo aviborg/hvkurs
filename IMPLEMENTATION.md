@@ -205,7 +205,7 @@ course does not exist.
 | `canonical_kurskod`, `canonical_kurskoder`, `alternativa_kurskoder` | Resolve from variant, registration and code relationships. Keep a compatibility projection for existing consumers |
 | Session `kursbenamning`, `malgrupp` | Use course and variant defaults unless a reviewed session override exists. Preserve unlinked display names |
 | `har_kursplan` | Derive from the presence of an accepted syllabus |
-| `ansokningsstatus` | Calculate open or expired from deadline and today's date in Sweden. Preserve explicit closure, external registration, ESO and unknown status |
+| `ansokningsstatus` | Derive open or expired from the deadline and current date. Leave the status out of the public session record |
 | `needs_human_review`, `review_note` | Derive review state from open issues. Keep remarks with decisions and evidence |
 | `raw_*`, `datum_raw`, `ansokan_raw`, `kallor`, `import_keys` | Store in evidence and import tracking. Exclude from public records |
 | Teaching days and hours | Retain stated workload. Elapsed calendar time can include breaks, weekends and independent study |

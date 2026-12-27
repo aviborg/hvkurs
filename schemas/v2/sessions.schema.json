@@ -209,23 +209,6 @@
           "default": null,
           "title": "Sista Ansokningsdag"
         },
-        "ansokan": {
-          "anyOf": [
-            {
-              "enum": [
-                "passed",
-                "external_website",
-                "tbd_eso"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Ansokan"
-        },
         "registreringskoder": {
           "additionalProperties": {
             "type": "string"

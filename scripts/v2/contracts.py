@@ -109,7 +109,6 @@ class Session(Public):
     ansvarig_enhet: str | None = None
     installd: bool = False
     sista_ansokningsdag: str | None = None
-    ansokan: Literal["passed", "external_website", "tbd_eso"] | None = None
     registreringskoder: dict[str, str] = Field(default_factory=dict)
 
     @model_validator(mode="after")

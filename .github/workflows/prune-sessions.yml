@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: prune-sessions
@@ -19,14 +20,11 @@ jobs:
       - uses: actions/checkout@v6
       - name: Remove expired sessions
         run: python -m scripts.prune_sessions
-      - name: Commit changes
-        run: |
-          if git diff --quiet -- data/sessions.json; then
-            echo "No expired sessions to remove."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sessions.json
-          git commit -m "Remove expired course sessions"
-          git push
+      - name: Open or update cleanup pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/prune-expired-sessions
+          delete-branch: true
+          title: Remove expired course sessions
+          commit-message: Remove expired course sessions
+          body: Automatically remove course sessions whose end dates have passed.

@@ -1,6 +1,8 @@
 """Convert reviewed records to strict public contracts and adapt them to the static UI."""
 import json
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from uuid import uuid4
 
 from ..build_site import public_catalog
@@ -135,8 +137,7 @@ def project(snapshot, registry, basis=None):
             kursbenamning=row.kursbenamning if row.kursbenamning != title else None,
             malgrupp=row.malgrupp if row.malgrupp != audience else None, region=row.region, ort=row.ort,
             ansvarig_enhet=row.ansvarig_enhet, installd=row.installd, delar=parts,
-            sista_ansokningsdag=row.sista_ansokningsdag,
-            ansokan=row.ansokningsstatus if row.ansokningsstatus in {"passed", "external_website", "tbd_eso"} else None))
+            sista_ansokningsdag=row.sista_ansokningsdag))
     result = ([Course.model_validate(grouped[k]) for k in sorted(grouped)],
               sorted(public_sessions, key=lambda s: s.id))
     validate(*result)
@@ -193,7 +194,10 @@ def site_catalog(courses, sessions):
                 part["vecka"] = week
         row.update(session_id=s.id, canonical_kurskoder=keys, kombinerad_kurskod=combined.get(frozenset(keys)),
                    kursbenamning=s.kursbenamning or linked["kursbenamning"],
-                   ansokningsstatus=s.ansokan or "unknown", malgrupp=s.malgrupp or linked.get("malgrupp"),
+                   ansokningsstatus=("passed" if s.sista_ansokningsdag and
+                                     s.sista_ansokningsdag < datetime.now(ZoneInfo("Europe/Stockholm")).date().isoformat()
+                                     else "open" if s.sista_ansokningsdag else "unknown"),
+                   malgrupp=s.malgrupp or linked.get("malgrupp"),
                    malgruppsalternativ=linked.get("malgruppsalternativ"))
         scheduled = [p for p in s.delar if p.startdatum or p.slutdatum or p.period or not p.dagar]
         for field, choose in (("startdatum", min), ("slutdatum", max)):

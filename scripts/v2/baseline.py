@@ -45,6 +45,10 @@ def read_pair(files):
             family = sorted({code, *row.get("malgruppsalternativ", {})})
             ids[code] = ("c_"+fingerprint(family)[:32], "v_"+fingerprint(code)[:32])
         return project(dict(zip(KINDS, raw)), ids)
+    # Older published V2 files contained a cached application status. It is
+    # now derived from the deadline and deliberately not carried into the DB.
+    for row in raw[1]:
+        row.pop("ansokan", None)
     pair = COURSE_LIST.validate_python(raw[0]), SESSION_LIST.validate_python(raw[1])
     validate(*pair)
     return tuple(sorted(rows, key=lambda row:row.id) for rows in pair)

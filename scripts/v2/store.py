@@ -184,7 +184,11 @@ def load_public(db, rev=None):
         else:
             variants[vid]["alternativa_kurskoder"].append(code)
     for _, sid, attrs in db.execute("SELECT * FROM session WHERE rev=? ORDER BY id", (rev,)):
-        sessions[sid] = dict(json.loads(attrs), id=sid, variant_ids=[], registreringskoder={}, delar=[])
+        # Older revisions may still contain the former derived `ansokan` field.
+        # Ignore it while reading; do not rewrite review history or stored data.
+        session_attrs = json.loads(attrs)
+        session_attrs.pop("ansokan", None)
+        sessions[sid] = dict(session_attrs, id=sid, variant_ids=[], registreringskoder={}, delar=[])
     for _, sid, vid, _, registered in db.execute("SELECT * FROM session_variant WHERE rev=? ORDER BY position", (rev,)):
         sessions[sid]["variant_ids"].append(vid)
         if registered:

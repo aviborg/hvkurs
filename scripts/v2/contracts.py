@@ -109,7 +109,6 @@ class Session(Public):
     ansvarig_enhet: str | None = None
     installd: bool = False
     sista_ansokningsdag: str | None = None
-    ansokan: Literal["passed", "external_website", "tbd_eso"] | None = None
     registreringskoder: dict[str, str] = Field(default_factory=dict)
 
     @model_validator(mode="after")
@@ -181,5 +180,5 @@ def schemas(folder):
     for name, adapter in (("courses", COURSES), ("sessions", SESSIONS)):
         schema = adapter.json_schema()
         schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
-        schema["title"] = f"Hemvärnets kurskatalog v2 – {name}"
+        schema["title"] = f"Hemvärnets kurskatalog v2 - {name}"
         write_json(folder / (name + ".schema.json"), schema)

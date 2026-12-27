@@ -24,8 +24,7 @@ python -m scripts.review_server
 ```
 
 The server opens [the local review page](http://127.0.0.1:8765/). Choose
-**Ladda upp PDF**, select one file and review the proposals. No preparation
-scripts or files in `input/` are required. Choose **Slutför dokument** before
+**Ladda upp PDF**, select one file and review the proposals. Choose **Slutför dokument** before
 uploading the next PDF. Open **Granskad katalog** to preview finished reviews.
 Stop the server with Ctrl+C. Starting it again resumes the workspace.
 
@@ -121,8 +120,8 @@ python -m scripts.review_server --empty
 ```
 
 This skips the published baseline and refuses to reset an existing workspace.
-Resume with the normal command, without `--empty`. The server never scans
-`input/`. To preserve an existing run, stop the server and archive the
+Resume with the normal command, without `--empty`. To preserve an existing run, 
+stop the server and archive the
 whole `.review/` folder outside the active workspace. Keep its caches, PDFs,
 backup manifests and database together. The ignored `.review_old/`,
 `.cache_old/` and `reports_old/` folders are private archives. Leave existing
@@ -166,6 +165,10 @@ Use the filter to focus on **Nya kursplaner**, **Oförändrade kursplaner**,
 **Nya kurstillfällen** includes new dates for existing courses.
 **Motsägelser att granska** shows conflicts that need an explicit confirmation.
 Use **AI-bedömning** to retry a comparison or compare another selected record.
+For sessions, filter the existing catalog by course name above the comparison
+list. Searching keeps the current selection. A valid **AI-förslag** is selected
+by default unless you already saved a choice. Check the date, location and
+audience before approving, or choose **Lägg till som nytt kurstillfälle**.
 
 **Osäkra fält** shows flagged proposals. Select a field name to toggle its
 marker. Approving with no markers clears an unchanged extraction comment.

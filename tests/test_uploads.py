@@ -547,6 +547,26 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(saved["ort"], "Stockholm")
         self.assertEqual(saved["raw_kurskod"], event.raw_kurskod)
 
+    def test_manual_ai_assessment_selects_session_and_checks_its_conflicts(self):
+        self.upload(1, [course()])
+        self.decide()
+        event = session(course().canonical_kurskod)
+        event.startdatum = "2027-05-01"
+        event.ort = "Uppsala"
+        self.upload(2, sessions=[event])
+        self.decide()
+        key = self.review.base()["sessions"][0]["session_id"]
+        event.ort = "Stockholm"
+        self.upload(3, sessions=[event])
+        item, = self.review.state()["package"]["items"]
+        answer = Suggestion(match=key, reason="Samma kurstillfälle.", uncertain_fields=[])
+        with patch("scripts.review_extract.ask", return_value=answer):
+            self.change("advise", id=item["id"], target="")
+        item, = self.review.state()["package"]["items"]
+        self.assertEqual(item["advice"]["target"], key)
+        self.assertIn("ort", item["advice"]["conflicting_fields"])
+        self.assertNotIn("decision", item)
+
     @patch("scripts.v2.reconcile.ask")
     def test_ambiguous_match_needs_a_human_choice(self, ask):
         self.upload(1, [course(), course("MAHGK9090002")])

@@ -89,6 +89,10 @@ class Comparisons:
         row = entry["candidate"]
         options = self.candidates(entry, target)
         answer = advise(root, entry, options, self.directory.relevant(row), self.courses, target)
+        if entry["kind"] == "sessions" and answer["match"] and not entry.get("decision"):
+            # A manual AI assessment can find a match even when the picker was
+            # set to "new". Check conflicts against the session we will show.
+            answer["target"] = answer["match"]
         if automatic:
             # A suggestion may select a comparison, never approve a merge.
             exact = row["canonical_kurskod"] if entry["kind"] == "courses" else row["session_id"]

@@ -33,6 +33,13 @@ const conflicts = item => item.part_match?.messages.length ? ["delar"] :
 const partOffer = item => state.partOffers?.find(o=>o.group_ids.includes(item.id));
 const flags = item => item.decision?.marks ?? [...new Set([...Object.keys(item.flags), ...(item.advice?.uncertain_fields || []), ...conflicts(item)])];
 const format = value => typeof value === "object" && value !== null ? JSON.stringify(value,null,2) : String(value ?? "");
+function reviewFields(row) {
+  const entries = Object.entries(row);
+  const start = entries.findIndex(([key]) => key === "startdatum");
+  const end = entries.findIndex(([key]) => key === "slutdatum");
+  if (end >= 0 && start > end) [entries[start], entries[end]] = [entries[end], entries[start]];
+  return entries;
+}
 function missing(value) {
   if(value && typeof value==="object") return Object.values(value).every(missing);
   return value==null || (typeof value==="string" && !value.trim());
@@ -191,6 +198,38 @@ async function request(action, payload={}) {
 function searchKey(value) {
   return value.toLowerCase().replace(/s(?=chef)/g,"").replace(/\s+/g,"");
 }
+function sessionPicker(target, candidates, matches, suggested) {
+  const filter=el("input");
+  filter.type="search";
+  filter.placeholder="Filtrera befintliga kurstillfällen på kursnamn";
+  filter.setAttribute("aria-label",filter.placeholder);
+  const count=el("small");
+  count.setAttribute("role","status");
+  const bar=el("div",undefined,"sessionFilter");
+  bar.append(filter,count);
+  const entries=candidates.map(c=>{
+    const key=keyOf(c);
+    const prefix=key===suggested?"AI-förslag · ":matches.includes(key)?"★ ":"";
+    const label=[c.kursbenamning,c.startdatum || c.ar,c.ort,c.region,c.malgrupp,key].filter(Boolean).join(" · ");
+    return {key,name:searchKey(c.kursbenamning),label:prefix+label};
+  });
+  function update() {
+    const selected=target.value;
+    const query=searchKey(filter.value);
+    const results=entries.filter(entry=>entry.name.includes(query));
+    const options=[new Option("Lägg till som nytt kurstillfälle","")];
+    // Keep an out-of-filter selection visible so searching never changes the saved target.
+    const pinned=entries.find(entry=>entry.key===selected && !entry.name.includes(query));
+    if(pinned) options.push(new Option("Valt · "+pinned.label,pinned.key));
+    for(const entry of results) options.push(new Option(entry.label,entry.key));
+    target.replaceChildren(...options);
+    target.value=selected;
+    count.textContent=results.length+" av "+entries.length+(pinned?" · valt tillfälle visas också":"");
+  }
+  filter.oninput=update;
+  update();
+  return {bar,update};
+}
 function matches(item) {
   const row=item.decision?.row || item.candidate;
   const fields=[row.kursbenamning,row.canonical_kurskod,item.audience?.code || row.raw_kurskod,row.malgrupp,...(row.canonical_kurskoder || row.raw_kurskoder || []),...(row.olosta_kurskoder || []),row.ort,item.source_link?.kursbenamning];
@@ -220,7 +259,7 @@ async function previewRevision() {
     for(const effect of result.effects) {
       const d=el("details");
       d.append(el("summary",[effect.op,effect.title,effect.key].join(" · ")));
-      for(const [k,[before,after]] of Object.entries(effect.fields)) {
+      for(const [k,[before,after]] of reviewFields(effect.fields)) {
         const row=el("div");
         row.append(el("b",title(k)),el("del",format(before)||"—"),el("ins",format(after)||"—"));
         d.append(row);
@@ -553,7 +592,7 @@ function renderPanel(item) {
   if(item.excerpt) panel.append(el("blockquote",item.excerpt));
   if(item.inferred) {
     for(const [index,fields] of Object.entries(item.inferred)) {
-      const values=Object.entries(fields).map(([field,value])=>field+" "+value);
+      const values=reviewFields(fields).map(([field,value])=>field+" "+value);
       panel.append(el("p",[(row.delar?.length?"Del "+(Number(index)+1):""),"Beräknat från kursvecka",...values].filter(Boolean).join(" · "),"warning"));
     }
   }
@@ -570,12 +609,20 @@ function renderPanel(item) {
   const catalog=item.part_match?[item.part_match.before]:state.catalog[item.kind];
   const target=el("select");
   target.setAttribute("aria-label","Jämför med befintlig post");
-  target.add(new Option(item.kind==="sessions"?"Lägg till som nytt kurstillfälle":"Lägg till som ny kursplan",""));
-  const other=catalog.filter(r=>!item.matches.includes(keyOf(r)));
-  const candidates=item.part_match?catalog:item.matches.map(id=>catalog.find(r=>keyOf(r)===id)).concat(other);
-  for(const c of candidates) {
-    const key=keyOf(c);
-    target.add(new Option((item.matches.includes(key)?"★ ":"")+[c.kursbenamning,key,c.startdatum,c.ort].filter(Boolean).join(" · "),key));
+  const sessions=item.kind==="sessions";
+  const byKey=new Map(catalog.map(c=>[keyOf(c),c]));
+  const suggested=sessions && byKey.has(item.advice?.match) ? item.advice.match : null;
+  const ranked=new Set([suggested,...item.matches,...byKey.keys()]);
+  const candidates=[...ranked].filter(id=>byKey.has(id)).map(id=>byKey.get(id));
+  let picker;
+  if(sessions && !item.part_match && catalog.length) {
+    picker=sessionPicker(target,candidates,item.matches,suggested);
+  } else {
+    target.add(new Option(sessions?"Lägg till som nytt kurstillfälle":"Lägg till som ny kursplan",""));
+    for(const c of candidates) {
+      const key=keyOf(c);
+      target.add(new Option((item.matches.includes(key)?"★ ":"")+[c.kursbenamning,key,c.startdatum,c.ort].filter(Boolean).join(" · "),key));
+    }
   }
   const rawCodes=[...new Set((source.raw_kurskoder || []).map(s=>s.trim().toUpperCase()).filter(Boolean))];
   const exact=catalog.find(c=>keyOf(c)===keyOf(row) ||
@@ -588,17 +635,21 @@ function renderPanel(item) {
     if(confirm("Behåll "+target.selectedOptions[0].text+" utan ändringar? Inga fält eller alias från förslaget sparas."))
       request("save",{id:item.id,decision:{action:"keep",target:target.value}});
   });
-  target.value=item.part_match?.ids[0] ?? item.decision?.target ?? item.advice?.target ?? (preferred && !multiple ? keyOf(preferred) : "");
+  const initial=item.part_match?.ids[0] ?? item.decision?.target ?? suggested ?? item.advice?.target ?? (preferred && !multiple ? keyOf(preferred) : "");
+  target.value=byKey.has(initial)?initial:"";
   target.disabled=!!item.part_match;
   if(catalog.length || Object.keys(item.flags).length) {
     const tools=el("div",undefined,"tools");
+    if(picker) tools.append(picker.bar);
     if(catalog.length) tools.append(target);
     if(!grouping) tools.append(button("AI-bedömning",()=>{
       if(confirmLeave()) {dirty=false;request("advise",{id:item.id,target:target.value});}
     }));
     panel.append(tools);
   }
-  const matchHint=el("p",byName && !exact && !multiple
+  const matchHint=el("p",suggested
+    ? "Kontrollera datum, ort och målgrupp för AI-förslaget innan du godkänner."
+    : byName && !exact && !multiple
     ? "Samma kursnamn med annan kod. Kontrollera nivå och innehåll före sammanslagning."
     : exact && !multiple
     ? "Samma kod finns redan. Kontrollera ändringarna innan du godkänner."
@@ -743,7 +794,7 @@ function renderPanel(item) {
     heading.append(el("span","Markera fält"),el("span",old?"Granskad post":""),
                    el("span","Sparas vid godkännande"));
     table.append(heading);
-    for(const [key,currentValue] of Object.entries(row)) {
+    for(const [key,currentValue] of reviewFields(row)) {
       if(hidden.includes(key) || (item.kind==="sessions" && key==="canonical_kurskod")) continue;
       const retain=old && item.kind==="courses" && state.syllabusFields?.includes(key) &&
         !missing(old[key]) && missing(source[key]);
@@ -944,6 +995,7 @@ function renderPanel(item) {
   }
   target.onchange=()=>{
     if(!confirmLeave()) { target.value=target.dataset.last; return; }
+    picker?.update();
     confirmed.checked=false;
     cleared.clear();
     target.dataset.last=target.value;

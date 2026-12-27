@@ -182,6 +182,20 @@
     }
   },
   {
+    "id": "c_06a44fe235a24abe91ab5197c8e1edc7",
+    "kursbenamning": "Instruktörskurs Skyddsvakt",
+    "kursgrupp": "Övrigt",
+    "varianter": [
+      {
+        "id": "v_0724bd2ba283409e9945ab593ebe2344",
+        "kurskod": "UNDGK311SF11",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_0a0273fb26c24ce3bdc619bde1d34a1f",
     "kursbenamning": "Basförmåga Granattillsats 40mm",
     "kursgrupp": "Vapenutbildningar",
@@ -236,7 +250,7 @@
   },
   {
     "id": "c_0f0cc9dedbfd4688ade220e146ca400e",
-    "kursbenamning": "Stridsledning sensor hund Hv",
+    "kursbenamning": "Sensortaktik Hv",
     "kursgrupp": "Funktionsutbildningar",
     "varianter": [
       {
@@ -247,20 +261,17 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Sensorbefäl",
-      "Stribefäl",
-      "Plutonchef",
-      "Kompanichef"
+      "Sensorbefäl"
     ],
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
-        "dagar": 5.0,
-        "timmar": 46.0
+        "dagar": 10.0,
+        "timmar": 88.0
       },
-      "syfte": "Att deltagaren skall ha förmåga att leda enheter med hund och tekniska sensorer under tidspress.",
-      "innehall": "Utbildning i planering och stridsledning av grupper med hundekipage samt planering med samtliga tillgängliga sensorer, med fokus på metodik, uppföljning och beslutsprocess ur perspektivet sensorbefäl och plutonchef. Omfattar 46 timmar fördelat på 5 dagar.",
-      "slutmal": "Att kunna stridsleda enheter med hund och tekniska sensorer samt få förståelse för beslutsprocessen.",
+      "syfte": "Deltagaren ska kunna delta i planering, stridsledning, uppföljning och beslutsprocess inom hemvärnskompanis ram avseende metodik med sensorer.",
+      "innehall": "Kartjänst, terrängbedömning och planeringsmetod samt simulerade och tillämpade övningar med sensorer inom ram för Hemvärnskompani.",
+      "slutmal": "Eleven ska kunna verka som sensorbefäl i kompanis ledningslag inom Hemvärnet.",
       "delmal": [
         "Kunna planera, stödja chef med beslutsunderlag samt stridsleda enheter med hund och tekniska sensorer.",
         "Kunna betjäna plutonsstab vid uppgifter med sensorer.",
@@ -269,15 +280,25 @@
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnets Stridsskola eller MR-grupp.",
-      "examination": "Praktiskt lärande examinationer där elevens arbete vid stridsledning av enheter med sensorer utvärderas fortlöpande under kursen med tyngdpunkt på uppföljning och framförhållning. Eleven bedöms mot G/IG-skalan vid ämnesexaminationer under kursen.",
+      "examination": "Praktiskt lärande examinationer, där elevens arbete vid stridsledning av enheter med sensorer utvärderas fortlöpande under kursen med tyngdpunkt på uppföljning och framförhållning. Eleven bedöms G/IG vid delmoment under kursen.",
       "urval": "Avsedd för dig som är eller skall placeras i befattning sensorbefäl, stribefäl, plutonchef eller kompanichef.",
+      "ovrigt": "Nivå: Kompani. Huvudområde: Hemvärn. Distansstudier: 2 dagar; fysisk närvaro: 8 dagar.",
       "faststallande_datum": "2024-12-10",
       "kurslitteratur": [
         "Direktiv Patrullhund Hemvärn 2021",
         "Utbildningsanvisning stridsteknik sensorer"
       ],
       "forkunskaper": {
-        "kurser": [],
+        "kurser": [
+          {
+            "typ": "AND",
+            "alternativ": [
+              {
+                "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7"
+              }
+            ]
+          }
+        ],
         "ovriga_krav": []
       },
       "ger_behorighet_till": []
@@ -333,6 +354,50 @@
       "forkunskaper": {
         "kurser": [],
         "ovriga_krav": []
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
+    "id": "c_139b5b8bd2aa49dea52129e432574d78",
+    "kursbenamning": "IK TMM",
+    "kursgrupp": "Instruktörsutbildningar",
+    "varianter": [
+      {
+        "id": "v_a5e8b40542834dbbb1d10077144b046e",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [
+      "Instruktör"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 4.0
+      },
+      "syfte": "Efter godkänd kurs ska eleven ha förmåga att verka som instruktör TMM och kunna instruera eget förband.",
+      "innehall": "Kursen består av teoretiska grunder samt praktiska övningar. Undervisningen varvar teori med praktik. Övningar sker både inomhus och utomhus.",
+      "delmal": [],
+      "kursansvarig": "MR M",
+      "ovrigt": "Kursen riktar sig mot de som ska verka som instruktörer för TMM.",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [
+          {
+            "typ": "AND",
+            "alternativ": [
+              {
+                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+              }
+            ]
+          }
+        ],
+        "ovriga_krav": [
+          "Verksam som instruktör",
+          "Normal datamognad"
+        ]
       },
       "ger_behorighet_till": []
     }
@@ -432,7 +497,6 @@
     "komponenter": [],
     "befattningstaggar": [
       "Bataljonschef",
-      "Kompanichef",
       "Plutonchef"
     ],
     "kursplan": {
@@ -441,19 +505,19 @@
         "dagar": 5.0,
         "timmar": 50.0
       },
-      "syfte": "Få ökad kunskap och förståelse för eget och övriga länders taktik och stridsteknik inom ram för skydd och bevakning av hamn/flygplats. Utbyta erfarenheter över nationsgränserna och därigenom skapa nätverk mellan nationerna.",
-      "innehall": "Samarbete mellan Sverige, Norge och Danmark inom ramen för SAMSKANDIA-avtalet. Kursen genomförs årligen i ett av länderna med tolv elever från respektive land. Huvudsakligen ledarskapsinriktad utbildning där olika ledarskapssituationer presenteras och bearbetas samt ett applikatoriskt exempel på kompaninivå. Genomförs med lärarledda lektioner, grupparbeten, framtagande av stridsplaner, ordergivningar och spel på stridsplaner. Eleverna delas in i grupper om två elever från respektive land.",
-      "slutmal": "Beskriva och förklara hur chefer kan hantera olika ledarskapssituationer som kan uppstå i en bataljon/kompani/sektion/pluton i freds-, kris- och krigssituationer.",
+      "syfte": "Få ökad kunskap och förståelse för eget och övriga länders taktik och stridsteknik inom ram för skydd och bevakning av hamn/flygplats. Utbyta erfarenheter mellan varandra över nationsgränserna och därigenom skapa nätverk mellan nationerna.",
+      "innehall": "Kursen är ett samarbete mellan Sverige, Norge och Danmark inom ramen för SAMSKANDIA-avtalet. Utbildningen är i huvudsak ledarskapsinriktad. Olika typer av ledarskapssituationer presenteras och bearbetas, med ett applikatoriskt exempel på kompaninivå. Undervisningen genomförs med lärarledda lektioner, grupparbeten, framtagande av stridsplaner, ordergivningar och spel på stridsplaner. Eleverna delas in i grupper om två elever från respektive land.",
+      "slutmal": "Beskriva och förklara hur chefer kan hantera olika ledarskapssituationer som kan uppstå i en bataljon/kompani/sektion/pluton i fred/kris och krigssituationer.",
       "delmal": [
-        "Med handledning kunna genomföra ett bedömande fram till färdig stridsplan enligt respektive lands bedömandemodell.",
+        "Att med handledning kunna genomföra ett bedömande fram till färdig stridsplan enligt respektive lands bedömandemodell.",
         "Beskriva och förklara olika ledarstilar, förändringsarbete och konflikthantering.",
         "Beskriva och förklara respektive lands hemvärn samt hur man stridstekniskt löser olika stridsuppgifter i en nordisk miljö."
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnsskolorna i Danmark, Norge och Sverige.",
       "examination": "Sker genom uppföljning av de redovisade gruppuppgifterna och i form av utbildande examination samt spel på stridsplanerna. 1 examinationstillfälle under kursen.",
-      "urval": "Avsedd för chefer från bataljonchef till plutonchef stf.",
-      "ovrigt": "Genomförs vart tredje år i respektive land med nytt upplägg vart femte år. 2019 i Sverige. Maximum 12 elever från respektive land.",
+      "urval": "Avsedd för chefer från bataljonschef till plutonchef stf.",
+      "ovrigt": "Kursen genomförs årligen i ett av länderna med tolv elever från respektive land. Genomförs vart tredje år i respektive land med nytt upplägg vart femte år; 2019 i Sverige. Not: Maximum 12 elever från respektive land.",
       "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
         "Tilldelas av respektive land."
@@ -526,6 +590,20 @@
     }
   },
   {
+    "id": "c_201c012fcfd44c068f4887f813183bd9",
+    "kursbenamning": "Grundkurs övningsledare SUSA Grupp",
+    "kursgrupp": "Övrigt",
+    "varianter": [
+      {
+        "id": "v_49d26bdbb82c4859a337c3a899122123",
+        "kurskod": "SJÖ423J7031",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_202029a8ab8c475aaa94188de68da37a",
     "kursbenamning": "Anställda vid MR-grupp",
     "kursgrupp": "Funktionsutbildningar",
@@ -591,18 +669,17 @@
         "dagar": 3.0,
         "timmar": 24.0
       },
-      "syfte": "Kursen syftar till att ge en förståelse för det indirekta ledarskapets betydelse för verksamheten samt ge verktyg för att utveckla det egna indirekta ledarskapet.",
-      "innehall": "Kursen riktar sig till chefer och ledare på högre organisatoriska nivåer inom FM och FFO. Önskvärt att kursdeltagaren har egen erfarenhet som indirekt ledare, det vill säga minst två organisatoriska nivåer under sig.\nKursen kan genomföras som Fortsättningskurs för organisationsenhet i FM eller frivillig försvarsorganisation (FFO) som erbjuder IL som fördjupning inom ledarskap för chefer på högre organisatorisk nivå.\nKursen genomförs med föreläsningar, diskussioner i grupp samt eget arbete. Under kursen ges möjlighet att analysera, reflektera och diskutera kring det egna indirekta ledarskapet, vilken förebild man själv utgör och HUR det påverkar medarbetare och organisation.\nFokus ligger på hur påverkan sker från ledningen till medarbetarna genom:\n• Handlingsinriktad påverkan\nHur interaktionen sker med chefer på lägre organisatorisk nivå och hur det påverkar medarbetarna och organisationen.\n• Imageinriktad påverkan\nHur påverkan sker genom chefen som förebild. Den bild medarbetarna har om ledningen påverkar såväl tolkning som tilltro till den information som sprids.\nKursen genomförs med en sammanhållen del om två dagar samt en fördjupningsdag 2-3 månader senare.",
-      "slutmal": "Kursen ger förståelse för den övergripande modellen Indirekt Ledarskap och hur man som indirekt ledare kan utveckla medarbetare och organisationen. Genom erfarenhetsutbyte, analys och reflektion ges deltagaren möjlighet att utveckla sitt indirekta ledarskap samt ta fram en personlig utvecklingsplan.",
+      "syfte": "Ge en förståelse för det indirekta ledarskapets betydelse för verksamheten samt ge verktyg för att utveckla det egna indirekta ledarskapet.",
+      "innehall": "Kursen riktar sig till chefer och ledare på högre organisatoriska nivåer inom FM och FFO. Önskvärt att kursdeltagaren har egen erfarenhet som indirekt ledare, det vill säga minst två organisatoriska nivåer under sig. Kursen kan genomföras som fortsättningskurs för organisationsenhet i FM eller frivillig försvarsorganisation (FFO) som erbjuder IL som fördjupning inom ledarskap för chefer på högre organisatorisk nivå. Kursen genomförs med föreläsningar, diskussioner i grupp samt eget arbete. Under kursen ges möjlighet att analysera, reflektera och diskutera kring det egna indirekta ledarskapet, vilken förebild man själv utgör och hur det påverkar medarbetare och organisation. Fokus ligger på handlingsinriktad påverkan och interaktionen med chefer på lägre organisatorisk nivå, samt imageinriktad påverkan genom chefen som förebild. Kursen genomförs med en sammanhållen del om två dagar samt en fördjupningsdag 2–3 månader senare.",
+      "slutmal": "Kursen ger förståelse för den övergripande modellen Indirekt Ledarskap och hur man som indirekt ledare kan utveckla medarbetare och organisationen.",
       "delmal": [
-        "Kursen ger förståelse för den övergripande modellen Indirekt Ledarskap och hur man som indirekt ledare kan utveckla medarbetare och organisationen.",
         "Genom erfarenhetsutbyte, analys och reflektion ges deltagaren möjlighet att utveckla sitt indirekta ledarskap samt ta fram en personlig utvecklingsplan."
       ],
       "kursansvarig": "Försvarshögskolan",
-      "genomforande_skola": "Samtliga FM förband, skolor och centrum samt FFO med genomförande av (enligt Försvarshögskolan) behöriga handledare enligt nedan.",
+      "genomforande_skola": "Samtliga FM förband, skolor och centrum samt FFO med genomförande av behöriga handledare enligt nedan.",
       "examination": "Deltagande under kursen.",
       "urval": "Sker vid behov av respektive kursarrangör.",
-      "ovrigt": "Kursen genomförs med minst 6 och max 12 kursdeltagare. Kursen ska ledas av två handledare, som har avtal med Försvarshögskolan att leda IL-kurser enligt av FHS fastställda anvisningar. Handledare skall finnas upptagna i Försvarshögskolans gällande handledarregister (enda undantag är handledare som ska examineras). Kursarrangör inom FM eller FFO är skyldig att kontrollera handledarens behörighet.\nGenomförs kursen som metod för att nå utbildningsmål inom fortsatt officersutbildning (t.ex. HSOU) ska denna kursplan följas.\nKursen får inte genomföras på kortare tid än angivna två plus en dag eller med andra avsteg om detta inte skriftligt medgivits av Försvarshögskolan.",
+      "ovrigt": "Ämne: Ledarskap, grundläggande ledarskap. Kursansvarig skola: Militärhögskolan Halmstad. Kursens handledare och innehåll kvalitetssäkras av Försvarshögskolan (FHS). Kursen genomförs med minst 6 och max 12 kursdeltagare. Kursen ska ledas av två handledare som har avtal med FHS att leda IL-kurser enligt av FHS fastställda anvisningar. Handledare ska finnas upptagna i FHS gällande handledarregister, med undantag för handledare som ska examineras. Kursarrangör inom FM eller FFO är skyldig att kontrollera handledarens behörighet. Genomförs kursen som metod för att nå utbildningsmål inom fortsatt officersutbildning (t.ex. HSOU) ska denna kursplan följas. Kursen får inte genomföras på kortare tid än angivna två plus en dag eller med andra avsteg om detta inte skriftligt medgivits av FHS.",
       "faststallande_datum": "2017-01-30",
       "kurslitteratur": [
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
@@ -677,27 +754,22 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Sektionschef",
-      "Befäl i bataljonstab",
-      "Funktionsplutonchef",
-      "Kompanichef",
-      "Ställföreträdande kompanichef",
-      "Bataljonschef",
-      "Ställföreträdande bataljonschef"
+      "Bataljonstabsmedlem"
     ],
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
-        "dagar": 5.0,
-        "timmar": 44.0
+        "timmar": 40.0
       },
-      "innehall": "Kursen omfattar grundläggande utbildning på bataljonsnivå, med fokus på taktik på kompani och bataljon, funktioner inom bataljon, organisation och uppgifter i bataljonsstab samt framtagande och utmynnande i en stridsplan. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, rekognoscering och spel på stridsplaner. Ledarskapsmoment ingår som en naturlig del i utbildningen.",
+      "syfte": "Deltagaren ska kunna verka som bataljonstabsmedlem och i den rollen bidra till ett taktiskt analyserat beslutsunderlag till bataljonschefen.",
+      "innehall": "Grundläggande utbildning på bataljonsnivå med fokus på taktik, funktioner inom bataljon och kompani, organisation och uppgifter i bataljon och kompani samt framtagande av en stridsplan med PUT som metod. Kursen kan lämpligen genomföras inom ramen för en befattnings-KFÖ på minst 4 dagar sammanhängande.",
+      "slutmal": "Eleven ska kunna uppnå en grundläggande förståelse för bataljonstaktik och stridsteknik inom ramen för hemvärnets uppgifter enligt RVT med fokus på BEVAKA och SKYDDA.",
       "delmal": [],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Genom diskussioner, muntliga och skriftliga redovisningar och spel på elevernas redovisningar.\nFör att bli godkänd på kursen krävs ett aktivt deltagande från eleven.",
-      "urval": "Avsedd för dig som är placerad eller skall placeras i befattning som sektionschef och befäl i bataljonstab.\nÄven öppen för funktionsplutonchefer och kompanichef/stf.\nKan också genomföras som repetitionskurs för bataljonschefer/stf som inte genomfört kurs på många år.",
-      "ovrigt": "-",
+      "genomforande_skola": "HvSS",
+      "examination": "Diskussioner, muntliga och skriftliga redovisningar med spel på elevernas redovisningar. För godkänd krävs aktivt deltagande.",
+      "urval": "Avsedd för dig som är placerad eller skall placeras i befattning som sektionschef och befäl i bataljonstab. Även öppen för funktionsplutonchefer och kompanichef/stf. Kan också genomföras som repetitionskurs för bataljonschefer/stf som inte genomfört kurs på många år.",
+      "ovrigt": "Kursen kan lämpligen genomföras inom ramen för en befattnings-KFÖ på minst 4 dagar sammanhängande.",
       "faststallande_datum": "2021-05-12",
       "kurslitteratur": [
         "AH Ledning 2016",
@@ -726,7 +798,7 @@
   },
   {
     "id": "c_25dce7245fe94e818b2d0bd67f47163b",
-    "kursbenamning": "Plutonchefskurs 1 och 2",
+    "kursbenamning": "Plutonchefskurs 1 + 2",
     "kursgrupp": "Chefsutbildningar",
     "varianter": [
       {
@@ -737,19 +809,16 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Plutonchef",
-      "Ställföreträdande plutonchef",
-      "Ledningsplutonchef",
-      "Kvartermästare"
+      "Plutonchef"
     ],
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
-        "dagar": 20.0,
+        "dagar": 14.0,
         "timmar": 166.0
       },
       "syfte": "Att deltagaren skall kunna verka som plutonchef/stf inom Hemvärnet.",
-      "innehall": "Kursen omfattar fortsatt plutonchefsutbildning genom teori och praktik med praktiska övningar utomhus där fokus ligger på orderträning, stridsteknik, beslutsfattning i tillämpad och simulerad miljö.",
+      "innehall": "Kursen omfattar plutonchefsutbildning genom teori och praktik med övningar där fokus ligger på orderträning, stridsteknik, beslutsfattning i tillämpad och simulerad miljö. Under 2026 genomförs prov med nytt upplägg på pluton och gruppchefsskola inom MR M, syftande till att korta ner utbildningstiden och öka antalet elever. Inledningsvis genomförs hemstudier med digitalt underlag på utbildningsplattformen MOODLE och ev SLACK. Därefter genomförs praktisk utbildning på plats. Slutligen genomförs examinerande moment på ordinarie förband i samband med lämplig övning.",
       "slutmal": "Att utveckla och tillämpa erhållna kunskaper och färdigheter, i rollen som plutonchef inom Hemvärnet.",
       "delmal": [
         "Förklara och utveckla plutonchefens roll, ansvar och utförande av befälsföring av pluton vid uppgifts lösande samt tillämpandet av soldatreglerna, FM värdegrund och fysiskt stridsvärde.",
@@ -811,6 +880,34 @@
         }
       ]
     }
+  },
+  {
+    "id": "c_2d22077e72244a1aaddd56ee40811112",
+    "kursbenamning": "Hv Musik Staminstrument Lyra",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_d09ecdb2982748e7b194676ff88334ce",
+        "kurskod": "FMUS425A713",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
+    "id": "c_2d5ea12495f04bd9a9b63f6b51f61bd8",
+    "kursbenamning": "Hv Musik Dirigent Fortsättning",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_edb717aaa50d43d3bbd3b7ac27375b40",
+        "kurskod": "FMUS523A202",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
   },
   {
     "id": "c_2fc70cb3ccee4beeb6117600411fe281",
@@ -1004,17 +1101,15 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Instruktör",
-      "Skjutinstruktör"
+      "Instruktör"
     ],
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
-        "dagar": 4.0,
-        "timmar": 30.0
+        "dagar": 6.0
       },
-      "syfte": "Att utbilda och säkerställa behöriga skjutinstruktörer på Ksp m/58 till hemvärnet.",
-      "innehall": "Kursen omfattar fortsatt skjutinstruktörs utbildning för Ksp m/58 enl. gällande SkjutR där fokus ligger på förmågan att instruera och utveckla soldater som skyttar inom Hemvärnet. Kursen genomförs i huvudsak i skjutterräng/skjutbana.",
+      "syfte": "Fortsatt skjutinstruktörsutbildning för Ksp m/58 med fokus på förmågan att instruera och utveckla soldater som skyttar inom Hemvärnet.",
+      "innehall": "Kursen omfattar fortsatt skjutinstruktörsutbildning för Ksp m/58 enligt gällande SkjutR där fokus ligger på förmågan att instruera och utveckla soldater som skyttar inom Hemvärnet. Kursen genomförs i huvudsak i skjutterräng/skjutbana.",
       "slutmal": "Efter genomförd kurs ska eleven kunna planera, genomföra och utvärdera grundläggande brukarutbildning avseende skjutningar med ett skjutlag på av Försvarsmakten godkända skjutbanor eller fast skjutplats med Ksp m/58, med stöd av övningsledare.",
       "delmal": [
         "Förstå och tillämpa SkjutR samt manual Ksp m/58 med tyngdpunkt på säker vapenhantering.",
@@ -1024,9 +1119,9 @@
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "MR-grupp eller frivilligorganisation.",
-      "examination": "Under kursen kontrolleras och värderas fortlöpande personlig färdighet och skjutförmåga, förmåga i trupputbildning som skjutinstruktör prövas och värderas genom att övningsledaren tilldelar ett eller flera kortare genomförande moment under kurstiden. Ett uppslagsprov SäkR genomförs.\nFör godkänt på kursen krävs betyget G på samtliga examinationer.\nMax 3 examinationstillfälle under kursen.",
+      "examination": "Under kursen kontrolleras och värderas fortlöpande personlig färdighet och skjutförmåga. Förmåga i trupputbildning som skjutinstruktör prövas och värderas genom ett eller flera kortare genomförandemoment. Ett uppslagsprov SäkR genomförs. För godkänt krävs betyget G på samtliga examinationer. Max 3 examinationstillfällen under kursen.",
       "urval": "Avsedd för dig som blivande skjutinstruktör Ksp m/58 inom Hemvärnet.",
-      "ovrigt": "Exempel på genomförande:\nAdministration och målbild 1 timme\nGrunder: Lär känna ditt vapen repetition 6 timmar\nSkjutövningar enligt SkjutR 20 timmar\nVård, utvärdering, reflektion 3 timmar\nOrganisationsenhets ansvar enligt marksäkerhetsorder skall särskilt belysas.",
+      "ovrigt": "Organisationsenheten förordnar och ordersätter godkänd elev med en giltighet om högst 5 år. I förordnandet ska det framgå vilken skjutbana/skjutfält/skjutplats som skjutinstruktören förordnas mot. Om instruktören ska verka utanför egen organisationsenhet ska utbildning ske på lokala instruktioner.",
       "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
         "SäkR",
@@ -1037,10 +1132,16 @@
       "forkunskaper": {
         "kurser": [
           {
-            "typ": "AND",
+            "typ": "OR",
             "alternativ": [
               {
+                "variant_id": "v_d40fbca58e7f431996450fe2df47e10d"
+              },
+              {
                 "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+              },
+              {
+                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
               }
             ]
           },
@@ -1048,19 +1149,29 @@
             "typ": "AND",
             "alternativ": [
               {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+                "kursbenamning": "Brukarutbildning KSP58"
               }
             ]
           }
         ],
-        "ovriga_krav": [
-          "egen brukarutbildning",
-          "Särskild vikt läggs på att kursdeltagaren besitter ett gott omdöme och god personlig färdighet.",
-          "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
-        ]
+        "ovriga_krav": []
       },
       "ger_behorighet_till": []
     }
+  },
+  {
+    "id": "c_37dee8336330425ea771f770a19b9297",
+    "kursbenamning": "FM FG 1000p",
+    "kursgrupp": "Fordonsutbildningar",
+    "varianter": [
+      {
+        "id": "v_5ca70beaec144fdbb8836468a21847ff",
+        "kurskod": "LOG424F1104",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
   },
   {
     "id": "c_3bbc8dacf84b40998afc9d74be967b58",
@@ -1136,6 +1247,60 @@
     }
   },
   {
+    "id": "c_3d193f66a63a43a3a8d3d5e3d7234af5",
+    "kursbenamning": "GK2 DNBI Krigssjukvård",
+    "kursgrupp": "Sjukvårdsutbildningar",
+    "varianter": [
+      {
+        "id": "v_6c65b75889324a05984b9010d443b1e3",
+        "kurskod": "GK2-FÖM 424L0036",
+        "alternativa_kurskoder": [],
+        "malgrupp": "Sjukvårdare"
+      },
+      {
+        "id": "v_ebf2b5a614df48f9b344d3a46f863acf",
+        "kurskod": "GK2-FÖM 524L0037",
+        "alternativa_kurskoder": [],
+        "malgrupp": "Legitimerad sjuksköterska/läkare"
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
+    "id": "c_4452dfe5c3a3453183ae7e9704171003",
+    "kursbenamning": "TCCC-CLS (Combat Life Saver)",
+    "kursgrupp": "Sjukvårdsutbildningar",
+    "varianter": [
+      {
+        "id": "v_e65be483289d40bfb5c8c00c2f36ab48",
+        "kurskod": "TCCC-CLS",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [
+      "Hemvärnssjukvårdare",
+      "Gruppsjukvårdare",
+      "Stridssjukvårdare"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 5.0
+      },
+      "syfte": "Kursen syftar till att ge kursdeltagaren kunskap om TCCC-principer, koncept och kritiska färdigheter i stridsmiljö. Säkerställa att eleven förstår och värdesätter vikten av livräddande",
+      "innehall": "TCCC (CLS) 40h-kursen är avsedd som en komplettering till hemvärnssjukvårdare/gruppsjukvårdare/stridssjukvårdare som gått gamla GK1 (dvs före 2024) och för dig som gått tidigare stridssjukvårdsutbildning men inte tagit del av TCCC-konceptet. TCCC-CLS ingår både vid utbildningen av stridssjukvårdare och hemvärnssjukvårdare i Hemvärnet - grundkurs 1 TCCC-CLS hemvärnssjukvård (9 dagar hos Försvarsutbildarna). Samtliga hemvärnssjukvårdare och gruppsjukvårdare/stridssjukvårdare ska ha en godkänd grundkurs 1-utbildning för sin befattning.",
+      "delmal": [],
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [],
+        "ovriga_krav": []
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
     "id": "c_4518b28022b44e60a76e6f5b9395a2fa",
     "kursbenamning": "Chef musikkår",
     "kursgrupp": "Musikutbildningar",
@@ -1192,6 +1357,64 @@
         "kurser": [],
         "ovriga_krav": [
           "God kännedom om egen Hemvärnsmusikkår."
+        ]
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
+    "id": "c_47c314b3d2c34fefa36f1dbc3bdfa496",
+    "kursbenamning": "Tung lastbil automat (anpassad utbildning ny lastbil)",
+    "kursgrupp": "Funktionsutbildningar",
+    "varianter": [
+      {
+        "id": "v_8af9e0eaa5cb4206bab2ed9eae020a23",
+        "kurskod": "LOGGK8481080",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [
+      "Lastbilsförare"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 12.0
+      },
+      "syfte": "Kursdeltagaren ska efter genomförd utbildning kunna bruka och vårda Hemvärnets nya automatväxlade lastbilar samt tillämpa civila lagar och militära regler och föreskrifter som påverkar fordonstjänsten.",
+      "innehall": "Avsedd för dig som är placerad eller ska placeras i befattning som lastbilsförare.",
+      "delmal": [
+        "Tillämpa civila lagar och militära regler och föreskrifter som påverkar fordonstjänsten.",
+        "Använda undantag och särbestämmelser som gäller för Försvarsmaktens förare.",
+        "Beskriva olika funktioner utifrån de system som används på fordonstypen med tillhörande utrustning.",
+        "Köra fordonet trafiksäkert på väg och genomföra en godkänd körning på halt underlag.",
+        "Framföra fordonet i dager och mörker.",
+        "Rangera ekipaget (backa) med god förmåga.",
+        "Manövrera eventuellt förekommande bakgavellyft.",
+        "Genomföra åtgärder före, under och efter körning samt utföra all ingående vård på fordon och utrustning."
+      ],
+      "kursansvarig": "MR M",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [
+          {
+            "typ": "OR",
+            "alternativ": [
+              {
+                "kursbenamning": "Giltigt förarbevis Tlb"
+              },
+              {
+                "kursbenamning": "Giltigt förarbevis Tgb 30/40"
+              },
+              {
+                "kursbenamning": "Giltigt körkort C och giltigt militärt förarbevis för lägst PB8"
+              }
+            ]
+          }
+        ],
+        "ovriga_krav": [
+          "God vana att köra lastbil."
         ]
       },
       "ger_behorighet_till": []
@@ -1495,9 +1718,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Plutonchef",
-      "Ställföreträdande plutonchef",
-      "Ledningsplutonchef"
+      "Plutonchef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -1516,14 +1737,12 @@
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnets Stridsskola eller MR-grupp.",
-      "examination": "Praktiskt lärande examinationer där elevens nedbrytande av kompanichefs order och användande av 5 punkts order vid ordergivning enligt handbok samt agerandet i rollen som plutonchef. Eleven utvärderas/ examineras fortlöpande under kursen med tyngdpunkt på kader- lektionspassen. Max 2 examinationstillfälle under kursen.",
-      "urval": "Avsedd för dig som skall placeras eller tjänstgör som plutonchef/stf.\nÖppen för ledningsplutonchef/stf.",
+      "examination": "Praktiskt lärande examinationer där elevens nedbrytande av kompanichefs order och användande av 5 punkts order vid ordergivning enligt handbok samt agerandet i rollen som plutonchef. Eleven utvärderas/ examineras fortlöpande under kursen med tyngdpunkt på kader- lektionspassen.\nMax 2 examinationstillfälle under kursen.",
+      "urval": "Avsedd för dig som skall placeras eller tjänstgör som plutonchef/stf. Öppen för ledningsplutonchef/stf.",
       "ovrigt": "Bör ha genomfört en KFÖ eller SÖF på plutonchefsnivå.\nUtbildning till plutonchef/stf omfattar två kurser; Plutonchefskurs 1 och Plutonchefskurs 2.\nPlutonchefskurs 3 är avsedd för de som skall bli chef/stf för en insatspluton.",
       "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
-        "Handbok Hvplut/Hvgrp del 1-3, (Grunder och Objektet, Anvisningar)",
-        "MSR",
-        "FM Handböcker och reglementen"
+        "Handbok Hvplut/Hvgrp del 1-3, (Grunder och Objektet, Anvisningar), MSR, FM Handböcker och reglementen."
       ],
       "forkunskaper": {
         "kurser": [
@@ -1566,8 +1785,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Gruppchef",
-      "Ställföreträdande gruppchef"
+      "Gruppchef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -1581,16 +1799,16 @@
       "delmal": [
         "Förklara och utveckla gruppchefens roll, ansvar och utförande av befälsföring av grupp vid uppgifts lösande samt tillämpandet av FM Värdegrund och fysiskt stridsvärde.",
         "Förklara och använda högre chefs order genom att bryta ned den och ge order till egen grupp.",
-        "Beskriva grunderna och genomföra maskering och gruppering av egna gruppens typfordon.",
+        "Beskriva grunderna och genomföra maskering och gruppering av egna typfordon.",
         "Förstå framryckning och ingående i stridsställning.",
         "Beskriva upprättandet av förläggning och postställe.",
         "Definiera och beskriva hemvärnsplutonernas organisation och uppgifter."
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "MR-grupp eller Hemvärnets Stridsskola.",
-      "examination": "Praktiskt lärande examinationer där elevens ordergivning efter nedbrytande av plutonchefs order, användande av OBO enligt handbok och agerande i rollen som gruppchef utvärderas fortlöpande under kursen med tyngdpunkt på fältdygnen. Max två omexaminationstillfällen under kursen.",
+      "examination": "Praktiskt lärande examinationer där elevens ordergivning efter nedbrytande av plutonchefs order, användande av OBO enligt handbok och agerande i rollen som gruppchef utvärderas fortlöpande under kursen med tyngdpunkt på fältdygnen.\nMax två omexaminationstillfällen under kursen.",
       "urval": "Avsedd för dig som är eller skall placeras i befattning som X-gruppchef/stf inom Hemvärnet eller i frivilligorganisationer.",
-      "ovrigt": "Utbildning till X-gruppchef/stf. För att få erhålla gruppchefsgraden Furir skall individen genomföra en gruppchefskurs inom sitt specialistområde samt Instruktörskurs 1.",
+      "ovrigt": "Målgrupp: Avsedd för dig som är eller skall placeras i befattning som X-gruppchef/stf inom Hemvärnet eller i frivilligorganisationer.",
       "faststallande_datum": "2021-05-12",
       "kurslitteratur": [
         "Handbok Hvplut/Hvgrp del 1-2, (Grunder), senaste utgåvor.",
@@ -1638,8 +1856,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Kompanichef",
-      "Ställföreträdande kompanichef"
+      "Kompanichef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -1647,9 +1864,9 @@
         "dagar": 10.0,
         "timmar": 88.0
       },
-      "syfte": "Kompanichef: Få en ökad förmåga att agera och leda som chef vid eget kompani.\n\nC S3/5: Få en ökad förståelse och förmåga för kompaniets stridsteknik.",
-      "innehall": "Kursen omfattar fortsatt kompanichefsutbildning med fokus på stridsteknik på pluton/ kompani, funktioner inom kompaniet samt bedömande fram till färdig stridsplan och beslutsfattning/ orderträning med gott/ont om tid inklusive förmågan att utvecklas i ledarskapet som kompanichef. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, rekognosering i terrängen och spel på egna framtagna stridsplaner vid objekt i urban miljö samt broar/förbindelser. Kursen genomförs till del tillsammans med Plutonchefskurs 2.",
-      "slutmal": "Att som kompanichef, med begränsad tid till förfogande, kunna utarbeta en stridsplan och leda sitt kompani, vid skydd/ bevakning av objekt i urban miljö, broar/förbindelser samt principer för hur ytövervakning och försvar av objekt genomförs på kompaninivå.",
+      "syfte": "Deltagaren ska kunna verka som kompanichef alternativt ställföreträdande kompanichef inom hemvärnet.",
+      "innehall": "Fortsatt grundläggande kompanichefsutbildning med fokus på orderträning, planering och taktik. Utbildningen genomförs med lärarledda lektioner, grupparbeten, enskilda redovisningar och ordergivningar samt spel på stridsplan i terrängen.",
+      "slutmal": "Eleven ska utvecklas och tillämpa erhållna kunskaper och färdigheter i rollen som kompanichef eller kompanichefs ställföreträdare inom hemvärnet.",
       "delmal": [
         "Kunna använda och tillämpa bedömandemallen (PUT) vid genomförande att ett bedömande för att ta fram en stridsplan för Hvkompani utifrån högre chefs order samt förklara hur olika funktioner påverkar en stridsplan och förklara behovet av att samordna och samverka mellan militära och civila aktörer.",
         "Beskriv och förklara hur plutonerna leds och samordnas inom ramen för kompaniets strid vid framryckning och tagande av objekt i urban miljö samt broar och förbindelser.",
@@ -1658,8 +1875,8 @@
         "Kan identifiera och förklara kompanichefens ansvar samt konsekvenser av beslut på kort och lång sikt, även ur ett moraliskt och etiskt perspektiv i kris (typinsats 5)."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens ordergivning vid nedbrytande av bataljonchefens order, användande av fem-punktsorder enligt handbok samt agerande i rollen som kompanichef utvärderas fortlöpande under kursen genom taktiska nötter, ledarskapsnötter samt spel på stridsplaner i terrängen med tyngdpunkt till de applikatoriska exemplen.",
+      "genomforande_skola": "HvSS",
+      "examination": "Praktiska lärande examinationer där elevens ordergivning vid nedbrytande av bataljonchefsorder och användande av fempunktsorder enligt handbok bedöms av instruktör. Agerande i rollen som kompanichef utvärderas fortlöpande genom taktik- och ledarskapsmoment samt spel på stridsplan i terrängen i applikatoriska exempel. För godkänd krävs aktivt deltagande.",
       "urval": "Avsedd för dig som är placerad i befattning som kompanichef/stf.\nKursen är öppen i mån av plats för C S3/5, C ledningslag/stribef.",
       "ovrigt": "Kursen kan genomföras som distansutbildning.\n\nUtbildning till kompanichef omfattar två kurser; Kompanichefskurs1-2.\n\nKompanichefskurs 3 är avsedd för chef Hvinsatskompani.\n\nKompanichefskurs 3 kan genomföras som repetitionskurs för alla kompanichefer vid behov.",
       "faststallande_datum": "2019-01-16",
@@ -1681,11 +1898,24 @@
       },
       "ger_behorighet_till": [
         {
-          "variant_id": "v_ce6f16712f7543d7b8d97668206ccf92",
-          "villkor": "Behörighet att kunna söka Kompanichefskurs 3 (obligatoriskt för insatskompanichef, frivilligt för övriga kompanichefer)."
+          "variant_id": "v_ce6f16712f7543d7b8d97668206ccf92"
         }
       ]
     }
+  },
+  {
+    "id": "c_6ada3b03bc5a41a6941f61c3cd9dd40f",
+    "kursbenamning": "Hv Musik Blåsorkesterkurs",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_5ff40baafc174e1eb0fbd67f301d4a8a",
+        "kurskod": "FMUS423A501",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
   },
   {
     "id": "c_6b59092a960242ab99d4c3f55a02a4f8",
@@ -1712,18 +1942,18 @@
         "dagar": 5.0,
         "timmar": 44.0
       },
-      "syfte": "Få en grundlagd förståelse för hur bataljonsstab verkar över tid, samt för stabsmedlemmens roll i bataljonsstab.",
-      "innehall": "Tidigare benämning Stabsmedlemskurs bataljon.\n\nKursen är en grundläggande kurs i stabsarbetsmetodik för stabsmedlemmar omfattande organisation, indelning och uppgifter samt hur staben verkar över tid med fokus på stabsmedlemens roll.\n\nUtbildningen genomförs i form av lektioner och grupparbeten samt en avslutande stabsövning.",
-      "slutmal": "Kunna beskriva och förklara hur ledningspluton, sektioner inom stab, tjänstegrenar och funktioner verkar över tid.\n\nHa grundlagd förståelse för samband- och informationssystem inom bataljonsstab.",
+      "syfte": "Få en grundlagd förståelse för hur bataljonsstab verkar över tid, samt för stabsmedlemmens roll i bataljonsstab",
+      "innehall": "Avsedd för dig som är placerad eller ska placeras i befattning som kompanichef, bataljonschef, stabsmedlem och chef/stf ledningspluton.",
+      "slutmal": "Kunna beskriva och förklara hur ledningspluton, sektioner inom stab, tjänstegrenar och funktioner verkar över tid. Ha grundlagd förståelse för samband- och informationssystem inom bataljonsstab.",
       "delmal": [
-        "Ha förmåga att som stabsmedlem, förstå vikten av hur information sprids, klassificeras, fördelas och handläggs inom staben.",
-        "Beskriva hur planeringsmetod, (planering under tidspress, PUT) används i staben. Förståelse för hur planering, genomförande och uppföljning genomförs i stab, samt även få förståelse för framtagandet av relevanta beslutsunderlag åt bataljonchefen.",
+        "Ha förmåga att som stabsmedlem förstå vikten av hur information sprids, klassificeras, fördelas och handläggs inom staben.",
+        "Beskriva hur planeringsmetod (planering under tidspress, PUT) används i staben. Förstå hur planering, genomförande och uppföljning genomförs i stab samt få förståelse för framtagandet av relevanta beslutsunderlag åt bataljonschefen.",
         "Kunna identifiera och förklara stabens ansvar samt konsekvenser av beslut på kort och lång sikt.",
         "Kunna beskriva hur stabsmedlem använder SitaWare HQ (informationssystem IS HV)."
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnets Stridsskola eller Militärregion (MR).",
-      "examination": "Praktiskt lärande där eleven verkar i sin befattning under en formell stabsövning som genomförs i slutet av kursen.\n\nFör att bli godkänd på kursen krävs ett aktivt deltagande från eleven.",
+      "examination": "Praktiskt lärande där eleven verkar i sin befattning under en formell stabsövning som genomförs i slutet av kursen. För att bli godkänd krävs ett aktivt deltagande från eleven.",
       "urval": "Avsedd för dig som är placerad eller skall placeras i befattning som kompanichef, bataljonchef, stabsmedlem och chef/stf ledningspluton.",
       "ovrigt": "Kursen är ett förkunskapskrav för HvSS kommande kurser på kompani- och bataljonsnivå.",
       "faststallande_datum": "2021-05-12",
@@ -1734,7 +1964,7 @@
         "Handbok Markstrid - Kompani 2016",
         "Handbok Motståndaren 2016",
         "Arméreglemente Taktik 2013",
-        "Handbok IKFN 2016."
+        "Handbok IKFN 2016"
       ],
       "forkunskaper": {
         "kurser": [],
@@ -1766,12 +1996,10 @@
       "Chef",
       "Ställföreträdande chef",
       "Bataljonschef",
-      "Kompanichef",
+      "Kompani",
       "Plutonchef",
       "Troppchef",
-      "Bataljonsstabchef",
-      "Sektionschef",
-      "Gruppchef"
+      "Sektionschef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -1779,20 +2007,19 @@
         "dagar": 4.0,
         "timmar": 32.0
       },
-      "syfte": "Syftet med kursen är att kunna analysera, reflektera över och medvetet utveckla sina dagliga ledarhandlingar med hjälp av modellen Utvecklande ledarskap (UL) samt den självinsikt som kommer ur tolkningen av ULL i syfte att bättre utveckla medarbetarna för att på sikt nå högre effektivitet.",
-      "innehall": "Kursen kan genomföras som Fortsättningskurs för organisationsenhet inom FM eller frivillig försvarsorganisation (FFO) som erbjuder UL som fördjupning inom ledarskap. Kursen startar med lärarledd utbildning omfattande bland annat: Teoretisk bakgrund, Ledarstilsmodellen och ledarskapsmodellen UL. Personlig profil från sammanställningen av 360 graders bedömning. Den lärarledda utbildningen varvas med praktiska moment och gruppdiskussioner. En personlig utvecklingsplan för det egna ledarskapet utarbetas bland annat utgående från erhållen feedback under kursen. Därpå följer eget arbete med den personliga utvecklingsplanen. Kursen avslutas med en fördjupningsdag 3-6 månader senare med fördjupande teorier och revidering av utvecklingsplanen.",
-      "slutmal": "Målsättningen med kursen är att deltagarna skall utveckla sitt ledarskap och därigenom utveckla medarbetarna för att på sikt nå högre effektivitet i organisationen. Deltagarna får 360-graders feedback av närmaste chef och medarbetare på sitt eget ledarskap.",
+      "syfte": "Att kunna analysera, reflektera över och medvetet utveckla sina dagliga ledarhandlingar med hjälp av modellen Utvecklande ledarskap (UL) samt den självinsikt som kommer ur tolkningen av ULL i syfte att bättre utveckla medarbetarna för att på sikt nå högre effektivitet.",
+      "innehall": "Kursen kan genomföras som fortsättningskurs för organisationsenhet inom FM eller frivillig försvarsorganisation (FFO) som erbjuder UL som fördjupning inom ledarskap. Kursen inleds med lärarledd utbildning om bland annat teoretisk bakgrund, ledarstilsmodellen och ledarskapsmodellen UL samt en personlig profil från sammanställningen av 360 graders bedömning. Undervisningen varvas med praktiska moment och gruppdiskussioner. En personlig utvecklingsplan för det egna ledarskapet utarbetas bland annat utifrån feedback under kursen. Därefter följer eget arbete med utvecklingsplanen och en fördjupningsdag 3–6 månader senare med fördjupande teorier och revidering av planen.",
+      "slutmal": "Kursdeltagaren ska känna till och förstå den övergripande ledarskapsmodellen och den ingående ledarstilsmodellen, ha fått feedback genom bedömningsformulär (ULL360) och ha utarbetat en personlig utvecklingsplan.",
       "delmal": [
-        "Känna till och förstå den övergripande ledarskapsmodellen och den ingående ledarstilsmodellen",
-        "Fått feedback genom bedömningsformulär (ULL360)",
-        "Utarbetat en personlig utvecklingsplan",
-        "Utveckla en egen plan för utveckling av sitt personliga ledarskap baserat på ledarskapsmodellen, feedback och personliga mål"
+        "Deltagarna ska utveckla sitt ledarskap och därigenom utveckla medarbetarna för att på sikt nå högre effektivitet i organisationen.",
+        "Deltagarna får 360-graders feedback av närmaste chef och medarbetare på sitt eget ledarskap.",
+        "Utveckla en egen plan för utveckling av sitt personliga ledarskap baserat på ledarskapsmodellen, feedback och personliga mål."
       ],
       "kursansvarig": "Försvarshögskolan",
-      "genomforande_skola": "Samtliga FM förband, skolor och centrum samt FFO med genomförande av (enligt Försvarshögskolan) behöriga handledare enligt nedan.",
+      "genomforande_skola": "Samtliga FM förband, skolor och centrum samt FFO med genomförande av behöriga handledare enligt Försvarshögskolan.",
       "examination": "Deltagande under kursen.",
-      "urval": "För Hv personal:\nDu som är placerad som chef/stf vid bataljon, kompani, pluton eller tropp. Även lämplig för batstabschef eller sektionschef i batstaben och för dig som har varit gruppchef i några år. I mån av plats även lämplig för övriga chefer inom FM. Chefer/Stf C vid pluton-komp-bataljon prioriteras.\nMångfald eftersträvas",
-      "ovrigt": "Deltagarna får 360-graders feedback av närmaste chef och medarbetare på sitt eget ledarskap.",
+      "urval": "För Hv personal: Du som är placerad som chef/stf vid bataljon, kompani, pluton eller tropp. Även lämplig för BatStabsC eller sektionschef i BatStaben och för dig som har varit gruppchef i några år. I mån av plats även lämplig för övriga chefer inom FM. Chefer/Stf C vid pluton-komp-bataljon prioriteras. Mångfald eftersträva",
+      "ovrigt": "Kursansvarig skola: Militärhögskolan Halmstad. Kursens handledare och innehåll kvalitetssäkras av Försvarshögskolan (FHS).",
       "faststallande_datum": "2018-04-13",
       "kurslitteratur": [
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
@@ -2241,6 +2468,20 @@
     }
   },
   {
+    "id": "c_7167f51b2e1146469521675d4dfa65a7",
+    "kursbenamning": "Hv Musik Instrumentalkurs Högre",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_7c57a909d07f45be95c9d21d17b0ce53",
+        "kurskod": "FMUS425A75X",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_71aa31f194dd4447846a40814411aaba",
     "kursbenamning": "Instruktörskurs Rekrytering",
     "kursgrupp": "Instruktörsutbildningar",
@@ -2300,7 +2541,7 @@
     "komponenter": [],
     "befattningstaggar": [
       "Chef",
-      "Ställföreträdande chef"
+      "Ledare"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -2308,8 +2549,8 @@
         "dagar": 4.0,
         "timmar": 24.0
       },
-      "syfte": "Kursen ledarskap och självkännedom (LoS) syftar till att deltagaren efter genomgången kurs ska:",
-      "innehall": "Kursen genomförs (i normal fallet) under fältmässiga förhållanden där kursdeltagaren under det första dygnet i enskildhet, får ett antal enskilda uppgifter att reflektera över och skriva ner enligt utgivet material. Under dygn två arbetar kursdeltagarna i mindre grupper med motsvarande reflektionsmaterial. Under de två första dygnen sörjer kursledningen för att deltagaren får förutsättningar att ordna sina måltider och övernattning om än under fältmässiga förhållanden.\nKursen fortsätter dag tre med en fördjupad teoretisk grund samt framtagande av en personlig utvecklingsplan. En uppföljningsdag sker efter minst en månad.\nKursen kan genomföras som Fortsättningskurs för organisationsenhet inom FM eller frivillig försvarsorganisation (FFO) som erbjuder LoS som fördjupning inom ledarskap.",
+      "syfte": "Deltagaren ska efter genomgången kurs vara bättre rustad att fungera som ledare och gruppmedlem genom fördjupad insikt om sig själv som person och ledare, kunna koppla reflektionsfrågorna i övningen till LoS teoretiska grund inklusive ledarskapsmodellen, samt ha utarbetat en personlig plan för utveckling av sitt personliga ledarskap (baserat på modell, feedback och personliga mål).",
+      "innehall": "Kursen genomförs (i normalfallet) under fältmässiga förhållanden. Under det första dygnet får kursdeltagaren i enskildhet ett antal uppgifter att reflektera över och skriva ner enligt utgivet material. Under dygn två arbetar kursdeltagarna i mindre grupper med motsvarande reflektionsmaterial. Under de två första dygnen sörjer kursledningen för att deltagaren får förutsättningar att ordna sina måltider och övernattning, om än under fältmässiga förhållanden. Kursen fortsätter dag tre med en fördjupad teoretisk grund samt framtagande av en personlig utvecklingsplan. En uppföljningsdag sker efter minst en månad. Kursen kan genomföras som fortsättningskurs för organisationsenhet inom FM eller frivillig försvarsorganisation (FFO) som erbjuder LoS som fördjupning inom ledarskap.",
       "slutmal": "Vara bättre rustad att fungera som ledare och gruppmedlem genom fördjupad insikt om sig själv som person och ledare.",
       "delmal": [
         "Kunna koppla reflektionsfrågorna i övningen till LoS teoretiska grund inklusive ledarskapsmodellen.",
@@ -2318,8 +2559,8 @@
       "kursansvarig": "Försvarshögskolan",
       "genomforande_skola": "Samtliga FM förband, skolor och centrum samt FFO med genomförande av (enligt Försvarshögskolan) behöriga handledare enligt nedan.",
       "examination": "Deltagande under kursen.",
-      "urval": "För Hv: Du som är placerad eller som skall placeras som chef/stf chef på tropp/plutonsnivå inom HV,\nI mån av plats även lämplig för övriga chefer inom FM eller civila chefer som skall tillträda ny chefsbefattning eller nyligen har tillträtt en ny chefsbefattning.\nChefer/stf vid (pluton/to) eller blivande dito prioriteras. Mångfald eftersträvas.",
-      "ovrigt": "Kursen ska ledas av handledare med genomförd handledarutbildning att leda LoS-kurser enligt av FHS fastställda anvisningar, Handledare skall finnas upptagna i Försvarshögskolans gällande handledarregister (enda undantag är handledare som skal examineras) Kursarrangör inom FM eller FFO är skyldig att kontrollera handledarens behörighet, Genomförs kursen som metod för att nå utbildningsmål inom programbunden grundläggande eller fortsatt officersutbildning ska denna kursplan följas. Kursen får inte genomföras på kortare tid än angivna tre + en dagar eller med andra avsteg inom detta inte skriftligt medgivits av Försvarshögskolan.",
+      "urval": "För Hv: Du som är placerad eller som skall placeras som chef/stf chef på tropp/plutonsnivå inom HV. I mån av plats även lämplig för övriga chefer inom FM eller civila chefer som skall tillträda ny chefsbefattning eller nyligen har tillträtt en ny chefsbefattning. Chefer/stf vid (pluton/to) eller blivande dito prioriteras. Mångfald eftersträvas.",
+      "ovrigt": "Ämne: Ledarskap, grundläggande ledarskap. Kursansvarig skola: Militärhögskolan Halmstad. Kursens handledare och innehåll kvalitetssäkras av Försvarshögskolan (FHS). Kursen ska ledas av handledare med genomförd handledarutbildning att leda LoS-kurser enligt av FHS fastställda anvisningar. Handledare ska finnas upptagna i FHS gällande handledarregister, med undantag för handledare som ska examineras. Kursarrangör inom FM eller FFO är skyldig att kontrollera handledarens behörighet. Genomförs kursen som metod för att nå utbildningsmål inom programbunden grundläggande eller fortsatt officersutbildning ska denna kursplan följas. Kursen får inte genomföras på kortare tid än angivna tre plus en dagar eller med andra avsteg om detta inte skriftligt medgivits av FHS.",
       "faststallande_datum": "2017-01-30",
       "kurslitteratur": [
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
@@ -2334,6 +2575,68 @@
     }
   },
   {
+    "id": "c_76f27360b70942a78f9cb986b1469607",
+    "kursbenamning": "Gruppchefskurs 1 + 2",
+    "kursgrupp": "Chefsutbildningar",
+    "varianter": [
+      {
+        "id": "v_0af7acdf3e154d3ba6b51fac8065b77d",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [
+      "c_6f22b7799ba64b3683fb0578b4030451",
+      "c_ea1ba8ecf18a42c199a5da34bdf6d0e4"
+    ],
+    "befattningstaggar": [
+      "Gruppchef"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 14.0
+      },
+      "syfte": "Att deltagaren skall kunna verka som gruppchef/stf inom Försvarsmakten.",
+      "innehall": "Kursen omfattar grundläggande gruppchefsutbildning där fokus ligger på orderträning, stridsteknik, beslutsfattning där teori varvas med praktiska övningar. Under 2026 genomförs prov med nytt upplägg på pluton och gruppchefsskola inom MR M, syftande till att korta ner utbildningstiden och öka antalet elever. Inledningsvis genomförs hemstudier med digitalt underlag på utbildningsplattformen MOODLE och ev SLACK. Därefter genomförs praktisk utbildning på plats. Slutligen genomförs examinerande moment på ordinarie förband i samband med lämplig övning.",
+      "slutmal": "Att utveckla och tillämpa erhållna kunskaper och färdigheter, i rollen som gruppchef inom Försvarsmakten.",
+      "delmal": [
+        "Förklara och utveckla gruppchefens roll, ansvar och utförande av befälsföring av grupp vid uppgifts lösande samt tillämpandet av soldatreglerna, FM värdegrund och fysiskt stridsvärde.",
+        "Grundlagd duglighet planering och orderskrivning enligt handbok hemvärnsgrupp.",
+        "Grundlagd duglighet att leda hemvärnsgrupp med order och kommandon inom huvuduppgifterna framryck, genomsök, bevaka, övervaka och skydda.",
+        "Grundlagd duglighet stridsteknik sensorer på gruppsnivå.",
+        "Grundlagd förmåga att tillämpa uppdragsutvärdering och förstå hur stress/konfliktnivån kan påverka lösandet av uppgiften samt tillämpandet av fysiskt stridsvärde i uppgiftens lösande.",
+        "Sammanfatta och förklara hemvärnsplutonernas uppgifter (Insatspluton, Bevakningspluton)."
+      ],
+      "kursansvarig": "MR M",
+      "examination": "Teoretiskt kunskapsprov. Praktiskt lärande examinationer där eleven bryter ner plutonchefs order och ordergivning enligt handbok samt agerar i rollen som gruppchef. Eleven utvärderas/examineras fortlöpande under kursen med tyngdpunkt på praktiska övningar. Max 2 teoretiska examinationstillfällen under kursen.",
+      "ovrigt": "Målgrupp: Avsedd för dig som är eller skall placeras i befattning som gruppchef/stf inom Försvarsmakten.",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [
+          {
+            "typ": "OR",
+            "alternativ": [
+              {
+                "kursbenamning": "VPL"
+              },
+              {
+                "kursbenamning": "GMU"
+              },
+              {
+                "kursbenamning": "GU"
+              }
+            ]
+          }
+        ],
+        "ovriga_krav": [
+          "Genomfört kompetensprov Ak 4B/C.",
+          "God fysisk status."
+        ]
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
     "id": "c_77fe1d6ba6a74cba8a0495113bae8f8d",
     "kursbenamning": "Instruktörskurs 1",
     "kursgrupp": "Instruktörsutbildningar",
@@ -2341,12 +2644,15 @@
       {
         "id": "v_3451f003ee804237ae8ec2a3b3e5ca41",
         "kurskod": "MAHGK9090001",
-        "alternativa_kurskoder": []
+        "alternativa_kurskoder": [
+          "ÄMPGK726V110"
+        ]
       }
     ],
     "komponenter": [],
     "befattningstaggar": [
       "Gruppchef",
+      "Stf gruppchef",
       "Instruktör"
     ],
     "kursplan": {
@@ -2456,6 +2762,20 @@
     }
   },
   {
+    "id": "c_7ada2db2d3fc42cb8adc7624186701b5",
+    "kursbenamning": "Hv Musik Staminstrument Marschtrumma",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_5b0817ff42cf49d5b93e2ce59b022c47",
+        "kurskod": "FMUS425A704",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_7df3ea35e4c64e21b736e91a819d1953",
     "kursbenamning": "Instruktörskurs SkjutR Ak 4B/C del 1",
     "kursgrupp": "Instruktörsutbildningar",
@@ -2540,15 +2860,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Bataljonskvartermästare",
-      "Teknisk chef",
-      "Underhållsbefäl",
-      "Sjukvårdsbefäl",
-      "Bataljonsläkare",
-      "Kompanikvartermästare",
-      "Chef Stab/tross",
-      "Hundbefäl",
-      "Stabsbefäl"
+      "Kvartermästare"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -2556,9 +2868,9 @@
         "dagar": 10.0,
         "timmar": 92.0
       },
-      "syfte": "Få en grundlagd förmåga att agera som kvartermästare på komp/bat. Övriga: Få en grundlagd förståelse för logistiken på komp/bat nivån.",
-      "innehall": "Kursen omfattar grundläggande kvartermästarutbildning med fokus på logistik på kompani/bataljonsnivån, och från en färdig stridsplan utarbeta punkten 4 uthållighet. Eleverna får även genomföra ett helt bedömande fram till färdig stridsplan i syfte att få en ökad förståelse för vikten av framförhållning i processen för egen befattning. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda/gruppredovisningar och studiebesök på civila och militära logistiska aktörer.",
-      "slutmal": "Att som kvartersmästare, med gott om tid, kunna utveckla punk fyra i en stridsplan samt leda och samordna över tid logistiken på kompani/bataljon.",
+      "syfte": "Deltagaren ska få en grundlagd förmåga att agera som kvartermästare på kompani.",
+      "innehall": "Grundläggande kvartermästarutbildning vid kompani. Att från färdig stridsplan utarbeta punkten 4 uthållighet i en fempunktsorder.",
+      "slutmal": "Eleven ska utveckla och tillämpa erhållna kunskaper och färdigheter i rollen som kvartermästare. Med gott om tid kunna utveckla orderpunkten logistik samt leda och samordna logistiken över tid på kompani.",
       "delmal": [
         "Beskriv och förklara hur logistiken kan/bör ledas och samordnas inom en Hvbataljon/Hvkompani.",
         "Använda bedömandemallen (PUT) vid genomförande att ett bedömande för att ta fram en stridsplan för komp/bat utifrån högre chefs order samt förklara hur olika funktioner påverkar en stridsplan och förklara behovet av att samordna och samverka mellan militära och civila aktörer.",
@@ -2568,8 +2880,9 @@
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens redovisning av punkt fyra i en bataljonsorder/kompaniorder, användande av fem-punktsorder enligt handbok samt agerande i rollen som kvartermästare utvärderas fortlöpande under kursen genom taktiska nötter, samt spel på stridsplaner i terrängen med tyngdpunkt på punkt fyra.",
+      "examination": "Praktiskt lärande examinationer där elevens redovisning av logistiken i en bataljonsorder/kompaniorder utvärderas fortlöpande samt spel på stridsplaner.",
       "urval": "Avsedd för dig som är eller skall placeras som bataljonskvartermästare, tekniskchef, underhållsbefäl bataljon/kompani, sjukvårdsbefäl, bataljonsläkare, kompanikvartermästare, Chef Stab/tross.\nÖppen i mån av plats för hundbefäl och stabsbefäl kompani.",
+      "ovrigt": "Nivå: Bat/ Komp. Huvudområde: Stridsteknik/logistik. Successiv fördjupning: Kvartermästarkurs 2. Fördjupningsnivå: Grundkurs.",
       "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
         "KFS, Logistik vid insats, Reglemente Mobilisering 2018, Sjuktransportledning, MSR, Hv Handbok bataljon/kompani."
@@ -2580,7 +2893,7 @@
             "typ": "AND",
             "alternativ": [
               {
-                "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
               }
             ]
           }
@@ -2609,7 +2922,8 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Instruktör"
+      "Instruktör",
+      "Övningsledare"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -2617,20 +2931,26 @@
         "dagar": 8.0,
         "timmar": 80.0
       },
-      "syfte": "Ge kursdeltagaren erforderlig kompetens att utses till övningsledare vid skjututbildning BAS med automatkarbin enligt Reglemente Skjututbildning 2021 och därigenom utbilda och träna personal i skjutteknik, djup intill Skjututbildning BAS samt delmoment 16 och 17 ur Handbok Skjututbildning Automatkarbin 2021. Utbildningen syftar även till att kunna tillämpa säkerhetsbestämmelser och lokala bestämmelser samt nyttja förekommande målmateriel vid skarpskjutning.",
-      "innehall": "Kursen ger eleverna brukarkompetens till och med BAS-nivå på Automatkarbin enligt Reglemente Skjututbildning 2021, Reglemente Skjutning Automatkarbin 2021 och Handbok Skjututbildning Automatkarbin 2021. Tillsammans med kompletterande utbildning om lokala bestämmelser vid förbandet ger kursen skjutinstruktörskompetens enligt Reglemente Skjututbildning för att eleven ska kunna utses till övningsledare för skjututbildning BAS med automatkarbin. Kursen blandar praktik och teori, studier av reglementen och handböcker samt skjututbildning och skjutinstruktörsspecifik utbildning. Eleven tillämpar kunskaperna under kortare trupputbildningsmoment.",
+      "syfte": "Ge kursdeltagaren erforderlig kompetens att utses till övningsledare vid skjututbildning BAS med automatkarbin enligt Reglemente Skjututbildning 2021 och därigenom utbilda och träna personal i skjutteknik, djup intill Skjututbildning BAS samt delmoment 16 och 17 ur Handbok Skjututbildning Automatkarbin 2021. Utbildningen syftar även till att kunna tillämpa säkerhetsbestämmelser, lokala bestämmelser samt nyttja förekommande målmateriel vid skarpskjutning.",
+      "innehall": "Kursen ger eleverna brukarkompetens till och med BAS-nivå på Automatkarbin enligt Reglemente Skjututbildning 2021, Reglemente Skjutning Automatkarbin 2021 och Handbok Skjututbildning Automatkarbin 2021. Kursen ger, tillsammans med kompletterande utbildning om lokala bestämmelser vid förbandet, även erforderlig skjutinstruktörskompetens enligt Reglemente Skjututbildning för att eleven ska kunna utses till övningsledare för skjututbildning BAS med automatkarbin.",
       "slutmal": "Efter kursen ska kursdeltagaren som övningsledare kunna tillämpa centrala och lokala säkerhets- och miljöbestämmelser, tillämpa SäkR vid skarpskjutning på skjutbana, nyttja vanligen förekommande målmateriel, planera, genomföra och utvärdera skjututbildning för brukare med automatkarbin samt fungera som stöd för förbandschefens arbete med mål för vapenutbildning och förbandsutveckling.",
       "delmal": [
         "Förklara innebörden av sjukvårdsberedskap och hur den tillämpas enligt SäkR och aktuell skjutbana.",
         "Förklara vad ett riskområde är och hur det konstrueras avseende eldhandvapen.",
         "Förklara vapenverkan av finkalibrig ammunition.",
-        "Förklara hur en skjutbana är uppbyggd, olika delars benämningar och hur riskområden tillämpas på skjutbana.",
-        "Värdera den egna och truppens förmåga, övningens svårighetsgrad och risker samt genomföra riskanalys.",
-        "Analysera tilldelad skjututbildningsuppgift och bedöma truppens utbildningsståndpunkt.",
+        "Förklara hur en skjutbana är uppbyggd och olika delars benämningar.",
+        "Förklara hur riskområden tillämpas på skjutbana.",
+        "Tillämpa centrala och lokala säkerhets- och miljöbestämmelser.",
+        "Tillämpa SäkR vid skarpskjutning på skjutbana som övningsledare.",
+        "Nyttja vanligen förekommande målmateriel vid skjutbana.",
+        "Planera, genomföra och utvärdera skjututbildning för brukare med automatkarbin utifrån gällande skjutreglemente.",
+        "Fungera som stöd för förbandschefens arbete med att fastställa mål för vapenutbildningen för olika befattningar och förbandsutveckling.",
+        "Värdera egen och truppens aktuella förmåga, övningens svårighetsgrad och risker samt genomföra riskanalys.",
+        "Analysera tilldelad skjututbildningsuppgift och bedöma truppens utbildningsståndpunkt så att utbildningsmomenten kan anpassas.",
         "Analysera och värdera skyttars skjutteknik och utveckla dessa till bättre skyttar."
       ],
       "kursansvarig": "Hemvärnets Stridsskola",
-      "examination": "Examination sker genom skriftliga prov, individuella skriftliga eller muntliga redovisningar av uppgifter samt bedömning av personlig färdighet och elevens förmåga att tillämpa angivna reglementen och handböcker. För godkänt krävs godkänt på samtliga ingående teoretiska och praktiska prov samt obligatorisk närvaro.",
+      "examination": "Examination sker genom skriftliga prov och individuella skriftliga/muntliga redovisningar av uppgifter, bedömning av personlig färdighet och elevens förmåga att tillämpa Reglemente Skjututbildning 2021, Reglemente Skjutning Automatkarbin 2021 och Handbok Skjututbildning Automatkarbin 2021. För godkänt krävs godkänt på samtliga ingående teoretiska och praktiska prov samt obligatorisk närvaro. Skriftlig examination är 1, med 2 omexaminationer. Praktisk examination är 1, med 2 omexaminationer. Examinator kan bestämma om komplettering.",
       "urval": "Instruktör inom stridskraften Hemvärnet och Frivillig Försvarsorganisation.",
       "ovrigt": "Kursen kräver obligatorisk närvaro för att eleven ska kunna godkännas. Betygsskalan är Godkänd (G) och Icke Godkänd (IG). Skriftlig examination är 1 med 2 omexaminationer. Praktisk examination är 1 med 2 omexaminationer. Examinator kan bestämma om komplettering för att betyget godkänd ska kunna uppnås. Tid för omexamination meddelas vid kursstart. Kursutvärdering genomförs efter avslutad kurs.",
       "faststallande_datum": "2023-06-28",
@@ -2646,7 +2966,7 @@
             "typ": "AND",
             "alternativ": [
               {
-                "kursbenamning": "Brukarutbildning Automatkarbin lägst Basnivå"
+                "kursbenamning": "Brukarutbildning automatkarbin, lägst BAS-nivå"
               }
             ]
           },
@@ -2666,17 +2986,19 @@
             "alternativ": [
               {
                 "kursbenamning": "Digital Skjututbildning Grunder"
-              },
+              }
+            ]
+          },
+          {
+            "typ": "AND",
+            "alternativ": [
               {
                 "kursbenamning": "Digital Skjututbildning - Pedagogik för instruktörer"
               }
             ]
           }
         ],
-        "ovriga_krav": [
-          "Godkänt resultat på brukarutbildning Automatkarbin lägst Basnivå.",
-          "Alternativet med GBU gäller GBU eller liknande, med godkänt resultat; digital utbildning genomförs på FM Läroportal / Its Learning."
-        ]
+        "ovriga_krav": []
       },
       "ger_behorighet_till": []
     }
@@ -2781,11 +3103,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Plutonchef",
-      "Ställföreträdande plutonchef",
-      "Bevakningsplutonchef",
-      "Hvundplutonchef",
-      "Grkplutonchef"
+      "Insatsplutonchef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -2793,9 +3111,9 @@
         "dagar": 10.0,
         "timmar": 88.0
       },
-      "syfte": "Att deltagaren skall kunna verka som plutonchef/stf vid en insatspluton i Hemvärnet.",
-      "innehall": "Kursen omfattar fortsatt plutonchefsutbildning genom teori och praktiska övningar med tyngdpunkt på orderträning och beslutsfattning under tidspress. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar och spel på stridsplaner i terrängen.",
-      "slutmal": "Att som chef kunna lösa insatsplutonens uppgifter vid typfall 1-5(6).\nAtt kunna tillämpa och visa sina färdigheter och kunskaper, i rollen som insatsplutonchef inom Hemvärnet.",
+      "syfte": "Deltagaren ska kunna verka som insatsplutonchef, alternativt ställföreträdande insatsplutonchef inom hemvärnet.",
+      "innehall": "Fortsatt plutonchefsutbildning med fokus på orderträning, stridsteknik och beslutsfattning under tidspress. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar och spel på stridsplan i terräng.",
+      "slutmal": "Eleven ska kunna tillämpa och visa sina kunskaper och färdigheter i rollen som insatsplutonchef samt lösa insatsplutonens uppgifter vid typfall 1–6.",
       "delmal": [
         "Att producera och genomföra ett bedömande utifrån högre chefs order, ta fram en stridsplan och därefter ge plutonchefens order + marschorder, med ont om tid till förberedelser.",
         "Kunna tillämpa stridsteknik enligt handbok hemvärnspluton-grupp vid framryckande och tagande av skyddsobjekt samt skydda/ bevaka förbindelse inom insatskompaniets ram.",
@@ -2804,8 +3122,8 @@
         "Utveckla och använda insatsplutonens organisation vid uppgiften skydda transport."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola och MR-grupp",
-      "examination": "Praktiskt lärande examinationer där elevens ordergivning vid nedbrytande av kompanichefs order och användande av OBO och 5punkts order enligt handbok samt agerandet i rollen som plutonchef utvärderas/ examineras fortlöpande under kursen med tyngdpunkt på kader- lektionspassen. Max 2 examinationstillfälle under kursen.",
+      "genomforande_skola": "HvSS",
+      "examination": "Praktiska lärande examinationer där elevens ordergivning vid nedbrytande av kompanichefsorder, användande av fempunktsorder enligt handbok och agerande i rollen som plutonchef bedöms. Eleven utvärderas fortlöpande under kursen med tyngdpunkt på truppföring och kaderövning.",
       "urval": "Avsedd för dig som är placerad som plutonchef/ stf i en insatspluton.\nÖppen i mån av plats för bevakningsplutonchef/stf, Hvundplutonchef/stf, grkplutonchef.\nSökande skall vara krigsplacerad som plutonchef/stf med minst 1 genomförd KFÖ.",
       "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
@@ -2825,15 +3143,13 @@
           }
         ],
         "ovriga_krav": [
-          "Godkänt kompetensprov Ak 4B/C Hv.",
-          "Godkänd skyddsvaktsutbildning.",
-          "God fysisk status.",
-          "Sökande skall vara krigsplacerad som plutonchef/stf med minst 1 genomförd KFÖ."
+          "Godkänd skyddsvaktsutbildning",
+          "God fysisk status"
         ]
       },
       "ger_behorighet_till": [
         {
-          "variant_id": "v_6967b526895e419aab52f8bbd375d01c"
+          "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7"
         }
       ]
     }
@@ -2851,8 +3167,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Kompanichef",
-      "Ställföreträdande kompanichef"
+      "Kompanichef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -2860,9 +3175,9 @@
         "dagar": 10.0,
         "timmar": 88.0
       },
-      "syfte": "Kompanichef: Få en grundlagd förmåga att agera och leda som chef vid eget kompani.",
-      "innehall": "Kursen omfattar grundläggande kompanichefsutbildning med fokus på stridsteknik och taktik på kompani, funktioner inom kompaniet samt bedömande fram till en färdig stridsplan, samt beslutsfattning och orderträning, med gott om till begränsad tid för planering. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, rekognosering i terrängen samt spel på framtagna stridsplaner vid objekt i betäckt terräng. Kursen kan till del genomföras tillsammans med Plutonchefskurs.",
-      "slutmal": "Att som kompanichef, med gott om tid, kunna utveckla en stridsplan, utverka order och leda sitt kompani vid skydd och bevakning av objekt i terräng och urban miljö.",
+      "syfte": "Deltagaren ska kunna verka som kompanichef alternativt ställföreträdande kompanichef inom hemvärnet.",
+      "innehall": "Grundläggande kompanichefsutbildning med fokus på orderträning, planering och taktik. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar och ordergivningar samt spel på stridsplan i terrängen.",
+      "slutmal": "Eleven ska nå förståelse och utvecklas genom att använda erhållna kunskaper och färdigheter i rollen som kompanichef eller kompanichefs ställföreträdare inom hemvärnet.",
       "delmal": [
         "Använda bedömandemallen, planering under tidspress (PUT) vid genomförande av ett bedömande för att ta fram en stridsplan för kompani utifrån högre chefs order. Förklara hur olika funktioner påverkar en stridsplan samt förklara behovet av att samordna och samverka mellan militära och civila aktörer.",
         "Beskriv och förklara hur plutonerna leds och samordnas inom ramen för kompaniets strid vid framryckning och tagande av oförsvarad terräng.",
@@ -2872,13 +3187,18 @@
         "Kan identifiera och beskriva kompanichefens ansvar samt konsekvenser av beslut på kort och lång sikt, även ur ett moraliskt och etiskt perspektiv."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens ordergivning vid nedbrytande av bataljonchefs order, användande av fempunktsorder enligt handbok. Agerande i rollen som kompanichef utvärderas fortlöpande under kursen genom taktik och ledarskapsmoment, samt spel på stridsplaner i terrängen. För att bli godkänd på kursen krävs ett aktivt deltagande från eleven.",
+      "genomforande_skola": "HvSS",
+      "examination": "Praktiska lärande examinationer där elevens ordergivning vid nedbrytande av bataljonchefsorder och användande av fempunktsorder enligt handbok bedöms av instruktör. Agerande i rollen som kompanichef utvärderas fortlöpande genom taktik- och ledarskapsmoment samt spel på stridsplan i terrängen. För godkänd krävs aktivt deltagande.",
       "urval": "Avsedd för kompanichefer och stf kompanichef.",
-      "ovrigt": "Kursen kan till del ske som distansutbildning.\n\nUtbildning till kompanichef omfattar två kurser; kompanichefskurs1- och 2 (formell).\n\nKompanichefskurs 3 (fördjupningskurs).",
+      "ovrigt": "Kursen kan till del ske som distansutbildning.\nUtbildning till kompanichef omfattar två kurser; kompanichefskurs1- och 2 (formell). Kompanichefskurs 3 (fördjupningskurs).",
       "faststallande_datum": "2021-05-12",
       "kurslitteratur": [
-        "AH Ledning 2016, Metodhandbok ledning bataljon 2007, Handbok Hemvärns-bataljon/kompani/pluton, Handbok Markstrid - Kompani 2016, Handbok Motståndaren 2016, Arméreglemente Taktik 2013."
+        "AH Ledning 2016",
+        "Metodhandbok ledning bataljon 2007",
+        "Handbok Hemvärns-bataljon/kompani/pluton",
+        "Handbok Markstrid - Kompani 2016",
+        "Handbok Motståndaren 2016",
+        "Arméreglemente Taktik 2013"
       ],
       "forkunskaper": {
         "kurser": [
@@ -2900,15 +3220,48 @@
           }
         ],
         "ovriga_krav": [
-          "Övat i befattning."
+          "Ska ha övat i befattning."
         ]
       },
       "ger_behorighet_till": [
         {
-          "variant_id": "v_d0c9b7f5adf64b7693e3a8aed017f422",
-          "villkor": "Behörighet för kompanichefer/stf att söka."
+          "variant_id": "v_d0c9b7f5adf64b7693e3a8aed017f422"
         }
       ]
+    }
+  },
+  {
+    "id": "c_88986522ced247c5a9a9d4e2e6dcd437",
+    "kursbenamning": "Förbandsplats ny Hemvärnet, materialutbildning",
+    "kursgrupp": "Funktionsutbildningar",
+    "varianter": [
+      {
+        "id": "v_8be52a9b2686415eae06f2b3bebc902f",
+        "kurskod": "FÖRBANDSPLATS NY HEMVÄRNET",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [
+      "Hemvärnssjukvårdare",
+      "Sjuksköterska"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 4.0
+      },
+      "syfte": "Kursen syftar till att ge kursdeltagaren baskunskap kring upprättandet av förbandsplats ny, inklusive materialkännedom, elsäkerhet och vård av materiel. Kursdeltagaren ska efter kursen kunna upprätta en förbandsplats och vara orienterande på satsernas innehåll.",
+      "delmal": [],
+      "kursansvarig": "MR M",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [],
+        "ovriga_krav": [
+          "Ingå i en sjukvårdsgrupp"
+        ]
+      },
+      "ger_behorighet_till": []
     }
   },
   {
@@ -2918,24 +3271,25 @@
     "varianter": [
       {
         "id": "v_ce6f16712f7543d7b8d97668206ccf92",
-        "kurskod": "HVT422FKB03",
-        "alternativa_kurskoder": []
+        "kurskod": "MAHFK5091221",
+        "alternativa_kurskoder": [
+          "HVT422FKB03"
+        ]
       }
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Kompanichef",
-      "Ställföreträdande kompanichef"
+      "Kompanichef"
     ],
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
         "dagar": 7.0,
-        "timmar": 60.0
+        "timmar": 68.0
       },
-      "syfte": "Få en fördjupad färdighet att vara chef vid eget kompani.",
-      "innehall": "Kursen omfattar fortsatt kompanichefsutbildning för kompanichefer samt repetitionskurs med fokus på stridsteknik på pluton/ kompani, funktioner inom kompaniet samt bedömande fram till färdig stridsplan och beslutsfattning/ orderträning med gott/ont om tid inklusive förmågan att utvecklas i ledarskapet som kompanichef. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, rekognosering i terrängen och spel på egna framtagna stridsplaner vid broar/förbindelser, eskort, försvar och störastrid. Kursen kan genomföras till del tillsammans med plutonchefskurs 3.",
-      "slutmal": "Att som kompanichef, med ont om tid till förberedelser, producera en stridsplan och kunna leda sitt kompani vid skydd/ bevakning av objekt i urban miljö, broar/förbindelser samt vid eskort, försvar och störastrid.",
+      "syfte": "Deltagaren ska kunna verka som kompanichef alternativt ställföreträdande kompanichef inom hemvärnet.",
+      "innehall": "Fortsatt grundläggande kompanichefsutbildning med fördjupning på orderträning, planering och taktik samt fokus på hemvärnskompaniets övriga uppgifter. Utbildningen genomförs med lärarledda lektioner, grupparbeten, enskilda redovisningar och ordergivningar samt spel på stridsplan i terrängen.",
+      "slutmal": "Eleven ska repetera, fördjupa och tillämpa erhållna kunskaper och färdigheter i rollen som kompanichef eller kompanichefs ställföreträdare inom hemvärnet.",
       "delmal": [
         "Kunna tillämpa kompaniets ledning och samordning inom ramen för lösandet av stridsuppgifterna bevaka, skydda, försvara samt störa.",
         "Beskriva och förklara hur en motståndare (sabotageförband samt LL-förband) är organiserade och verkar.",
@@ -2944,11 +3298,11 @@
         "Ha utvecklat insikt och förståelse för vikten av att skapa en god förbandsanda vid kompaniet."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens ordergivning vid nedbrytande av bataljonchefens order, användande av 5-punktsorder enligt handbok samt agerande i rollen som kompanichef utvärderas fortlöpande under kursen. Detta sker under ordergivningar, spel på stridsplaner i terrängen med tyngdpunkt till de applikatoriska exemplen, diskussioner i seminarieform samt praktiska ledarskapsövningar.",
+      "genomforande_skola": "HvSS",
+      "examination": "Praktiska lärande examinationer där elevens ordergivning vid nedbrytande av bataljonchefsorder och användande av fempunktsorder enligt handbok bedöms av instruktör. Agerande i rollen som kompanichef utvärderas fortlöpande genom taktik- och ledarskapsmoment samt spel på stridsplan i terrängen i applikatoriska exempel. För godkänd krävs aktivt deltagande.",
       "urval": "Avsedd för dig som är placerad i befattning som kompanichef/stf vid Hvkompani .\nÖppen i mån av plats för C S3, kompanichef/stf (Hvund och båtkompani).\nKompanichefskurs 3 kan även genomföras som repetitionskurs för alla kompanichefer/stf vid behov.",
       "ovrigt": "Del av befordringsgrund mot högre grad. (Enligt HvH)\n\nUtbildningen kan delvis genomföras parallellt på två täter, beroende på bakgrundskunskaper hos elever som genomför kursen som repetitionskurs.\n\nKursen kan bedrivas till del på distans.",
-      "faststallande_datum": "2022-06-15",
+      "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
         "Handbok Hemvärnsbataljon (remissutgåva)",
         "Handbok Hemvärnskompani del 1-3 2017",
@@ -2970,8 +3324,54 @@
         ],
         "ovriga_krav": []
       },
-      "ger_behorighet_till": []
+      "ger_behorighet_till": [
+        {
+          "kursbenamning": "Bataljonsstridskurs"
+        }
+      ]
     }
+  },
+  {
+    "id": "c_89d221dccf0442599aecc32fe36e58d1",
+    "kursbenamning": "Instruktörskurs TOS",
+    "kursgrupp": "Övrigt",
+    "varianter": [
+      {
+        "id": "v_2bbee08b081c4cdeb8a1008b80eb1c27",
+        "kurskod": "LOGGK404040",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
+    "id": "c_8cd7b170a24d4af589e7a56d8c3802d3",
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 3",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_d4f3b0a06e1a44eda3d2265c29a75ab9",
+        "kurskod": "FMUS423A303",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
+    "id": "c_8cf5a704085342429f1b6ee4590fae69",
+    "kursbenamning": "Introduktionsutbildning",
+    "kursgrupp": "Övrigt",
+    "varianter": [
+      {
+        "id": "v_07516c6c222449458ce1b81414671c97",
+        "kurskod": "MAHGK2111121",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
   },
   {
     "id": "c_8db23fce9b5446adb952449185662cb1",
@@ -3157,6 +3557,20 @@
     }
   },
   {
+    "id": "c_942b8525503846668cf7b3b23b6661f1",
+    "kursbenamning": "Hv Musik Dirigent Grund",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_e91805a7b59d46b7a75cce6cfbfb7d73",
+        "kurskod": "FMUS423A201",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_97607e49a5774d02a908448bfd099a79",
     "kursbenamning": "Instruktörskurs Pansarskott m/86",
     "kursgrupp": "Instruktörsutbildningar",
@@ -3325,6 +3739,20 @@
     }
   },
   {
+    "id": "c_996d8a03761e4e39a8b7ac0412ecc3e3",
+    "kursbenamning": "GK Krigsspel",
+    "kursgrupp": "Chefsutbildningar",
+    "varianter": [
+      {
+        "id": "v_7883217f55cd4b59963535cb40b2cb61",
+        "kurskod": "MAR425CSPEL",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_9fc6c1e4925f4eca8bbcf278bca80303",
     "kursbenamning": "Hemvärns Personnel Recovery Officerskurs (Hv PR-O)",
     "kursgrupp": "Funktionsutbildningar",
@@ -3395,6 +3823,56 @@
     }
   },
   {
+    "id": "c_a04ab89ae1794d839436f52de432d00d",
+    "kursbenamning": "GK tung släpkärra",
+    "kursgrupp": "Funktionsutbildningar",
+    "varianter": [
+      {
+        "id": "v_6be013a68a1243f9ac1a4e4c9713acbf",
+        "kurskod": "LOGGK8481089",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [
+      "Förare"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 5.0
+      },
+      "syfte": "Kursdeltagaren ska efter genomförd utbildning som förare kunna bruka och vårda Tung Släpkärra med påskjutsbroms samt tillämpa civila lagar och militära regler och föreskrifter som påverkar fordonstjänsten.",
+      "innehall": "Avsedd för dig som är placerad eller ska placeras i befattning i kokgrupp. Ansökan är öppen för övriga i mån av plats. Under kursen kommer PB8 användas som dragfordon.",
+      "delmal": [
+        "Tillämpa civila lagar och militära regler och föreskrifter som påverkar fordonstjänsten.",
+        "Använda undantag och särbestämmelser som gäller för Försvarsmaktens fordonsförare.",
+        "Beskriva olika funktioner utifrån de system som används på fordonstypen med tillhörande utrustning.",
+        "Köra ekipaget trafiksäkert på väg och framföra ekipaget i dager och mörker.",
+        "Rangera ekipaget (backa) med god förmåga.",
+        "Genomföra åtgärder före, under och efter körning samt utföra all ingående vård på fordon och utrustning."
+      ],
+      "kursansvarig": "MR M",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [
+          {
+            "typ": "AND",
+            "alternativ": [
+              {
+                "variant_id": "v_97bb8c565e4741218f74a54c69b0356b"
+              }
+            ]
+          }
+        ],
+        "ovriga_krav": [
+          "Giltigt förarbevis för PB8."
+        ]
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
     "id": "c_a05804ff32f345c6a96f856f817920f4",
     "kursbenamning": "Instruktörskurs stabstjänst",
     "kursgrupp": "Instruktörsutbildningar",
@@ -3407,8 +3885,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Instruktör",
-      "Utbildningsbefäl"
+      "Instruktör"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -3416,9 +3893,9 @@
         "dagar": 4.0,
         "timmar": 40.0
       },
-      "syfte": "Få en grundlagd färdighet i att utbilda och öva en bataljonsstab.",
-      "innehall": "Grundläggande kurs i stabsarbetsmetodik för utbildningsofficerare vid MR-grupp. Kursen omfattar organisation, indelning och uppgifter vid HvBatstab samt hur staben verkar över tid, med fokus på instruktörens uppföljning och stöd av stabens arbete. Utbildningen genomförs genom lärarledda lektioner, diskussioner i seminarieform, grupparbeten samt en avslutande stabsövning.",
-      "slutmal": "Kunna verka som instruktör vid Grundkurs Stabstjänst.",
+      "syfte": "Få en grundlagd kompetens att utbilda och öva hemvärnsbataljonsstab.",
+      "innehall": "Kursen omfattar stöd och uppföljning av organisation, indelning och uppgifter vid hemvärnsbataljonstab. Det är en grundläggande kurs i utbildning av stabsarbetsmetodik för utbildningsofficerare vid MR-grupp alternativt hemvärnsbefäl i motsvarande roll, med fokus på stabens arbete.",
+      "slutmal": "Kunna verka som kurschef och instruktör vid Grundkurs Stabstjänst, samt kunna agera som Stabstjänstinstruktör (STI) vid exempelvis KFÖ eller ledningsträningsövning.",
       "delmal": [
         "Kunna verka som STI (Stabstjänstinstruktör) vid exempelvis KFÖ, Geltic Bear eller Ledningsträningsövning.",
         "Kunna beskriva hur planeringsmetod, (planering under tidspress, PUT) används i staben. Kunna förklara hur planering, genomförande och uppföljning genomförs i stab, samt förklara framtagandet av relevanta beslutsunderlag åt bataljonchefen.",
@@ -3427,8 +3904,9 @@
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examination som genomförs i slutet av kursen. För att bli godkänd krävs ett aktivt deltagande av eleven.",
+      "examination": "Praktiskt lärande examination, där eleven aktivt deltar i seminariediskussioner, grupparbeten samt en avslutande stabsövning.",
       "urval": "Avsedd för dig som är placerad eller skall placeras som utbildningsbefäl på en MR-grupp. Även öppen för övriga som utbildar stabsmedlemmar och/eller är stabsinstruktör på stabsövningar.",
+      "ovrigt": "Nivå: Bataljon. Huvudområde: Pedagogik. Fördjupningsnivå: Grundkurs.",
       "faststallande_datum": "2022-06-15",
       "kurslitteratur": [
         "Metodhandbok ledning bataljon 2007",
@@ -3441,7 +3919,8 @@
       "forkunskaper": {
         "kurser": [],
         "ovriga_krav": [
-          "Brukare ISHV"
+          "Brukare ISHV",
+          "Erfarenhet av stabstjänst på bataljonsnivå"
         ]
       },
       "ger_behorighet_till": [
@@ -3672,30 +4151,26 @@
         "dagar": 5.0,
         "timmar": 40.0
       },
-      "syfte": "Kursen syftar till att deltagarna skall få erfarenhet av gruppdynamiska situationer och förståelsen för sin roll i dessa.",
-      "innehall": "Utbildningsmetoden under UGL benämns \"upplevelsebaserat lärande\" och bygger på Kolbs teorier om lärandet. Gruppmedlemmarna ställs inför olika uppgifter som de som grupp ska hantera eller lösa. Detta skapar gemensamma upplevelser som genererar grupprocesser vilka gemensamt undersöks. Utifrån detta utforskande byggs allmängiltiga tankegångar om upplevelsernas innehåll och verkan. Vedertagna teoribildningar, med vetenskaplig grund, belyser som jämförelse de gjorda upplevelserna. Reflektion och reflektiva samtal bygger på lärande-effekten och utvecklingen såväl hos deltagaren som hos gruppen. Gruppen och individerna lever i sin egen lärandesituation och genom handling och reflektion skapas nya sätt att tänka och förhålla sig i relation till andra.",
-      "slutmal": "Målet är att kursdeltagarna ska få verktyg att reflektera över hur de kan utveckla sina egna grupper till att bli mer produktiva genom bättre samarbete, konflikthantering et cetera.",
+      "syfte": "Kursen syftar till att deltagarna skall få erfarenhet av gruppdynamiska situationer och förståelsen för sin roll i dessa. Målet är att kursdeltagarna ska få verktyg att reflektera över hur de kan utveckla sina egna grupper till att bli mer produktiva genom bättre samarbete, konflikthantering et cetera.",
+      "innehall": "Utbildningsmetoden under UGL benämns ”upplevelsebaserat lärande” och bygger på Kolbs teorier om lärandet. Gruppmedlemmarna ställs inför uppgifter som gruppen ska hantera eller lösa. Gemensamma upplevelser skapar grupprocesser som undersöks gemensamt. Utifrån utforskandet byggs allmängiltiga tankegångar om upplevelsernas innehåll och verkan. Vetenskapligt grundade teoribildningar belyser upplevelserna. Reflektion och reflektiva samtal bidrar till lärande och utveckling hos deltagaren och gruppen.",
+      "slutmal": "Deltagaren ska få ökad självkännedom, personlig utveckling och ökad förmåga att bidra till utveckling av sin egen grupp.",
       "delmal": [
-        "arbeta med reflektion och lärande enskilt och i grupp",
-        "hantera och förstå konflikter",
-        "arbeta med olika konflikthanteringsverktyg",
-        "kunna kommunicera direkt och klart",
-        "förstå känslors inverkan på individ som gruppnivå",
-        "kunna ta och ge utvecklande feedback",
-        "förstå hur värderingar påverkar relationer och ledarskap",
-        "förståelse för hur roller och normer påverkar gruppens arbete",
-        "kunna urskilja olika stadier i en grupps utveckling och det egna förhållningssättet relaterat till dessa",
-        "förstå att det finns behov av olika ledarstilar",
-        "genomföra uppgifter enskilt och i grupp och reflektera och samtala om upplevelserna efter genomförandet samt dra slutsatser för egen del om olika tankar, känslor och beteenden som uppgiften gav upphov till",
-        "ökad självkännedom",
-        "personlig utveckling",
-        "ökad förmåga att bidra till utveckling av sin egen grupp"
+        "Arbeta med reflektion och lärande enskilt och i grupp.",
+        "Hantera och förstå konflikter samt arbeta med olika konflikthanteringsverktyg.",
+        "Kunna kommunicera direkt och klart.",
+        "Förstå känslors inverkan på individ- och gruppnivå.",
+        "Kunna ta och ge utvecklande feedback.",
+        "Förstå hur värderingar påverkar relationer och ledarskap.",
+        "Förstå hur roller och normer påverkar gruppens arbete.",
+        "Kunna urskilja olika stadier i en grupps utveckling och det egna förhållningssättet i relation till dessa.",
+        "Förstå att det finns behov av olika ledarstilar.",
+        "Genomföra uppgifter enskilt och i grupp, reflektera och samtala om upplevelserna samt dra slutsatser om tankar, känslor och beteenden."
       ],
       "kursansvarig": "Försvarshögskolan",
-      "genomforande_skola": "Samtliga FM förband, skolor och centrum samt FFO med genomförande av (enligt Försvarshögskolan) behöriga handledare enligt nedan.",
+      "genomforande_skola": "Samtliga FM förband, skolor och centrum samt FFO med genomförande av behöriga handledare enligt Försvarshögskolan.",
       "examination": "Deltagande under kursen.",
       "urval": "Sker vid behov av respektive kursarrangör.",
-      "ovrigt": "Antalet deltagare per kurs (UGL-grupp) är minimerat till 8 och maximerat till 12 deltagare. Kursen ska ledas av två handledare, som har avtal med Försvarshögskolan att leda UGL-kurser enligt av FHS fastställda anvisningar. Handledare skall finnas upptagna i Försvarshögskolans gällande handledarregister (enda undantag är handledare som ska examineras). Kursarrangör inom FM eller FFO är skyldig att kontrollera handledarens behörighet. Kursarrangören har möjlighet att genomföra UGL-kursen med en grupp eller flera grupper parallellt och då med två handledare per grupp enligt ovan. Genomförs kursen som metod för att nå utbildningsmål inom programbunden grundläggande officersutbildning ska denna kursplan följas. Kursen får inte genomföras på kortare tid än angivna fem dagar eller med andra avsteg om detta inte skriftligt medgivits av Försvarshögskolan.",
+      "ovrigt": "Antalet deltagare per kurs (UGL-grupp) är minimerat till 8 och maximerat till 12 deltagare. Kursen ska ledas av två handledare med avtal med Försvarshögskolan och upptagna i Försvarshögskolans gällande handledarregister, utom handledare som ska examineras. Kursarrangören inom FM eller FFO är skyldig att kontrollera handledarens behörighet. Kursen får genomföras med en eller flera grupper parallellt, med två handledare per grupp. Om kursen genomförs som metod för att nå utbildningsmål inom programbunden grundläggande officersutbildning ska kursplanen följas. Kursen får inte genomföras på kortare tid än fem dagar eller med andra avsteg utan skriftligt medgivande från Försvarshögskolan. Kursansvarig skola: Militärhögskolan Halmstad. Kursens handledare och innehåll kvalitetssäkras av Försvarshögskolan (FHS).",
       "faststallande_datum": "2017-01-31",
       "kurslitteratur": [
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
@@ -3722,22 +4197,16 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Stridsledare",
-      "Kompanichef",
-      "Ställföreträdande kompanichef",
-      "Kvartermästare",
-      "Plutonchef",
-      "Stabsmedlem"
+      "Kompanistabsmedlem"
     ],
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
-        "dagar": 5.0,
-        "timmar": 44.0
+        "timmar": 40.0
       },
-      "syfte": "Få en grundlagd förståelse för stridsteknik/ taktik på kompaninivå vid lösande av olika typer av uppgifter enligt KFM.",
-      "innehall": "Kursen omfattar grundläggande utbildning på kompaninivå, med fokus på taktik kompani, funktioner inom bataljon och kompani, organisation och uppgifter i bataljon och kompani samt framtagande av en stridsplan. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, rekognoscering och spel på stridsplan.",
-      "slutmal": "Att med ökad förståelse för kompaniets taktik, kunna verka i egen befattning på ett bättre och effektivare sätt.",
+      "syfte": "Eleven ska kunna verka som kompanistabsmedlem och i den rollen bidra till ett taktiskt analyserat beslutsunderlag till kompanichefen.",
+      "innehall": "Grundläggande utbildning på kompaninivå med fokus på taktik, funktioner inom bataljon och kompani, organisation och uppgifter i bataljon och kompani samt framtagande av en stridsplan med PUT som metod. Kursen kan lämpligen genomföras inom ramen för en befattnings KFÖ på minst 4 dagar sammanhängande.",
+      "slutmal": "Eleven ska kunna uppnå en grundläggande förståelse för kompanitaktik och stridsteknik inom ramen för hemvärnets uppgifter enligt RVT med fokus på BEVAKA och SKYDDA.",
       "delmal": [
         "Kunna ta fram en stridsplan för kompani, utifrån högre chefs order samt förklara hur olika funktioner påverkar en stridsplan och förklara behovet av samordning och samverkan mellan militära och civila aktörer.",
         "Beskriv och förklara hur kompaniet leds och samordnas i stort vid skydd och bevakning av objekt hamn, bro/ förbindelser och flygbas.",
@@ -3745,13 +4214,15 @@
         "Beskriv och förklara hur Hemvärnet aktiveras och vilka praktiska åtgärder som skall genomföras vid olika beredskapshöjningar."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Genom diskussioner, muntliga och skriftliga redovisningar och spel på elevernas redovisningar. För att bli godkänd på kursen krävs ett aktivt deltagande från eleven.",
-      "urval": "Avsedd för dig som är placerad eller skall placeras i befattning som stridsledare kompani och bataljon.\nKan också genomföras som repetitionskurs för kompanichefer och stf kompanichefer som inte genomfört kurs på många år.\nKursen är även öppen som fördjupningskurs för kvartermästare, plutonchefer och stabsmedlemmar.",
-      "ovrigt": "Kompanistridskurs (KS) kan genomföras som repetitionskurs för alla kompanichefer vid behov.",
+      "genomforande_skola": "HvSS",
+      "examination": "Diskussioner, muntliga och skriftliga redovisningar med spel på elevernas redovisningar. För godkänd krävs aktivt deltagande.",
+      "urval": "Avsedd för dig som är placerad eller skall placeras i befattning som stridsledare kompani och bataljon. Kan också genomföras som repetitionskurs för kompanichefer och stf kompanichefer som inte genomfört kurs på många år. Kursen är även öppen som fördjupningskurs för kvartermästare, plutonchefer och stabsmedlemmar.",
+      "ovrigt": "Kursen kan lämpligen genomföras inom ramen för en befattnings KFÖ på minst 4 dagar sammanhängande.",
       "faststallande_datum": "2021-05-12",
       "kurslitteratur": [
-        "Handbok Hemvärns-bataljon/kompani, AH Ledning 2016, Handbok markstrid kompani 2016."
+        "Handbok Hemvärns-bataljon/kompani",
+        "AH Ledning 2016",
+        "Handbok markstrid kompani 2016"
       ],
       "forkunskaper": {
         "kurser": [
@@ -3771,7 +4242,7 @@
   },
   {
     "id": "c_b1267cf2c6304db5ad018603720f89de",
-    "kursbenamning": "GK Underrättelsetjänst HV",
+    "kursbenamning": "Grundkurs underrättelsetjänst Hv",
     "kursgrupp": "Funktionsutbildningar",
     "varianter": [
       {
@@ -3782,18 +4253,17 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Stabsmedlem",
-      "Kompanichef",
-      "Hundbefäl"
+      "Underrättelsebefäl"
     ],
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
         "dagar": 15.0,
-        "timmar": 144.0
+        "timmar": 120.0
       },
-      "innehall": "Kursen omfattar grundläggande teoretisk och praktisk utbildning avseende underrättelseprocessen.\n\nUtbildningen är uppdelad i två delar:\nFörsta delen är fyra dagars självstudier som genomförs med stöd av Försvarsmaktens digitala distansutbildningsplattform, där reglementen och handböcker studeras och motståndarkunskap inhämtas.\n\nAndra delen genomförs på HvSS där lärarledda lektioner, grupparbeten och spel på applikatoriska övningsexempel genomförs. Underrättelseprodukter redovisas enskilt samt i grupp.\n\nElevens underrättelseprodukter värderas fortlöpande under kursen.",
-      "slutmal": "Att öka förmågan att verka i nuvarande/kommande stabsbefattning.",
+      "syfte": "Eleven ska kunna verka som underrättelsebefäl på en S2-funktion och ha förståelse för förbandets lösande av uppgift.",
+      "innehall": "Grundläggande befattningsutbildning inom 2-funktionen. Fokus ligger på stabsarbete inom ramen för 2-funktionens roll att bearbeta och producera relevanta produkter och bedömningar som beslutsunderlag inom ramen för bataljonens lösande av uppgifter.",
+      "slutmal": "Eleven ska ha en grundläggande kompetens att nyttja erhållna kunskaper och färdigheter i befattning som underrättelsebefäl på S2-funktionen i en bataljonsstab.",
       "delmal": [
         "Beskriva hur analysen av terrängen samt motståndares organisation, uppträdande och organisationsbestämmande materiel påverkar underrättelse- samt bedömandeprocessen.",
         "Utveckla underrättelsebehov utifrån gjord underrättelseberedning, ge exempel på hur egen inhämtning kan planeras och ledas, samt hur egna inhämtningsförband med ingående sensorer kan utnyttjas.",
@@ -3804,9 +4274,9 @@
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnets Stridsskola HvSS med stöd av FM UndSäkC.",
-      "examination": "Elevens underrättelseprodukter värderas fortlöpande under kursen.",
+      "examination": "Praktiskt lärande examinationer där elevens förmåga att förstå en Militärregionsorder och vad som är relevant för 2-funktionen och bataljonen, formulering och nedbrytning av underrättelsebehov och producering av relevanta produkter bedöms av instruktör. Agerande i rollen som medlem i S2-funktionen utvärderas fortlöpande under kursen genom praktiska moment och uppgifter. För att bli godkänd på kursen krävs också ett aktivt deltagande från eleven.",
       "urval": "Avsedd för dig som är placerad eller skall placeras inom ett år i underrättelsebefattning i underrättelsekompanistab eller bataljonsstab, samt för personal vid S3 och hundbefäl vid kompani.\nKursen är även sökbar för Batch, Stf batch, SC samt kompanichefer.\nKurschef prioriterar urval efter målgrupp samt efter särskilda behov i dialog med MR-grupp.",
-      "ovrigt": "Efter genomförd kurs bör kursdeltagare genomföra praktisk tillämpning som stabsmedlem i S2-sektionen under stabstjänstövning, KFÖ eller motsvarande.",
+      "ovrigt": "Nivå: Bataljon. Huvudområde: Hemvärn. Fördjupningsnivå: Grundkurs. Distans: 64 timmar. Fysisk närvaro: 56 timmar.",
       "faststallande_datum": "2022-06-15",
       "kurslitteratur": [
         "FM UndR, 2010",
@@ -3819,7 +4289,70 @@
       "forkunskaper": {
         "kurser": [],
         "ovriga_krav": [
-          "Minst GU-F."
+          "Värnplikt, GMU, GU, GU-F eller motsvarande",
+          "För elev avsedd att tillträda eller redan krigsplacerad i befattning på 2-funktion"
+        ]
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
+    "id": "c_b5f5c1967c6e4bcab380a44e993cc591",
+    "kursbenamning": "IK GRG18",
+    "kursgrupp": "Instruktörsutbildningar",
+    "varianter": [
+      {
+        "id": "v_7937f733adf440dd98fa9802a9405211",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [
+      "Instruktör"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 6.0
+      },
+      "innehall": "Kursen omfattar fortsatt skjutinstruktörsutbildning för granatgevär 18 enligt gällande SkjutR där fokus ligger på förmågan att instruera och utveckla soldater som grg-skyttar inom Hemvärnet. Kursen genomförs i huvudsak i skjutterräng/skjutbana. Källan innehåller också en upprepad innehållsbeskrivning för granatgevär m/48, med samma inriktning mot att instruera och utveckla soldater som grg-skyttar inom Hemvärnet.",
+      "delmal": [],
+      "kursansvarig": "MR M",
+      "examination": "Under kursen kontrolleras och värderas fortlöpande personlig färdighet och skjutförmåga. Förmåga i trupputbildning som skjutinstruktör prövas och värderas genom ett eller flera kortare genomförandemoment. Ett uppslagsprov SäkR genomförs. För godkänt krävs betyget G på samtliga examinationer. Max 3 examinationstillfällen under kursen.",
+      "ovrigt": "Organisationsenheten förordnar och ordersätter godkänd elev med en giltighet om högst 5 år. I förordnandet ska det framgå vilken skjutbana/skjutfält/skjutplats som skjutinstruktören förordnas mot. Om instruktören ska verka utanför egen organisationsenhet ska utbildning ske på lokala instruktioner.",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [
+          {
+            "typ": "AND",
+            "alternativ": [
+              {
+                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+              }
+            ]
+          },
+          {
+            "typ": "AND",
+            "alternativ": [
+              {
+                "variant_id": "v_d40fbca58e7f431996450fe2df47e10d"
+              }
+            ]
+          },
+          {
+            "typ": "OR",
+            "alternativ": [
+              {
+                "kursbenamning": "GRG18 brukarutbildning"
+              },
+              {
+                "kursbenamning": "GRG 48 brukarutbildning"
+              }
+            ]
+          }
+        ],
+        "ovriga_krav": [
+          "Särskild vikt läggs på att kursdeltagaren besitter ett gott omdöme och god personlig färdighet."
         ]
       },
       "ger_behorighet_till": []
@@ -3827,19 +4360,20 @@
   },
   {
     "id": "c_bbd92314116040c8abedc4404e5555ff",
-    "kursbenamning": "Bataljonchefskurs 3",
+    "kursbenamning": "Bataljonschefskurs 3",
     "kursgrupp": "Chefsutbildningar",
     "varianter": [
       {
         "id": "v_d27542e4ace24d1596a50519cb6cc27f",
-        "kurskod": "HVT422FKB04",
-        "alternativa_kurskoder": []
+        "kurskod": "MAHFK2011226",
+        "alternativa_kurskoder": [
+          "HVT422FKB04"
+        ]
       }
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Bataljonchef",
-      "Ställföreträdande bataljonchef"
+      "Bataljonschef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -3847,9 +4381,9 @@
         "dagar": 10.0,
         "timmar": 88.0
       },
-      "syfte": "Få en fördjupad färdighet i bataljonchefsbefattningen.",
-      "innehall": "Kursen omfattar fördjupad bataljonchefsutbildning med fokus på föreläsningar, seminarier och grupparbeten. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, redovisningar och spel på framtagna planer.",
-      "slutmal": "Att ge ökade kunskaper och färdigheter syftande mot djupare kompetens i bataljonchefsnivån.",
+      "syfte": "Analysera hur en förmågehöjning av eget krigsförband kan planeras och genomföras.",
+      "innehall": "Fortsatt bataljonchefsutbildning med fokus på eget krigsförband, ledarskap och chefsrollen, i synnerhet under kris och konflikt. Utbildningen genomförs med lektioner, grupparbeten och seminarier med grupp- och enskilda redovisningar. Instuderingsuppgifter och examinationsarbete genomförs på distans.",
+      "slutmal": "Skapa ökad förståelse för högre ledningsnivåer inom ramen för NATO och territoriellt försvar.",
       "delmal": [
         "Kunna använda kunskaper vilka erhålls i lektion och seminarieform och omsätta dessa.",
         "Öka förmågan i att genomföra samordning och samverkan mellan militära och civila aktörer.",
@@ -3860,11 +4394,11 @@
         "Kan identifiera och beskriva bataljonchefens ansvar samt konsekvenser av beslut på kort och lång sikt, även ur ett moraliskt och etiskt ledarskapsperspektiv i fred och kris."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Relevanta och tillämpbara slutsatser ska kunna redovisas efter genomförda seminarier och föreläsningar.\nKunskapskontroll av hemstudier genomförs.\nFör att bli godkänd på kursen krävs ett aktivt deltagande samt hög grad av närvaro (90%) från eleven.",
+      "genomforande_skola": "HvSS",
+      "examination": "Skriftligt PM som lämnas in inom 3 månader efter kursens genomförande.",
       "urval": "Avsedd för dig som är i befattning som bataljonchef, stf bataljonchef.",
-      "ovrigt": "Kursen kan till del ske som distansutbildning.\nBataljonchefskurs 3 kan även nyttjas som repetitionskurs för erfarna Batch som ej genomfört Bataljonchefskurs på HvSS under en längre tid (5-10 år).\nUtbildning till bataljonchef omfattar två kurser: Bataljonchefskurs 1 och Bataljonchefskurs 2. Som fördjupning genomförs Bataljonchefskurs 3.",
-      "faststallande_datum": "2022-06-15",
+      "ovrigt": "10 dagar om 88 timmar, varav 5 dagar (44h) på HvSS. Instuderingsuppgifter samt examinationsarbete genomförs på distans.",
+      "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
         "AH Ledning 2016",
         "Metodhandbok ledning bataljon 2007",
@@ -3885,9 +4419,7 @@
             ]
           }
         ],
-        "ovriga_krav": [
-          "Tjänstgjort i befattning minst 3 år"
-        ]
+        "ovriga_krav": []
       },
       "ger_behorighet_till": []
     }
@@ -4253,6 +4785,20 @@
     }
   },
   {
+    "id": "c_cb489e82c20843e0a959b8351ca1c296",
+    "kursbenamning": "Skyddsvakt grundutbildning",
+    "kursgrupp": "Övrigt",
+    "varianter": [
+      {
+        "id": "v_18ed9ef1319449edb15f8e274f60d19a",
+        "kurskod": "UND424ISF45",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_cb6b23b08dcd477da48302bbdf6b5bce",
     "kursbenamning": "Kvartermästarkurs 2",
     "kursgrupp": "Funktionsutbildningar",
@@ -4265,15 +4811,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Kvartermästare",
-      "C S4",
-      "Kompanikvartermästare",
-      "SC",
-      "Teknisk chef",
-      "Underhållsbefäl",
-      "Sjukvårdsbefäl",
-      "Bataljonsläkare",
-      "C Stab/tross"
+      "Kvartermästare"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -4281,9 +4819,9 @@
         "dagar": 5.0,
         "timmar": 44.0
       },
-      "syfte": "Få ökad förmåga att agera som kvartermästare på kompani/bataljon. Få en grundlagd förståelse för logistiken på kompani/bataljonsnivån.",
-      "innehall": "Fortsatt utbildning för kvartermästare med fokus på logistik på kompani-/bataljonsnivån och att från en färdig stridsplan utarbeta punkten 4 uthållighet. Eleverna genomför även ett helt bedömande fram till färdig stridsplan för ökad förståelse för framförhållning i processen för egen befattning. Undervisningen består av lärarledda lektioner, grupparbeten, enskilda gruppredovisningar och taktiska nötter med inriktning mot logistik. Kursen genomförs till del ihop med bataljonchefskurs 1 vid applikatoriska exemplet broar/förbindelser.",
-      "slutmal": "Att som kvartermästare, med begränsad tid till förfogande, kunna utveckla och delge punkten 4 i en stridsplan samt leda och samordna över tid logistiken på komp/bat.",
+      "syfte": "Eleven ska få en grundlagd förmåga att agera som kvartermästare på bataljon.",
+      "innehall": "Fortsatt kvartermästarutbildning.",
+      "slutmal": "Som kvartermästare, med gott om tid till förfogande, kunna utveckla och delge logistikplaneringen i stridsplanen samt leda och samordna logistiken över tid på bataljon. Eleven ska utveckla och tillämpa erhållna kunskaper och färdigheter i rollen som kvartermästare. Med gott om tid kunna utveckla orderpunkten logistik i fempunktsordern samt leda och samordna logistiken över tid på bataljon.",
       "delmal": [
         "Kunna förklara och tillämpa hur logistiken kan/bör ledas och samordnas inom en Hvbataljon/Hvkompani.",
         "Tillämpa bedömandemallen (PUT) vid genomförandet av ett bedömande för att ta fram en stridsplan för komp/bat utifrån högre chefs order samt förklara hur olika funktioner påverkar en stridsplan och behovet av att samordna och samverka mellan militära och civila aktörer.",
@@ -4291,8 +4829,9 @@
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens redovisning av punkten 4 i en bataljonsorder/kompaniorder, användande av 5-punktsorder enligt handbok samt agerande i rollen som kvartermästare utvärderas fortlöpande under kursen, bland annat genom taktiska nötter med inriktning mot punkten 4 logistik.",
+      "examination": "Praktiskt lärande examinationer där elevens redovisning av logistiken i en bataljonsorder utvärderas fortlöpande samt spel på stridsplaner.",
       "urval": "Avsedd för C S4 och kompanikvartermästare.\nÖppen för dig som är placerad som SC, teknisk chef, underhållsbefäl bat/komp, sjukvårdsbefäl, bataljonsläkare, C Stab/tross.",
+      "ovrigt": "Nivå: Bataljon. Huvudområde: Logistik. Fördjupningsnivå: Fortsättningskurs.",
       "faststallande_datum": "2019-01-16",
       "kurslitteratur": [
         "KFS, Logistik vid insats",
@@ -4312,9 +4851,7 @@
             ]
           }
         ],
-        "ovriga_krav": [
-          "Gäller ej SC."
-        ]
+        "ovriga_krav": []
       },
       "ger_behorighet_till": []
     }
@@ -4346,17 +4883,17 @@
         "timmar": 96.0
       },
       "syfte": "Att deltagaren skall verka som plutonchef/stf inom Hemvärnet.",
-      "innehall": "Kursen omfattar grundläggande plutonchefskunskaper och färdigheter med tyngdpunkt på orderträning och stridsteknik. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, och spel på stridsplaner i terrängen.",
+      "innehall": "Kursen omfattar grundläggande plutonchefskunskaper och färdigheter med tyngdpunkt på order träning och stridsteknik. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, och spel på stridsplaner i terrängen.",
       "slutmal": "Att få förståelse och utvecklas i rollen som plutonchef/stf inom Hemvärnet.",
       "delmal": [
         "Förklara och utveckla plutonchefens roll, ansvar och utförande av befälsföring av pluton vid uppgifts lösande samt tillämpandet av soldatreglerna, FM Värdegrund och fysiskt stridsvärde.",
         "Exemplifiera och använda stridsteknik enligt handbok Hemvärnspluton-grupp vid framryckande och tagande av skyddsobjekt samt skydda/ bevaka inom Hemvärnskompaniets ram.",
         "Förklara och använda högre chefs order i form av att ge order till egen pluton i form av 5 punkts order och uppdragstaktik.",
-        "Definiera och beskriva Hemvärnskompaniets organisation, uppgifter och stridsteknik."
+        "Definiera och beskriva Hemvärnskompaniets organisation, uppgifter och stridsteknik"
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola eller MR-grupp.",
-      "examination": "Praktiskt lärande examinationer där elevens nedbrytande av kompanichefs order och användande av 5 punkts order vid ordergivning enligt handbok samt agerandet i rollen som plutonchef. Eleven utvärderas/ examineras fortlöpande under kursen med tyngdpunkt på kader- lektionspassen. Max 2 examinationstillfälle under kursen.",
+      "genomforande_skola": "Hemvärnets Stridsskola eller utbildningsgrupp.",
+      "examination": "Praktiskt lärande examinationer där elevens nedbrytande av kompanichefs order och användande av 5 punkts order vid ordergivning enligt handbok samt agerandet i rollen som plutonchef. Eleven utvärderas/ examineras fortlöpande under kursen med tyngdpunkt på kader- lektionspassen.\nMax 2 examinationstillfälle under kursen.",
       "urval": "Avsedd för dig som är eller skall placeras i befattning som plutonchef/stf eller kompanikvartermästare, chef Hvflygtropp.\nÖppen för chef Ledningstropp, gruppchef/stf i stridande befattning.",
       "ovrigt": "Kursen är öppen för gruppchefer i Hemvärnet med orienterande syfte.\nUtbildning till plutonchef/stf omfattar två kurser; Plutonchefskurs1 och Plutonchefskurs 2.\nPlutonchefskurs 3 är företrädesvis avsedd för de som skall bli chef/stf för insatspluton.",
       "faststallande_datum": "2019-01-16",
@@ -4403,22 +4940,22 @@
         },
         {
           "variant_id": "v_d9bf3cd3036048c09d4a8dc4a589865e",
-          "villkor": "Kvartermästare får behörighet att söka."
+          "villkor": "Kvartermästare"
         },
         {
           "variant_id": "v_3fa6b9b1548e4797badb103e071feb3c",
-          "villkor": "Chef Ledningspluton erhåller behörighet till."
+          "villkor": "Chef ledningspluton"
         },
         {
           "variant_id": "v_b242557c2bb24faa9edd8fad464c9623",
-          "villkor": "Chef Ledningspluton erhåller behörighet till."
+          "villkor": "Chef ledningspluton"
         }
       ]
     }
   },
   {
     "id": "c_cfdcdaba61654cb084127dc7045b58d0",
-    "kursbenamning": "Kombattantutbildning för krigsplacerad, obeväpnad personal",
+    "kursbenamning": "Kombattantutbildning för obeväpnad personal (KombU)",
     "kursgrupp": "Övrigt",
     "varianter": [
       {
@@ -4432,23 +4969,26 @@
     "kursplan": {
       "typ": "kursplan",
       "omfattning": {
-        "dagar": 3.0
+        "dagar": 5.0
       },
-      "syfte": "Kursen syftar till att ge viss personal i Försvarsmaktens krigsorganisation förståelse för sin roll och sin status som ”kombattant” alternativt ”icke kombattant”. Kursen ska ge deltagarna kunskap om Totalförsvaret, Försvarsmaktens Värdegrund, Folkrätt och det egna krigsförbandets uppgift och funktion i krigsorganisationen. Kursen ska, tillsammans med eventuell specifik befattningsutbildning, ge sådan förmåga att eleven ska kunna krigsplaceras på avsedd befattning i krigsorganisationen.",
-      "innehall": "Nedbrytning av lärandemål till specifika utbildningsmål sker i centralt utgiven kursbeskrivning. Undervisningsformerna utgörs av teoretiska och praktiska utbildningsmoment.",
+      "syfte": "Kursen syftar till att ge viss personal i Försvarsmaktens krigsorganisation förståelse för sin roll och sin status som \"kombattant\" alternativt \"icke kombattant\". Kursen ska därför ge deltagarna kunskap om Totalförsvaret, Försvarsmaktens Värdegrund, Folkrätt och det egna krigsförbandets uppgift och funktion i krigsorganisationen.",
+      "innehall": "Fysisk träning; exercis; CBRN; hälso- och sjukvårdsutbildning; försvarsupplysning; FM Värdegrund; folkrätt, förmanskap; Uniformssystem 90; förevisningsskjutning; brandutbildning.",
+      "slutmal": "Kursen ska, tillsammans med eventuell specifik befattningsutbildning, ge sådan förmåga att eleven ska kunna krigsplaceras på avsedd befattning i krigsorganisationen.",
       "delmal": [],
       "kursansvarig": "MHS H",
       "genomforande_skola": "Krigsförband med identifierat utbildningsbehov ansvarar för att organisera utbildningen. Instruktörer kan återfinnas på samtliga Försvarsmaktens förband, skolor och centrum samt inom de frivilliga försvarsorganisationerna.",
       "examination": "För godkänt krävs att respektive kursdeltagaren deltagit i samtliga utbildningsmoment. Eventuell komplettering ska ske inom 6 månader från kurstillfället.",
       "urval": "Krigsplacerad, obeväpnad personal, såväl kombattanter som icke kombattanter (dessa icke kombattanter kan efter särskild utbildning tilldelas lättare beväpning).",
-      "ovrigt": "Efter godkänd kurs kan eleven placeras på en obeväpnad befattning som kan ha status som kombattant eller icke kombattant. Icke kombattanter kan efter särskild utbildning tilldelas lättare beväpning. Samverkan och synkronisering mot GMU och FSU har skett med kursansvarig för GMU och FSU. Kursen kan även genomföras med ”icke kombattanter”.",
+      "ovrigt": "Målgrupp: Krigsplacerad, obeväpnad personal, såväl kombattanter som icke kombattanter (dessa icke kombattanter kan efter särskild utbildning tilldelas lättare beväpning).",
       "faststallande_datum": "2013-06-18",
       "kurslitteratur": [
         "Underlag för utbildningen utgörs främst av delar av underlag för GMU. Dessa framgår av kursbeskrivningen för KombU."
       ],
       "forkunskaper": {
         "kurser": [],
-        "ovriga_krav": []
+        "ovriga_krav": [
+          "Befattning i Hemvärnet eller anställd i Försvarsmakten."
+        ]
       },
       "ger_behorighet_till": []
     }
@@ -4569,6 +5109,20 @@
     }
   },
   {
+    "id": "c_d58d43a2868448f0978c59c478a47163",
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 2",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_e00f6a9fae9b4a79a9d9692c7f0a3e0a",
+        "kurskod": "FMUS423A302",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
     "id": "c_d7b9cbdd142e48b9af5ad4f0d669969a",
     "kursbenamning": "Krigsförbandsplaneringskurs",
     "kursgrupp": "Funktionsutbildningar",
@@ -4630,6 +5184,67 @@
     }
   },
   {
+    "id": "c_e5a5315b70cc464e80ec7725192da476",
+    "kursbenamning": "Hv Musik Hemvärnstrumslagare steg 1",
+    "kursgrupp": "Musikutbildningar",
+    "varianter": [
+      {
+        "id": "v_1474f10da11c499caf104fa9977b7221",
+        "kurskod": "FMUS423A301",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": []
+  },
+  {
+    "id": "c_e617db90a35c499fb78f560f763e9cf4",
+    "kursbenamning": "Instruktörsutbildning (sammanslagen)",
+    "kursgrupp": "Instruktörsutbildningar",
+    "varianter": [
+      {
+        "id": "v_bc12e02103d44f03997a2a4b4202297c",
+        "kurskod": "IK 1 + 2",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [
+      "Instruktör"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 14.0
+      },
+      "syfte": "Deltagaren är efter slutförd och godkänd kurs formellt grundutbildad som instruktör i Försvarsmakten.",
+      "innehall": "Kursen består av teoretiska grunder samt praktiska trupputbildningsövningar. Under kursen planerar, genomför och utvärderar deltagaren trupputbildningspass tillsammans med handledare. Praktiska genomförare sker på egen ”trupp”.",
+      "delmal": [
+        "Känna till de sex utgångspunkterna i Försvarsmaktens pedagogiska grunder.",
+        "Känna till hur metoden handledning fungerar (ej handleda själv).",
+        "Ha kunskap om begreppet tillfälligt sammansatta arbetslag.",
+        "Redogöra var man kan finna stöd i litteratur.",
+        "Kunna planera, genomföra och utvärdera övning.",
+        "Kunna välja utbildningsmetod utifrån mål på övning, svårighetsgrad, utbildningsståndpunkt på trupp och övriga påverkansfaktorer.",
+        "Kunna tillämpa övningsplaneringens olika moment enligt handbok utbildningsmetodik.",
+        "Kunna tillämpa feedback.",
+        "Kunna genomföra utbildning på lägst tropps storlek (pluton).",
+        "Kunna upprätta stegringsplaner i övningsplaneringen."
+      ],
+      "kursansvarig": "Flygvapenfrivilliga (FVRF)",
+      "examination": "Bedömning av deltagare sker formativt. Deltagarens lämplighet som instruktör bedöms även den formativt. Frånvaro överstigande 15 % kan vara grund för betyg Icke godkänd. Vid kurs delges betyget G eller IG.",
+      "ovrigt": "Betyg: G eller IG.",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [],
+        "ovriga_krav": [
+          "VPL, GMU, GU, eller GU-F"
+        ]
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
     "id": "c_e97d37dd57a248dfaa3713112c16ff23",
     "kursbenamning": "Instruktörskurs 2",
     "kursgrupp": "Instruktörsutbildningar",
@@ -4637,7 +5252,9 @@
       {
         "id": "v_624b005990bf4e23a6314113d64fb874",
         "kurskod": "MAHFK2011553",
-        "alternativa_kurskoder": []
+        "alternativa_kurskoder": [
+          "ÄMPFK726V111"
+        ]
       }
     ],
     "komponenter": [],
@@ -4819,7 +5436,7 @@
   },
   {
     "id": "c_ec2769f44407431290711caeb9ebe01c",
-    "kursbenamning": "Bataljonchefskurs 1",
+    "kursbenamning": "Bataljonschefskurs 1",
     "kursgrupp": "Chefsutbildningar",
     "varianter": [
       {
@@ -4842,9 +5459,9 @@
         "dagar": 10.0,
         "timmar": 88.0
       },
-      "syfte": "Få en grundlagd färdighet i bataljonchefsbefattningen.",
-      "innehall": "Kursen omfattar grundläggande bataljonchefsutbildning med fokus på stridsteknik och taktik på bataljon, funktioner inom bataljon samt bedömande fram till färdig stridsplan. Beslutsfattning och orderträning med gott om tid, samt förmåga att utveckla sitt ledarskap som bataljonchef. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, rekognosering i terrängen och spel på framtagna stridsplaner.",
-      "slutmal": "Att som bataljonchef, med gott om tid, kunna utveckla en stridsplan och leda bataljon vid skydd och bevakning av objekt,marinbas, hamnar, broar och förbindelser.",
+      "syfte": "Eleven ska få grundlagd färdighet i rollen som bataljonschef.",
+      "innehall": "Grundlagd bataljonchefsutbildning med fokus på taktik på bataljon, bedömande och framtagande av stridsplan och fempunktsorder. Beslutsfattning och orderträning med gott om tid samt utveckling av ledarskapet som bataljonschef.",
+      "slutmal": "Eleven ska med gott om tid kunna utveckla och delge en stridsplan samt leda bataljon vid skydd och bevakning av objekt, marinbas, hamnar, broar och förbindelser i rollen som bataljonschef.",
       "delmal": [
         "Använda bedömandemallen, planering under tidspress (PUT) vid genomförande av bedömande i syfte att skapa en stridsplan för bataljon utifrån högre chefs order. Förklara hur olika funktioner påverkar en stridsplan, förklara behovet av att samordna och samverka mellan militära och civila aktörer.",
         "Beskriv och förklara hur kompanierna leds och samordnas över tid vid skydd och bevakning av hamnar och broar och förbindelser.",
@@ -4857,8 +5474,8 @@
         "Kan identifiera och beskriva bataljonchefens ansvar samt konsekvenser av beslut på kort och lång sikt, även ur ett moraliskt och etiskt ledarskapsperspektiv i krig."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens ordergivning vid nedbrytande av MR order, användande av 5-punktsorder enligt handbok samt agerande i rollen som bataljonchef utvärderas fortlöpande under kursen genom taktiska - och ledarskapsmoment. Vidare genomförs spel på stridsplaner i terrängen med tyngdpunkt till de applikatoriska exemplen.\nFör att bli godkänd på kursen krävs ett aktivt deltagande från eleven.",
+      "genomforande_skola": "HvSS",
+      "examination": "Lärande examinationer. Bedömning av förmågan att analysera en MR-order, formulera en målbild med stridsplan och utarbeta och delge en fempunktsorder. Stridsplaner prövas genom applikatoriska exempel i terräng och lektionssal. Praktiska ledarskapsmoment genomförs. För godkänd krävs aktivt deltagande.",
       "urval": "Avsedd för dig som är eller skall placeras i befattning som bataljonchef, stf bataljonchef.\nÄven öppen för Stabschef, Chef S3 samt bekämpningschef S3,\nÖvriga befattningar hänvisas till Bataljonsstridskurs.",
       "ovrigt": "Kursen kan till del ske som distansutbildning.\nUtbildning till bataljonchef omfattar två kurser: Bataljonchefskurs 1 och Bataljonchefskurs 2. Som fördjupning genomförs Bataljonchefskurs 3.",
       "faststallande_datum": "2022-06-15",
@@ -4895,8 +5512,7 @@
       },
       "ger_behorighet_till": [
         {
-          "variant_id": "v_824e5ecfe44d424e9800e6b94e59232e",
-          "villkor": "Behörighet för bataljonchef/stf samt stabschef att söka"
+          "variant_id": "v_824e5ecfe44d424e9800e6b94e59232e"
         }
       ]
     }
@@ -5099,7 +5715,7 @@
   {
     "id": "c_f5fd79aafd444e818bc8fc285bdd223d",
     "kursbenamning": "Stabschefskurs",
-    "kursgrupp": "Funktionsutbildningar",
+    "kursgrupp": "Chefsutbildningar",
     "varianter": [
       {
         "id": "v_3b3292e9ae73457c8a94c00ed0ed6aea",
@@ -5109,8 +5725,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Stabschef",
-      "C S3/5"
+      "Stabschef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -5119,8 +5734,8 @@
         "timmar": 44.0
       },
       "syfte": "Få en grundlagd förmåga att leda bataljonsstab.",
-      "innehall": "Kurs i stabsarbetsmetodik för stabschefer, omfattande organisation, indelning och uppgifter samt hur en stab verkar över tiden med fokus på stabschefens (SC) roll. Genomförs med lärarledda lektioner, grupparbeten och en avslutande stabsövning.",
-      "slutmal": "Ha förståelse för hur ledningspluton, sektioner inom stab, tjänstegrenar och funktioner leds och samordnas. Ha grundlagd förståelse för samband- och informationssystem inom bataljonsstab.",
+      "innehall": "Indirekt ledarskap, tillämpning av digital stabsmetodik med stöd av SitaWare HQ (IS Hv), stabsprocesser, planeringsmetod PUT samt till del grundläggande kunskap om MR-organisation och ledningsmetod.",
+      "slutmal": "Kunna verka som stabschef i Hemvärnsbataljonsstab med förståelse för hur ledningspluton, sektioner inom stab, tjänstegrenar och funktioner leds och samordnas.",
       "delmal": [
         "Ha förmåga att utifrån sin roll som stabschef stödja med fortlöpande information, konsekvensanalyser och beslutsunderlag åt bataljonchefen.",
         "Kunna som stabschef förklara och tillämpa stabsprocesser och gällande lednings- och planeringsmetod (PUT) omfattande planering, genomförande och uppföljning.",
@@ -5129,8 +5744,8 @@
         "Kunna beskriva och tillämpa informationssystem ISHV vid planering, genomförande och uppföljning av tilldelad uppgift."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens agerande i rollen som stabschef utvärderas fortlöpande under kursen, genom metodik och ledarskapsmoment. För att bli godkänd på kursen krävs ett aktivt deltagande från eleven.",
+      "genomforande_skola": "HvSS",
+      "examination": "Praktisk lärande examination där eleven aktivt deltar i seminariediskussioner, grupparbeten samt en avslutande stabsövning.",
       "urval": "Avsedd för dig som är placerad, eller skall placeras i befattning som stabschef i bataljonsstab.\nÄven öppen för C S3/5 (tillika stf SC).",
       "ovrigt": "IL och UL är meriterande förkunskaper.",
       "faststallande_datum": "2021-05-12",
@@ -5149,7 +5764,7 @@
             "typ": "AND",
             "alternativ": [
               {
-                "variant_id": "v_69f00d6854f04a1ab6133fd06d286490"
+                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
               }
             ]
           },
@@ -5157,13 +5772,13 @@
             "typ": "AND",
             "alternativ": [
               {
-                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
+                "variant_id": "v_69f00d6854f04a1ab6133fd06d286490"
               }
             ]
           }
         ],
         "ovriga_krav": [
-          "Kunna hantera och verka i programmet SitaWare HQ (IS HV)."
+          "Brukare IS Hv"
         ]
       },
       "ger_behorighet_till": [
@@ -5172,6 +5787,46 @@
           "villkor": "Behörighet att söka."
         }
       ]
+    }
+  },
+  {
+    "id": "c_f628f60634b247c1968c1deb4a16f96f",
+    "kursbenamning": "Grundläggande soldatutbildning för frivillig personal, GU-F",
+    "kursgrupp": "Övrigt",
+    "varianter": [
+      {
+        "id": "v_003c0d09914549feb88ca9b4bc3a0bad",
+        "kurskod": "UTPGK450GUF",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [],
+    "befattningstaggar": [],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 14.0
+      },
+      "innehall": "GU-F genomförs som GSSU av frivilliga försvarsorganisationer för viss personal i hemvärnets krigsförband. Efter beslut av C FÖRBPROD utgör GU-F den lägsta nivån av GSSU för att få tilldelas vapnet vid övning, beredskap eller annan tjänstgöring.",
+      "slutmal": "Efter genomförd GU-F ska eleven kunna försvara sig själv och tillsammans med andra kunna försvara plats eller anläggning. Eleven ska under GU-F och därefter fortsatt tjänstgöring i Försvarsmakten kunna handla på ett sådant sätt att de lagar, regler, bestämmelser, rättigheter, skyldigheter m.m. som gäller efterlevs.",
+      "delmal": [],
+      "kursansvarig": "Försvarsutbildarna",
+      "ovrigt": "Målgrupp: Personal som inte har militärgrundutbildning. För att få genomföra kursen ska du vara rekryterad mot en konkret befattning i insatsorganisationen.",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [],
+        "ovriga_krav": [
+          "Upprättad utbildningsplan tillsammans med den frivilliga försvarsorganisation du är medlem i.",
+          "Tecknat utbildningsavtal med Försvarsmakten.",
+          "Genomgången säkerhetsprövningsintervju inklusive registerkontroll.",
+          "Fyllt 18 år.",
+          "Folkbokförd i Sverige.",
+          "Svensk medborgare.",
+          "Medlem i en frivillig försvarsorganisation.",
+          "God fysik."
+        ]
+      },
+      "ger_behorighet_till": []
     }
   },
   {
@@ -5187,7 +5842,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Förare"
+      "Fordonsförare"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -5195,16 +5850,16 @@
         "dagar": 10.0,
         "timmar": 100.0
       },
-      "syfte": "Kursen syftar till att kursdeltagaren efter genomförd utbildning, kunna som förare, bruka och vårda PB8 samt kunna tillämpa civila lagar och militära regler och föreskrifter som på verkar fordonstjänsten.",
-      "innehall": "Kursen är en kombination av teori och praktik.\n\nKursen innehåller säkerhetsbestämmelser, civila och militära trafikbestämmelser, militär riskhantering, fordonets uppbyggnad. Den innehåller också körteknik på barmark, i mörker och dager, materiel vård enl. FM bestämmelser, bogsering samt transport av farligt gods (1000 poäng).",
+      "syfte": "Kursdeltagaren ska efter genomförd utbildning som förare kunna bruka och vårda PB8 samt tillämpa civila lagar och militära regler och föreskrifter som påverkar fordonstjänsten.",
+      "innehall": "Avsedd för dig som är placerad eller ska placeras i befattning som fordonsförare PB8.",
       "slutmal": "Efter avslutad kurs skall kursdeltagaren kunna använda civila lagar och militära regler och föreskrifter som påverkar fordonstjänsten; använda undantag och särbestämmelser som gäller för Försvarsmaktens förare; samt beskriva olika funktioner utifrån de system som används av fordonstypen med tillhörande utrustning. Kursdeltagaren ska kunna tillämpa körning av fordonet på ett trafiksäkert sätt på väg, genomföra en godkänd halkkörning, framföra fordonet i dager och mörker och med tillhörande släpkärra, samt genomföra åtgärder före, under och efter körning och all där tillhörande vård på fordon och utrustning.",
       "delmal": [
-        "Använda civila lagar och militära regler och föreskifter som påverkar fordonstjänsten.",
-        "Använda undantag och särbestämmelser som gäller för Försvarsmaktens förare.",
+        "Tillämpa civila lagar och militära regler och föreskrifter som påverkar fordonstjänsten.",
+        "Använda undantag och särbestämmelser som gäller för Försvarsmaktens fordonsförare.",
         "Beskriva olika funktioner utifrån de system som används av fordonstypen med tillhörande utrustning.",
-        "Kunna tillämpa körning av fordonet på ett trafiksäkert sätt på väg, samt genomföra en godkänd halkkörning på därför avsedd plats.",
-        "Kunna framföra fordonet i dager som mörker. Kunna framföra fordonet med tillhörande släpkärra.",
-        "Kunna genomföra åtgärder före, under och efter körning och all där tillhörande vård på fordon och utrustning."
+        "Köra fordonet trafiksäkert på väg och genomföra en godkänd körning på halt underlag.",
+        "Framföra fordonet i dager och mörker samt med tillhörande lätt släpkärra.",
+        "Genomföra åtgärder före, under och efter körning samt utföra all ingående vård på fordon och utrustning."
       ],
       "kursansvarig": "HvSS",
       "genomforande_skola": "MR-grupp eller frivillig organisation",
@@ -5220,18 +5875,10 @@
         "Handbok fordonstjänst 2017."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "GU"
-              }
-            ]
-          }
-        ],
+        "kurser": [],
         "ovriga_krav": [
-          "Körkort klass B"
+          "God vana att köra bil.",
+          "Ansöka om körkortstillstånd för lägst C1 om man inte redan har civil körkortsbehörighet lägst C1."
         ]
       },
       "ger_behorighet_till": []
@@ -5429,7 +6076,7 @@
   },
   {
     "id": "c_fbd06f69cd6446368b939dcffbe15f41",
-    "kursbenamning": "Bataljonchefskurs 2",
+    "kursbenamning": "Bataljonschefskurs 2",
     "kursgrupp": "Chefsutbildningar",
     "varianter": [
       {
@@ -5440,9 +6087,7 @@
     ],
     "komponenter": [],
     "befattningstaggar": [
-      "Bataljonchef",
-      "Ställföreträdande bataljonchef",
-      "Stabschef"
+      "Bataljonschef"
     ],
     "kursplan": {
       "typ": "kursplan",
@@ -5450,9 +6095,9 @@
         "dagar": 10.0,
         "timmar": 88.0
       },
-      "syfte": "Få en utvecklad färdighet i bataljonchefsbefattningen.",
-      "innehall": "Kursen omfattar fortsatt bataljonchefsutbildning med fokus på stridsteknik och taktik på bataljon, funktioner inom bataljon samt bedömande fram till färdig stridsplan. Beslutsfattning och orderträning med gott/ont om tid, samt förmåga att utveckla sitt ledarskap som bataljonchef. Utbildningen genomförs i form av lärarledda lektioner, grupparbeten, enskilda redovisningar, rekognosering i terrängen och spel på framtagna stridsplaner.",
-      "slutmal": "Att som bataljonchef, med begränsad tid, kunna utveckla en stridsplan och leda bataljon vid skydd och bevakning av objekt, flygbas, broar och förbindelser.",
+      "syfte": "Eleven ska utveckla sin färdighet i rollen som bataljonschef.",
+      "innehall": "Fortsatt bataljonchefsutbildning med fokus på taktik på bataljon, bedömande och framtagande av stridsplan och fempunktsorder. Beslutsfattning och orderträning med gott och ont om tid samt utveckling av ledarskapet som bataljonschef.",
+      "slutmal": "Eleven ska med gott och ont om tid kunna utveckla och delge en stridsplan samt leda bataljon vid skydd och bevakning av objekt, flygbas, hamnar, broar och förbindelser i rollen som bataljonschef.",
       "delmal": [
         "Kunna tillämpa bedömandemallen, planering under tidspress (PUT) vid genomförande av bedömande i syfte att skapa en stridsplan för bataljon utifrån högre chefs order. Förklara hur olika funktioner påverkar en stridsplan samt genomföra samordning och samverkan mellan militära och civila aktörer.",
         "Förklara och värdera hur kompanierna leds och samordnas över tid vid skydd och bevakning av flygbas, broar och förbindelser.",
@@ -5462,8 +6107,8 @@
         "Kan identifiera och beskriva bataljonchefens ansvar samt konsekvenser av beslut på kort och lång sikt, även ur ett moraliskt och etiskt ledarskapsperspektiv i fred och kris."
       ],
       "kursansvarig": "HvSS",
-      "genomforande_skola": "Hemvärnets Stridsskola",
-      "examination": "Praktiskt lärande examinationer där elevens ordergivning vid nedbrytande av MR order, användande av 5-punktsorder enligt handbok samt agerande i rollen som bataljonchef utvärderas fortlöpande under kursen. Detta sker genom taktiska - och ledarskapsmoment. Vidare genomförs spel på stridsplaner i terrängen med tyngdpunkt till de applikatoriska exemplen.\nFör att bli godkänd på kursen krävs ett aktivt deltagande från eleven.",
+      "genomforande_skola": "HvSS",
+      "examination": "Lärande examinationer. Bedömning av förmågan att analysera en MR-order, formulera en målbild med stridsplan och utarbeta och delge en fempunktsorder. Stridsplaner prövas genom applikatoriska exempel i terräng och lektionssal. Praktiska ledarskapsmoment genomförs. För godkänd krävs aktivt deltagande.",
       "urval": "Avsedd för dig som är eller skall placeras i befattning som bataljonchef, stf bataljonchef.\nÄven öppen för Stabschef.",
       "ovrigt": "Kursen kan till del ske som distansutbildning.\nUtbildning till bataljonchef omfattar två kurser: Bataljonchefskurs 1 och Bataljonchefskurs 2. Som fördjupning genomförs Bataljonchefskurs 3.",
       "faststallande_datum": "2022-06-15",
@@ -5496,8 +6141,7 @@
       },
       "ger_behorighet_till": [
         {
-          "variant_id": "v_d27542e4ace24d1596a50519cb6cc27f",
-          "villkor": "Behörighet för bataljonchef/stf att söka"
+          "variant_id": "v_d27542e4ace24d1596a50519cb6cc27f"
         }
       ]
     }

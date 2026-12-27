@@ -1,1 +1,6661 @@
-[]
+[
+  {
+    "id": "SES-2025-00bcfcfc9ff998b8",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-06-25",
+        "slutdatum": "2025-06-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "GÖTEBORG",
+    "ansvarig_enhet": "EBG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-05-18",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-025f41e494cc2077",
+    "variant_ids": [
+      "v_0724bd2ba283409e9945ab593ebe2344"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-10-01",
+        "slutdatum": "2025-10-05",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "HAG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-057bf9fd02fee7a6",
+    "variant_ids": [
+      "v_c987d3f25609480285d9b3982df67f14"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-12-01",
+        "slutdatum": "2025-12-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK P-Skott 86",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-10-17",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-08345c972155d026",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-08-29",
+        "slutdatum": "2025-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Fordonstjänst",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-06-27",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-0ab440b00e94b23a",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1(3)",
+        "form": "plats",
+        "startdatum": "2025-11-21",
+        "slutdatum": "2025-11-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2(3)",
+        "form": "plats",
+        "startdatum": "2025-11-28",
+        "slutdatum": "2025-11-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 3(3)",
+        "form": "plats",
+        "startdatum": "2025-12-12",
+        "slutdatum": "2025-12-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Fordonsutbildning Nyutb PB8",
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG/KRAG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-10-02",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-18eae076f639a372",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-07-07",
+        "slutdatum": "2025-07-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Revingehed",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-03-26",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-2bc7042c9fec54e7",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-08-22",
+        "slutdatum": "2025-08-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-09-12",
+        "slutdatum": "2025-09-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 3",
+        "form": "plats",
+        "startdatum": "2025-11-12",
+        "slutdatum": "2025-11-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Kosta Ö/S",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-06-06",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-2c759c92f6468924",
+    "variant_ids": [
+      "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-11-04",
+        "slutdatum": "2025-11-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2026-01-30",
+        "slutdatum": "2026-02-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-08-31",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-2cbec3a929e74b00",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "okänd",
+        "startdatum": "2025-11-17",
+        "slutdatum": "2025-11-23",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Grundkurs MRPAS",
+    "ansvarig_enhet": "MR V",
+    "installd": false,
+    "sista_ansokningsdag": "2025-05-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-332f3fc6e0a2b93c",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-09-12",
+        "slutdatum": "2025-09-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kosta Ö/S",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-08-01",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-36ae09e6adb22ddc",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2",
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "benamning": "1+2 sammanslaget",
+        "form": "plats",
+        "startdatum": "2025-08-18",
+        "slutdatum": "2025-08-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gruppchefskurs 1+2 sammanslaget",
+    "ort": "SKREDSVIK",
+    "ansvarig_enhet": "BDG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-37c03e3a9e48ba44",
+    "variant_ids": [
+      "v_2bbee08b081c4cdeb8a1008b80eb1c27"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-09-30",
+        "slutdatum": "2025-10-05",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "EBG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-3907fea6bdc8cefc",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-08-24",
+        "slutdatum": "2025-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-06-27",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-45a82e551908dd25",
+    "variant_ids": [
+      "v_2bbee08b081c4cdeb8a1008b80eb1c27"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-08-28",
+        "slutdatum": "2025-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Eksjö",
+    "ansvarig_enhet": "STAB J4",
+    "installd": false,
+    "sista_ansokningsdag": "2025-02-28",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-486f8951e1aeb088",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2",
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "benamning": "1+2 sammanslaget",
+        "form": "plats",
+        "startdatum": "2025-11-17",
+        "slutdatum": "2025-11-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gruppchefskurs 1+2 sammanslaget",
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "HAG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-497a18353538eb98",
+    "variant_ids": [
+      "v_e65be483289d40bfb5c8c00c2f36ab48"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-12-08",
+        "slutdatum": "2025-12-21",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "GK TCCC CLS Stridssjukvårdare Hv",
+    "ort": "Skillingaryd",
+    "ansvarig_enhet": "NSG",
+    "installd": false,
+    "ansokan": "tbd_eso",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-52fc23f9fbeb52f9",
+    "variant_ids": [
+      "v_69f00d6854f04a1ab6133fd06d286490"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-19",
+        "slutdatum": "2025-11-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "MRV",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-54da1f16251634c9",
+    "variant_ids": [
+      "v_6be013a68a1243f9ac1a4e4c9713acbf"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1(2)",
+        "form": "plats",
+        "startdatum": "2025-08-29",
+        "slutdatum": "2025-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2(2)",
+        "form": "plats",
+        "startdatum": "2025-09-05",
+        "slutdatum": "2025-09-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Fordonsutb Tung släpkärra",
+    "ort": "Linköping",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-06-29",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-5532e912c5d396ea",
+    "variant_ids": [
+      "v_1a0796deaf4f418bb9a67ed031cac4d7"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-17",
+        "slutdatum": "2025-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "SKG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-600c018bd8682842",
+    "variant_ids": [
+      "v_f8bca58ce3234ff4ac74eddb5da0e506"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-12-01",
+        "slutdatum": "2025-12-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK KSP 58 b",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-10-17",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-63c3918c679861b8",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-08-18",
+        "slutdatum": "2025-08-22",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-08-25",
+        "slutdatum": "2025-08-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "VILLINGSBERG",
+    "ansvarig_enhet": "ÖVG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-653a3d37ca3b4072",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-10-18",
+        "slutdatum": "2025-10-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-11-08",
+        "slutdatum": "2025-11-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "HALMSTAD",
+    "ansvarig_enhet": "HAG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-6730c6aad6305846",
+    "variant_ids": [
+      "v_49d26bdbb82c4859a337c3a899122123"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-01-03",
+        "slutdatum": "2025-01-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-05-15",
+        "slutdatum": "2025-05-23"
+      },
+      {
+        "benamning": "Del 3",
+        "form": "plats",
+        "startdatum": "2025-09-17",
+        "slutdatum": "2025-09-18"
+      },
+      {
+        "benamning": "Del 3",
+        "form": "plats",
+        "startdatum": "2025-09-24",
+        "slutdatum": "2025-09-25"
+      }
+    ],
+    "ort": "SKREDSVIK, SÅGEBACKEN",
+    "ansvarig_enhet": "BDG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-67f0f328af72a414",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-10-04",
+        "slutdatum": "2025-10-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Säkerhetsprövning: behörig intervjuare (inkl. tillämpligt juridiskt ramverk, intervjuförfarandet)",
+    "ort": "Revingehed/Skolhuset",
+    "ansvarig_enhet": "MR S/J2 SÄK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-09-12",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-6934d37dca9d6a23",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-03",
+        "slutdatum": "2025-11-12",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-09-19",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-6b9c002ce22abc29",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-10-24",
+        "slutdatum": "2025-10-26",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-08-08",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-6f1ec99c1fa99575",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-08-25",
+        "slutdatum": "2025-08-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "FFU N8",
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-72d837c33d73be3a",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-06-23",
+        "slutdatum": "2025-06-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs närkamp repetition",
+    "ort": "GÖTEBORG",
+    "ansvarig_enhet": "EBG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-05-25",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-7456df9a7316fa55",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "okänd",
+        "startdatum": "2025-09-29",
+        "slutdatum": "2025-10-05",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Grundkurs MRPAS",
+    "ansvarig_enhet": "MR V",
+    "installd": false,
+    "sista_ansokningsdag": "2025-05-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-81db37f845056ee8",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-09-05",
+        "slutdatum": "2025-09-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Eksjö",
+    "ansvarig_enhet": "NSG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-07-24",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-8bd3a34490a36068",
+    "variant_ids": [
+      "v_e65be483289d40bfb5c8c00c2f36ab48"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-09-29",
+        "slutdatum": "2025-10-12",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "GK TCCC CLS Stridssjukvårdare Hv",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "ansokan": "tbd_eso",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-8be886748c5b3969",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-11-04",
+        "slutdatum": "2025-11-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2026-01-30",
+        "slutdatum": "2026-02-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-08-31",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-9bd74d3e3f7acbe0",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-12-05",
+        "slutdatum": "2025-12-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Fordonstjänst Förnya förarbevis",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-09-29",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-9dbea76cdcda12da",
+    "variant_ids": [
+      "v_2a7d93b755bb41b0b8b3af9b25ffa282"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-08-18",
+        "slutdatum": "2025-08-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "VILLINGSBERG",
+    "ansvarig_enhet": "Försvarsutbildarna",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-a973a6a3d3c4ce31",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-06-23",
+        "slutdatum": "2025-07-02",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Revingehed",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-03-26",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-aa51449acde79902",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-17",
+        "slutdatum": "2025-11-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "ÖVG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-b5fb13628ff67995",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-09-29",
+        "slutdatum": "2025-10-03",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "SKG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-b664f39d8d4d1c4d",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-07",
+        "slutdatum": "2025-11-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-10-12",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-b800391ea27d7802",
+    "variant_ids": [
+      "v_d40fbca58e7f431996450fe2df47e10d"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-17",
+        "slutdatum": "2025-11-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Grundkurs övnled AK",
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "EBG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-c61050ec840f0108",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-08-29",
+        "slutdatum": "2025-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-07-18",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-cc3ebbbc5f2fc570",
+    "variant_ids": [
+      "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-08-18",
+        "slutdatum": "2025-08-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKREDSVIK",
+    "ansvarig_enhet": "BDG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-cdd83ebf1829d24c",
+    "variant_ids": [
+      "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-10-13",
+        "slutdatum": "2025-10-26",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "ort": "HALMSTAD",
+    "ansvarig_enhet": "HAG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-d2acd2f6438a0378",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-12-19",
+        "slutdatum": "2025-12-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Fordonsutbildning FG 1000p",
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG/KRAG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-10-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-dc025fc81b876a3c",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "okänd",
+        "startdatum": "2025-08-25",
+        "slutdatum": "2025-08-31",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs MRPAS",
+    "ansvarig_enhet": "MR V (K3)",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-dc1dda1dd2d7f74f",
+    "variant_ids": [
+      "v_6967b526895e419aab52f8bbd375d01c"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-11-17",
+        "slutdatum": "2025-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-11-24",
+        "slutdatum": "2025-11-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKREDSVIK",
+    "ansvarig_enhet": "BDG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-e1b312a7224516af",
+    "variant_ids": [
+      "v_419ebbed6c08472d97b097c3cf397480"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-08-27",
+        "slutdatum": "2025-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-12-01",
+        "slutdatum": "2025-12-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK SUSA",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-06-27",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-e23b77e14b03900e",
+    "variant_ids": [
+      "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-11-17",
+        "slutdatum": "2025-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-11-24",
+        "slutdatum": "2025-11-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKREDSVIK",
+    "ansvarig_enhet": "BDG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-04-30",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-e4926f60ebbc8b16",
+    "variant_ids": [
+      "v_6be013a68a1243f9ac1a4e4c9713acbf"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1(2)",
+        "form": "plats",
+        "startdatum": "2025-10-31",
+        "slutdatum": "2025-11-02",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2(2)",
+        "form": "plats",
+        "startdatum": "2025-11-07",
+        "slutdatum": "2025-11-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Fordonsutb Tung släpkärra",
+    "ort": "Eksjö",
+    "ansvarig_enhet": "NSG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-09-11",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-e6a5b3e4e54514e4",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-12-04",
+        "slutdatum": "2025-12-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt",
+    "ort": "Eksjö",
+    "ansvarig_enhet": "NSG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-10-17",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-f589674916c5a8b4",
+    "variant_ids": [
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2025-08-22",
+        "slutdatum": "2025-08-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2025-09-12",
+        "slutdatum": "2025-09-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 3",
+        "form": "plats",
+        "startdatum": "2025-11-12",
+        "slutdatum": "2025-11-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Kosta Ö/S",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-06-06",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-f8567ff661df5286",
+    "variant_ids": [
+      "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-07-07",
+        "slutdatum": "2025-07-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Revingehed",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-03-26",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-f87ac37863b26ca9",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-20",
+        "slutdatum": "2025-11-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Eksjö",
+    "ansvarig_enhet": "NSG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-09-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-f9da65b5e0ccb000",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-06-23",
+        "slutdatum": "2025-07-06",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs 1+2",
+    "ort": "Ravlunda",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2025-03-26",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2025-fd0667cddfd088bc",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2025-11-30",
+        "slutdatum": "2025-12-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-01f06c7ca4c2be5a",
+    "variant_ids": [
+      "v_003c0d09914549feb88ca9b4bc3a0bad"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-06-27",
+        "slutdatum": "2026-07-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GU-F",
+    "ort": "ESO",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-040ebd10bdeef9e1",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-06-12",
+        "slutdatum": "2026-06-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kosta",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-0563910931926cac",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-06-01",
+        "slutdatum": "2026-06-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-03-06",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-096e78a35293322b",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-16",
+        "slutdatum": "2026-03-22",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK PB8",
+    "ort": "Gävle",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-12f2d1a7899240b0",
+    "variant_ids": [
+      "v_d40fbca58e7f431996450fe2df47e10d"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-10",
+        "slutdatum": "2026-03-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-13348e9ccfb30722",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2",
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-28",
+        "slutdatum": "2026-11-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gruppchefskurs 1 + 2",
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-13c02bc056a91229",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-08-28",
+        "slutdatum": "2026-08-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-06-12",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-148f8454c74c75a2",
+    "variant_ids": [
+      "v_d40fbca58e7f431996450fe2df47e10d"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-05-25",
+        "slutdatum": "2026-06-03",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK ÖLAK",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-04-10",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-182b419325b1dde0",
+    "variant_ids": [
+      "v_a5e8b40542834dbbb1d10077144b046e"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-22",
+        "slutdatum": "2026-10-25",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      }
+    ],
+    "ort": "Marma",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-1cba6625bf4c99f2",
+    "variant_ids": [
+      "v_6be013a68a1243f9ac1a4e4c9713acbf"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-25",
+        "slutdatum": "2026-03-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Tungt släp",
+    "ort": "Gävle",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-3117d384f41de86a",
+    "variant_ids": [
+      "v_0724bd2ba283409e9945ab593ebe2344"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-05",
+        "slutdatum": "2026-03-08",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      }
+    ],
+    "kursbenamning": "IK Skyddsvakt",
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-02",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-356c0642721e3d35",
+    "variant_ids": [
+      "v_be874dcdc7ce4c72a9f96a18502e0160"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-28",
+        "slutdatum": "2026-11-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-3a9e41779ac06a6a",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-02-27",
+        "slutdatum": "2026-03-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-4140eabeb5bbff7a",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-06-27",
+        "slutdatum": "2026-07-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs 1 + 2",
+    "ort": "ESO",
+    "installd": false,
+    "registreringskoder": {
+      "v_3451f003ee804237ae8ec2a3b3e5ca41": "ÄMPGK726V110",
+      "v_624b005990bf4e23a6314113d64fb874": "ÄMPFK726V111"
+    }
+  },
+  {
+    "id": "SES-2026-4ccf6542c9e7bd59",
+    "variant_ids": [
+      "v_69f00d6854f04a1ab6133fd06d286490"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2026-04-24",
+        "slutdatum": "2026-04-26",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2026-05-08",
+        "slutdatum": "2026-05-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "F17",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-02-15",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-4d9ad96dd061e79c",
+    "variant_ids": [
+      "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-01-12",
+        "slutdatum": "2026-01-25",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "ort": "Kosta",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-525d8378714b9f0f",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-06-29",
+        "slutdatum": "2026-07-05",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK PB8",
+    "ort": "ESO",
+    "installd": false,
+    "sista_ansokningsdag": "2026-03-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-53ac4aa31c18388a",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-02-27",
+        "slutdatum": "2026-03-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kosta",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-540a375bee9f21b0",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-14",
+        "slutdatum": "2026-03-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs 1 + 2",
+    "ort": "Väddö",
+    "installd": false,
+    "registreringskoder": {
+      "v_3451f003ee804237ae8ec2a3b3e5ca41": "ÄMPGK726V110",
+      "v_624b005990bf4e23a6314113d64fb874": "ÄMPFK726V111"
+    }
+  },
+  {
+    "id": "SES-2026-55d885b5b704ba82",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "okänd",
+        "startdatum": "2026-03-02",
+        "slutdatum": "2026-03-08",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-57d2065090593e69",
+    "variant_ids": [
+      "v_02117dc07cc74708b5f83e45fa76243b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-04-02",
+        "slutdatum": "2026-04-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK KSP58",
+    "ort": "Kosta",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-58c319be79f60b31",
+    "variant_ids": [
+      "v_d40fbca58e7f431996450fe2df47e10d"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-13",
+        "slutdatum": "2026-10-20",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-62d9df898773329e",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-01-12",
+        "slutdatum": "2026-01-25",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "ort": "Kosta",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-7c912d3c5ea4b585",
+    "variant_ids": [
+      "v_003c0d09914549feb88ca9b4bc3a0bad"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-14",
+        "slutdatum": "2026-03-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GU-F",
+    "ort": "Väddö",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-7e97366c6f341a40",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "okänd",
+        "startdatum": "2026-08-31",
+        "slutdatum": "2026-09-06",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-807b9a8abb5400fd",
+    "variant_ids": [
+      "v_e65be483289d40bfb5c8c00c2f36ab48"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-24",
+        "slutdatum": "2026-11-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "TCCC CLS",
+    "ort": "Falun",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-81bceed4a1bbff3f",
+    "variant_ids": [
+      "v_2a7d93b755bb41b0b8b3af9b25ffa282"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-06-27",
+        "slutdatum": "2026-07-06",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "ESO",
+    "installd": false,
+    "sista_ansokningsdag": "2026-03-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-865de8c35576ad7b",
+    "variant_ids": [
+      "v_6be013a68a1243f9ac1a4e4c9713acbf"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-07-08",
+        "slutdatum": "2026-07-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Tungt släp",
+    "ort": "ESO",
+    "installd": false,
+    "sista_ansokningsdag": "2026-03-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-89209484d215abf8",
+    "variant_ids": [
+      "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-07-06",
+        "slutdatum": "2026-07-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "granskad"
+      }
+    ],
+    "ort": "Revingehed",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-8e5513cabdd1fb9c",
+    "variant_ids": [
+      "v_462452c28541448aa63ffd3576b54aa3"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-19",
+        "slutdatum": "2026-10-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "KombU",
+    "ort": "Berga",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-946a727b658d9774",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-06",
+        "slutdatum": "2026-03-08",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      }
+    ],
+    "ort": "Karlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-02",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-9f2cd64ee8e14a46",
+    "variant_ids": [
+      "v_2bbee08b081c4cdeb8a1008b80eb1c27"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-08-24",
+        "slutdatum": "2026-08-30",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "ort": "Eksjö",
+    "ansvarig_enhet": "STAB J4",
+    "installd": false,
+    "ansokan": "tbd_eso",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-a417341b16c9d8f6",
+    "variant_ids": [
+      "v_7937f733adf440dd98fa9802a9405211"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-10",
+        "slutdatum": "2026-03-15",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-ab01c5276b32b3e7",
+    "variant_ids": [
+      "v_8af9e0eaa5cb4206bab2ed9eae020a23"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-24",
+        "slutdatum": "2026-11-06",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Tung lastbil",
+    "ort": "Väddö",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-af775060f89b83a0",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-11-25",
+        "slutdatum": "2026-11-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Stabstjänst",
+    "ort": "Kosta",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-afdf413b10cf590c",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-05-13",
+        "slutdatum": "2026-05-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Stabstjänst",
+    "ort": "Kosta",
+    "ansvarig_enhet": "KRAG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-b5a2f5d29f123f1b",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-07-06",
+        "slutdatum": "2026-07-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "granskad"
+      }
+    ],
+    "ort": "Revingehed",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-b605c6831f6cf410",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-24",
+        "slutdatum": "2026-11-06",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs 1 + 2",
+    "ort": "Väddö",
+    "installd": false,
+    "registreringskoder": {
+      "v_3451f003ee804237ae8ec2a3b3e5ca41": "ÄMPGK726V110",
+      "v_624b005990bf4e23a6314113d64fb874": "ÄMPFK726V111"
+    }
+  },
+  {
+    "id": "SES-2026-b73271d9bea430d9",
+    "variant_ids": [
+      "v_003c0d09914549feb88ca9b4bc3a0bad"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-24",
+        "slutdatum": "2026-11-06",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GU-F",
+    "ort": "Väddö",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-b7c30b1d52d5f849",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2",
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-16",
+        "slutdatum": "2026-03-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gruppchefskurs 1 + 2",
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-b98c28b9af991d4d",
+    "variant_ids": [
+      "v_02117dc07cc74708b5f83e45fa76243b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-23",
+        "slutdatum": "2026-03-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Basförmåga KSP 58 Brukare Tillägg",
+    "malgrupp": "Soldater i befattning eller kommande befattning som KSP skytt och laddare",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-09",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-badb85023e812db9",
+    "variant_ids": [
+      "v_be874dcdc7ce4c72a9f96a18502e0160"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-16",
+        "slutdatum": "2026-03-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-c7a220095cdbde93",
+    "variant_ids": [
+      "v_f8bca58ce3234ff4ac74eddb5da0e506"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-10",
+        "slutdatum": "2026-03-15",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK KSP",
+    "ort": "Strängnäs",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-c865f214591302c6",
+    "variant_ids": [
+      "v_d6d1bd0ac7194693b80aa2150e8815a0"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-04-02",
+        "slutdatum": "2026-04-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK GRG",
+    "ort": "Kosta",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-d86d0a119f8624eb",
+    "variant_ids": [
+      "v_8be52a9b2686415eae06f2b3bebc902f"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-19",
+        "slutdatum": "2026-10-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Förbandsplats ny",
+    "ort": "Kungsängen",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-dbb5c16fc2ddfbc4",
+    "variant_ids": [
+      "v_8be52a9b2686415eae06f2b3bebc902f"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-10",
+        "slutdatum": "2026-03-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Förbandsplats ny",
+    "ort": "Falun",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-dc4b118f196e1702",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2026-01-26",
+        "slutdatum": "2026-02-01",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2026-02-13",
+        "slutdatum": "2026-02-15",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "F17",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2025-11-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-dc6c4e4bf4cf11da",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-11-06",
+        "slutdatum": "2026-11-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-09-25",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-dd7c488a3b49f303",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-09",
+        "slutdatum": "2026-03-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Stabstjänst",
+    "ort": "Väddö",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-de3c8ec887723e18",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-26",
+        "slutdatum": "2026-11-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK PB8",
+    "ort": "Gävle",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-de45f50bd352f60c",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-02",
+        "slutdatum": "2026-03-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gruppchefsskola 2",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-16",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-e1478fc529bff47a",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-10-19",
+        "slutdatum": "2026-10-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Stabstjänst",
+    "ort": "Väddö",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-e1952e24f28bff1f",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-05-15",
+        "slutdatum": "2026-05-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Intro",
+    "ort": "Kvarn",
+    "ansvarig_enhet": "LVG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-04-02",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-e7391e5554f8713e",
+    "variant_ids": [
+      "v_a5e8b40542834dbbb1d10077144b046e"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-12",
+        "slutdatum": "2026-03-15",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Marma",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-e7ee01d0cdf110bf",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-23",
+        "slutdatum": "2026-04-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-09",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-eb5c786f20161c41",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2026-11-03",
+        "slutdatum": "2026-11-08",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-02-05",
+        "slutdatum": "2027-02-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "BLG/\nKarlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-f2522e0af34fd45e",
+    "variant_ids": [
+      "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2026-11-03",
+        "slutdatum": "2026-11-08",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-02-05",
+        "slutdatum": "2027-02-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "BLG/\nKarlskrona",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-08-30",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-f4b2a69b711667be",
+    "variant_ids": [
+      "v_6be013a68a1243f9ac1a4e4c9713acbf"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-11-04",
+        "slutdatum": "2026-11-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Tungt släp",
+    "ort": "Gävle",
+    "installd": false,
+    "sista_ansokningsdag": "2026-07-05",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2026-f7e46bc00630fda0",
+    "variant_ids": [
+      "v_d6d1bd0ac7194693b80aa2150e8815a0"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2026-03-23",
+        "slutdatum": "2026-03-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Basförmåga 8,4 cm GRG",
+    "malgrupp": "Soldater i befattning eller kommande befattning som GRG skytt och laddare",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-01-09",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0142daeeb9f71443",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-17",
+        "slutdatum": "2027-04-25",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-01cedfa237b7591d",
+    "variant_ids": [
+      "v_d9bf3cd3036048c09d4a8dc4a589865e"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-15",
+        "slutdatum": "2027-02-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Kvartermästare 1",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0237f4ccea4bcf9c",
+    "variant_ids": [
+      "v_6be013a68a1243f9ac1a4e4c9713acbf"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-03",
+        "slutdatum": "2027-09-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Släpkärra p tung del 1+2",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0270c37501919c3b",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-13",
+        "slutdatum": "2027-03-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Förnya förarbevis",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-028427e2d58d5610",
+    "variant_ids": [
+      "v_5b0817ff42cf49d5b93e2ce59b022c47"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-29",
+        "slutdatum": "2027-01-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Sollentuna",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-036694c0ef6d5c0a",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-02",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-053624d7d886a484",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-02-09",
+        "slutdatum": "2027-02-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-06-28",
+        "slutdatum": "2027-07-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GC2",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-08",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-06abe2fbe7a0aec4",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-23",
+        "slutdatum": "2027-01-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-06cc2f13e7121ba9",
+    "variant_ids": [
+      "v_d6e334245efa469ebc081d606fcd4d1f"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "dagar": 2,
+        "startdatum": "2027-09-23",
+        "slutdatum": "2027-09-24",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Uppföljning",
+        "form": "plats",
+        "dagar": 2,
+        "startdatum": "2027-12-15",
+        "slutdatum": "2027-12-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "malgrupp": "Chef",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-28",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0830b278465538ad",
+    "variant_ids": [
+      "v_d09ecdb2982748e7b194676ff88334ce"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-25",
+        "slutdatum": "2027-01-25",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Sollentuna",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0b0bbb467e9adbd4",
+    "variant_ids": [
+      "v_1474f10da11c499caf104fa9977b7221"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "okänd",
+        "period": "2027"
+      }
+    ],
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-31",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0b6f54797229933f",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-31",
+        "slutdatum": "2027-06-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Sjukvårdsledning Hemvärnsbataljon",
+    "ort": "Eksjö",
+    "ansvarig_enhet": "MR S J4 Med",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0bd20b8cf5d08fde",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-22",
+        "slutdatum": "2027-12-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "HALMSTAD",
+    "ansvarig_enhet": "HAG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-30",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0c3220cfea600a6f",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-07-03",
+        "slutdatum": "2027-07-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0d1e49623115167a",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-16",
+        "slutdatum": "2027-09-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "FK MRPAS",
+    "ort": "Härnösand",
+    "ansvarig_enhet": "VNG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-16",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0d720524be6d1257",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-10-10",
+        "slutdatum": "2027-10-22",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-11-20",
+        "slutdatum": "2027-11-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Bandvagn 206/208 barmark och Tung släpkärra barmark",
+    "ort": "RINKABY",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0dca1977dc81e57e",
+    "variant_ids": [
+      "v_b484b6b002d444deace61a2369b027dd"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "dagar": 3,
+        "startdatum": "2027-02-08",
+        "slutdatum": "2027-02-10",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Uppföljning",
+        "form": "plats",
+        "dagar": 1,
+        "startdatum": "2027-05-10",
+        "slutdatum": "2027-05-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Utvecklande ledarskap (UL)",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-0dfc44d1bfa2a75f",
+    "variant_ids": [
+      "v_3b3292e9ae73457c8a94c00ed0ed6aea"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-10",
+        "slutdatum": "2027-05-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-26",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-106c0729143682d6",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-13",
+        "slutdatum": "2027-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-120e5e4d315fa2e2",
+    "variant_ids": [
+      "v_ee05db60bdfe403a85aeb5fb3c7341b1"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-27",
+        "slutdatum": "2027-01-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Revingehed/\nRinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-14e3cf6123f1ae74",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-17",
+        "slutdatum": "2027-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt grund",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-17c39d110ca1330b",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-27",
+        "slutdatum": "2027-01-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-1bdd0f410c17ad5f",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-08",
+        "slutdatum": "2027-03-12",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "MTR-B",
+    "ort": "KALLINGE",
+    "ansvarig_enhet": "MR S J4 Med",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-1e57dbc932f1c0f9",
+    "variant_ids": [
+      "v_c987d3f25609480285d9b3982df67f14"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-15",
+        "slutdatum": "2027-11-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs P-skott m/86",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-1e846b66e50f6c86",
+    "variant_ids": [
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "benamning": "Del1",
+        "form": "plats",
+        "startdatum": "2027-08-31",
+        "slutdatum": "2027-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del2",
+        "form": "plats",
+        "startdatum": "2027-10-11",
+        "slutdatum": "2027-10-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK 2",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-06",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-1f2763ea2b47ba20",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2",
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-11",
+        "slutdatum": "2027-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gruppchefskurs 1-2",
+    "ort": "Strängnäs",
+    "ansvarig_enhet": "SLG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-20b09c8fed33c4b7",
+    "variant_ids": [
+      "v_be874dcdc7ce4c72a9f96a18502e0160"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-11",
+        "slutdatum": "2027-10-22",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Plutonchefskurs 1-2",
+    "ort": "Gävle",
+    "ansvarig_enhet": "GBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-25428960e2dd6f06",
+    "variant_ids": [
+      "v_419ebbed6c08472d97b097c3cf397480"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-28",
+        "slutdatum": "2027-05-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Övad trupp FUSA",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-2692e89655037d32",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-26",
+        "slutdatum": "2027-04-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-26e4bcccb82f95a3",
+    "variant_ids": [
+      "v_1a0796deaf4f418bb9a67ed031cac4d7"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-08",
+        "slutdatum": "2027-11-12",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-20",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-2918c762c783da7d",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-30",
+        "slutdatum": "2027-11-12",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs 1-2",
+    "ort": "Väddö",
+    "ansvarig_enhet": "MR M",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-13",
+    "registreringskoder": {
+      "v_3451f003ee804237ae8ec2a3b3e5ca41": "ÄMPGK726V110",
+      "v_624b005990bf4e23a6314113d64fb874": "ÄMPFK726V111"
+    }
+  },
+  {
+    "id": "SES-2027-29aca47dcd2d5d34",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-10",
+        "slutdatum": "2027-04-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "HGR formellt kast spränghgr56D",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-2d415debeaef4a4b",
+    "variant_ids": [
+      "v_34f52163d93a4dbdb74dfa425b8090e8"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-02",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Kosta",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-2f216991711a2545",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-20",
+        "slutdatum": "2027-02-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-2f7854ea39f25fe3",
+    "variant_ids": [
+      "v_6be013a68a1243f9ac1a4e4c9713acbf"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-04-02",
+        "slutdatum": "2027-04-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-04-26",
+        "slutdatum": "2027-05-02",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Släpkärra p tung",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-307d1e7d32ad2eac",
+    "variant_ids": [],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-15",
+        "slutdatum": "2028-04-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Hv Musik HDU Högre dirigentutbildning",
+    "ort": "Varierande",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-31",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-312c4f57ef37a7a8",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-11",
+        "slutdatum": "2027-11-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-368103747ab0d7ae",
+    "variant_ids": [
+      "v_0724bd2ba283409e9945ab593ebe2344"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-27",
+        "slutdatum": "2027-10-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK Skyddsvakt",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-17",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-3686d6d9da165ee7",
+    "variant_ids": [
+      "v_07516c6c222449458ce1b81414671c97"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-05",
+        "slutdatum": "2027-09-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-372c3d1ee297ebec",
+    "variant_ids": [
+      "v_9c4f2a949b9147efa7f2189ba976c99a"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-12-06",
+        "slutdatum": "2027-12-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Kvartermästare 2",
+    "malgrupp": "Kompani",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-24",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-382b445d6cdf3425",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-13",
+        "slutdatum": "2027-11-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Tgb 30/40 förarbevis barmark",
+    "ort": "RINKABY",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-39fef95ff024c153",
+    "variant_ids": [
+      "v_5b0817ff42cf49d5b93e2ce59b022c47"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-25",
+        "slutdatum": "2027-01-25",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Sollentuna",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-3ac80c29990846e1",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-13",
+        "slutdatum": "2027-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-3bdbc0cdb9158c66",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-10",
+        "slutdatum": "2027-03-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt grund",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-3c58c44f41142a2f",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-08",
+        "slutdatum": "2027-09-12",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt grund",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-3cc9b36a2b16fe5b",
+    "variant_ids": [
+      "v_7937f733adf440dd98fa9802a9405211"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-06",
+        "slutdatum": "2027-04-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-419285baf38a97aa",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-08",
+        "slutdatum": "2027-02-18",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "VILLINGSBERG",
+    "ansvarig_enhet": "ÖVG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-419ab1d7fa907037",
+    "variant_ids": [
+      "v_fe3e702d91eb40f895c0744c46c9c444"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-01",
+        "slutdatum": "2027-03-05",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Utveckling grupp ledare (UGL)",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-43ef00937bdc82ac",
+    "variant_ids": [
+      "v_e00f6a9fae9b4a79a9d9692c7f0a3e0a"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "okänd",
+        "period": "2027"
+      }
+    ],
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-31",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-45b302662b3f8b86",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-07",
+        "slutdatum": "2027-09-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Spräng brukare + fl",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-4c3495115d8409f2",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-22",
+        "slutdatum": "2027-05-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-04-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-4c536dbece0e7470",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-12-11",
+        "slutdatum": "2027-12-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-11-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-4c97c47f6ef7fe49",
+    "variant_ids": [
+      "v_5ca70beaec144fdbb8836468a21847ff"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-13",
+        "slutdatum": "2027-11-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-4dca87474f33ada6",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-11",
+        "slutdatum": "2027-09-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "KU P-skott",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-4e1e6552d303238f",
+    "variant_ids": [
+      "v_5b0817ff42cf49d5b93e2ce59b022c47"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-27",
+        "slutdatum": "2027-01-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Sollentuna",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-50464d90b5e9f04b",
+    "variant_ids": [
+      "v_07516c6c222449458ce1b81414671c97"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-14",
+        "slutdatum": "2027-11-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-50ad715a30019ec7",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-05",
+        "slutdatum": "2027-02-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK MONO-T/IRV",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-08",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-50ce6d087e889cb5",
+    "variant_ids": [
+      "v_b484b6b002d444deace61a2369b027dd"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "dagar": 3,
+        "startdatum": "2027-09-20",
+        "slutdatum": "2027-09-22",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Uppföljning",
+        "form": "plats",
+        "dagar": 1,
+        "startdatum": "2027-12-13",
+        "slutdatum": "2027-12-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Utvecklande ledarskap (UL)",
+    "malgrupp": "Chef",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-28",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-51ac9cfe73476bed",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-22",
+        "slutdatum": "2027-05-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-04-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-52c1c51ec6a0f463",
+    "variant_ids": [
+      "v_6967b526895e419aab52f8bbd375d01c"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-22",
+        "slutdatum": "2027-12-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "malgrupp": "Chef/Kompani",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-561eeba0dd78276b",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "FvRF",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-07",
+        "slutdatum": "2027-05-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs del 1 + 2",
+    "ort": "SKÖNSTAVIK",
+    "ansvarig_enhet": "BLG",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-57bbb148a5e01e35",
+    "variant_ids": [
+      "v_fe3e702d91eb40f895c0744c46c9c444"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-22",
+        "slutdatum": "2027-11-26",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Utveckling grupp ledare (UGL)",
+    "malgrupp": "Chef",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-580621479498848d",
+    "variant_ids": [
+      "v_be874dcdc7ce4c72a9f96a18502e0160"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-17",
+        "slutdatum": "2027-11-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "PC1 + PC2",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-5999cdaa354b231d",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-23",
+        "slutdatum": "2027-01-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-5c364f4f7da6b21a",
+    "variant_ids": [
+      "v_5ca70beaec144fdbb8836468a21847ff"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-13",
+        "slutdatum": "2027-03-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-5ca031fbfd7d40dc",
+    "variant_ids": [
+      "v_07516c6c222449458ce1b81414671c97"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-04",
+        "slutdatum": "2027-04-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-5ff3489c3b5f7ac1",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-03",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs FIK MRPAS",
+    "ort": "KVARN",
+    "ansvarig_enhet": "MRV J7",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-20",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-61adbd35a1d13cdd",
+    "variant_ids": [
+      "v_d40fbca58e7f431996450fe2df47e10d"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-15",
+        "slutdatum": "2027-11-22",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gkölak",
+    "ort": "Kiruna alt Grubbnäsudden",
+    "ansvarig_enhet": "LJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-639e2428197c5f65",
+    "variant_ids": [
+      "v_3522434e866344d3a5ebbe176b0d980b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-03",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-64a0581820b9e9d0",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-27",
+        "slutdatum": "2027-05-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-04-02",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-682b10750bf1cb98",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-13",
+        "slutdatum": "2027-11-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Förnya förarbevis",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-6b2b6fcdd2df97a9",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-11",
+        "slutdatum": "2027-09-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "HGR formellt kast spränghgr56D",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-6dbfb6a6e71c9543",
+    "variant_ids": [
+      "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-02",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-6f7bdf0cebd90d5b",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-18",
+        "slutdatum": "2027-09-26",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-70a6fc5bd3ec14cf",
+    "variant_ids": [
+      "v_edb717aaa50d43d3bbd3b7ac27375b40"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "period": "2026-09"
+      }
+    ],
+    "ort": "Varierande",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-753dd48052cfd975",
+    "variant_ids": [
+      "v_0cf430af9ea24e5782eb680bfd4ac9ad"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-06-06",
+        "slutdatum": "2027-06-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Danmark",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-04-02",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-758a9c2c2fdd228c",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "benamning": "Del1",
+        "form": "plats",
+        "startdatum": "2027-08-31",
+        "slutdatum": "2027-08-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del2",
+        "form": "plats",
+        "startdatum": "2027-10-11",
+        "slutdatum": "2027-10-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK 1",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-06",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-7823058b998f97c9",
+    "variant_ids": [
+      "v_7883217f55cd4b59963535cb40b2cb61"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-12",
+        "slutdatum": "2027-04-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKREDSVIK",
+    "ansvarig_enhet": "BDG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-78c38813a290dc2a",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-06",
+        "slutdatum": "2027-09-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-7974612342033fb8",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-05",
+        "slutdatum": "2027-04-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-7aa7362dbb5b7f49",
+    "variant_ids": [
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-15",
+        "slutdatum": "2027-11-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK 2",
+    "ort": "Umeå",
+    "ansvarig_enhet": "VBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-08",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-7bd159ddc5ea3bf7",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-06-28",
+        "slutdatum": "2027-07-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-07-19",
+        "slutdatum": "2027-07-25",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      }
+    ],
+    "kursbenamning": "GK Bandvagn 206/208 barmark och Tung släpkärra barmark",
+    "ort": "RAVLUNDA",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-7c6101a0bb50a88e",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-07",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt grund",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-802796530090f5de",
+    "variant_ids": [
+      "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-13",
+        "slutdatum": "2027-09-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "PC2",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8052fc50ed2c6020",
+    "variant_ids": [
+      "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-01",
+        "slutdatum": "2027-11-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKREDSVIK",
+    "ansvarig_enhet": "BDG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-82be385af99a7d0d",
+    "variant_ids": [
+      "v_69f00d6854f04a1ab6133fd06d286490"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-12-06",
+        "slutdatum": "2027-12-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "malgrupp": "Bataljon",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-24",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-83bcc5e70b7c6820",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-24",
+        "slutdatum": "2027-04-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Pb/Llb",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-83bdf25b57c079a1",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-06-02",
+        "slutdatum": "2027-06-06",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "KVARN",
+    "ansvarig_enhet": "MRV J7",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-02",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-83d2252e9cae7ce9",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-09",
+        "slutdatum": "2027-09-12",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-20",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-84f6d1363d6d9924",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-11",
+        "slutdatum": "2027-11-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "FLI MRPAS",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-85d4376eaa781466",
+    "variant_ids": [
+      "v_5ff40baafc174e1eb0fbd67f301d4a8a"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "okänd",
+        "startdatum": "2027-08-02",
+        "slutdatum": "2027-08-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-870846d223745f29",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-29",
+        "slutdatum": "2027-12-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Härnösand",
+    "ansvarig_enhet": "VNG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-88b9f51308bf57f5",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-06-14",
+        "slutdatum": "2027-06-18",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Sjukvårdsledning Hemvärnsbataljon",
+    "ort": "Eksjö",
+    "ansvarig_enhet": "MR S J4 Med",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8a25bb7afec69c08",
+    "variant_ids": [
+      "v_d4f3b0a06e1a44eda3d2265c29a75ab9"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-12",
+        "slutdatum": "2027-10-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Nässjö & Halmstad",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2026-03-31",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8a7a17585d4057b4",
+    "variant_ids": [
+      "v_419ebbed6c08472d97b097c3cf397480"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-26",
+        "slutdatum": "2027-05-02",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs FUSA",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8bfa5e65331b67d1",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-23",
+        "slutdatum": "2027-10-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8c26b758faded7cc",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-13",
+        "slutdatum": "2027-03-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8cb0c82785cce521",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2",
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-11",
+        "slutdatum": "2027-03-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gruppchefskurs 1-2",
+    "ort": "Strängnäs",
+    "ansvarig_enhet": "SLG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8d6aaa8ab83108ee",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-01",
+        "slutdatum": "2027-03-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Härnösand",
+    "ansvarig_enhet": "VNG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8df968eb7699085e",
+    "variant_ids": [
+      "v_295f37dfd3c04ed69989c6ab005c884f"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-19",
+        "slutdatum": "2027-03-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK GRG",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8e54d071ca7ba0c3",
+    "variant_ids": [
+      "v_a5e8b40542834dbbb1d10077144b046e"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-03",
+        "slutdatum": "2027-03-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs TMM",
+    "ort": "SKÖVDE",
+    "ansvarig_enhet": "SKG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-16",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8f614da865203a5c",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-18",
+        "slutdatum": "2027-09-26",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-8fae0f956e86377f",
+    "variant_ids": [
+      "v_f8bca58ce3234ff4ac74eddb5da0e506"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-19",
+        "slutdatum": "2027-03-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK KSP",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9058d114fa13fdea",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-17",
+        "slutdatum": "2027-04-25",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9059fb0fbd0dc98f",
+    "variant_ids": [
+      "v_931e292171e945079d6d1296a64409a8"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-20",
+        "slutdatum": "2027-10-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Sensortaktik HV",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-20",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-90dff3188d20f070",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-11",
+        "slutdatum": "2027-02-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-915d4e91bc2c0ef9",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-26",
+        "slutdatum": "2027-04-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs ATAK",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9468db9bb611f150",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-12-11",
+        "slutdatum": "2027-12-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-11-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-97fbe2202f23cac9",
+    "variant_ids": [
+      "v_78c1b742152e4025b886235d85ffdfae"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "benamning": "Del 1 · HvSS",
+        "form": "plats",
+        "dagar": 4,
+        "startdatum": "2027-04-09",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2 · HvSS",
+        "form": "plats",
+        "dagar": 3,
+        "startdatum": "2027-05-21",
+        "slutdatum": "2027-05-23",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Distansstudier",
+        "form": "distans",
+        "dagar": 8
+      }
+    ],
+    "kursbenamning": "GK underrättelsetjänst Hv",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9863837a38b0ea98",
+    "variant_ids": [
+      "v_1a0796deaf4f418bb9a67ed031cac4d7"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-01",
+        "slutdatum": "2027-02-05",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9a2d765e609408c3",
+    "variant_ids": [
+      "v_5b0817ff42cf49d5b93e2ce59b022c47"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-28",
+        "slutdatum": "2027-01-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Sollentuna",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9acb2f0f11d9b7d3",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-13",
+        "slutdatum": "2027-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Personbil 8 barmark",
+    "ort": "KVARN",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9b52156faa6953bf",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-13",
+        "slutdatum": "2027-03-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Pb/Llb",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9d9a24a46d70adbe",
+    "variant_ids": [
+      "v_d6e334245efa469ebc081d606fcd4d1f"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "dagar": 2,
+        "startdatum": "2027-02-11",
+        "slutdatum": "2027-02-12",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Uppföljning",
+        "form": "plats",
+        "dagar": 2,
+        "startdatum": "2027-05-12",
+        "slutdatum": "2027-05-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-27",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-9f313c310f83fc3f",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-06",
+        "slutdatum": "2027-04-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Spräng brukare + fl",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-a09fd2d4be3fe558",
+    "variant_ids": [
+      "v_69f00d6854f04a1ab6133fd06d286490"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-19",
+        "slutdatum": "2027-04-23",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "malgrupp": "Bataljon",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-06",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-a390d0987554d1d2",
+    "variant_ids": [
+      "v_c61f46724d8a4db7aceb74058e73c5bd"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-09",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-a4e7f65b740d1940",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-06-10",
+        "slutdatum": "2027-06-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "FFU N8",
+    "ort": "Härnösand",
+    "ansvarig_enhet": "VNG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-a8181e1fdb6a4382",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-11",
+        "slutdatum": "2027-09-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs FIK MRPAS",
+    "ort": "KVARN",
+    "ansvarig_enhet": "MRV J7",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-a89eeede0d9dfe39",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-03",
+        "slutdatum": "2027-09-12",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Tung personbil del 1-4 (Pb8)",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-abb0d47221b24ba3",
+    "variant_ids": [
+      "v_5aedca505c76496b8d3814711f5c53d7"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-15",
+        "slutdatum": "2027-11-18",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-ae7840a275bcd539",
+    "variant_ids": [
+      "v_d40fbca58e7f431996450fe2df47e10d"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-01",
+        "slutdatum": "2027-03-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Gkölak",
+    "ort": "HALMSTAD",
+    "ansvarig_enhet": "HAG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-af97c073152898c5",
+    "variant_ids": [
+      "v_07516c6c222449458ce1b81414671c97"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-25",
+        "slutdatum": "2027-04-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-afb493fcea1e25b7",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-20",
+        "slutdatum": "2027-02-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b02f48048d9a6793",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-07-03",
+        "slutdatum": "2027-07-16",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs 1-2",
+    "ort": "Väddö",
+    "ansvarig_enhet": "MR M",
+    "installd": false,
+    "sista_ansokningsdag": "2027-04-16",
+    "registreringskoder": {
+      "v_3451f003ee804237ae8ec2a3b3e5ca41": "ÄMPGK726V110",
+      "v_624b005990bf4e23a6314113d64fb874": "ÄMPFK726V111"
+    }
+  },
+  {
+    "id": "SES-2027-b0c68498785b3e17",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-04-01",
+        "slutdatum": "2027-04-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-04-23",
+        "slutdatum": "2027-04-25"
+      }
+    ],
+    "kursbenamning": "Anpassad tung personbil (Pb8)",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b146962ca823886c",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-06",
+        "slutdatum": "2027-04-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "VILLINGSBERG",
+    "ansvarig_enhet": "MRV J7",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-23",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b23783ab11663dd1",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-08-15",
+        "slutdatum": "2027-08-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK TLB/Buss förarbevis barmark",
+    "ort": "ROSENHOLM",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b433c157530a462a",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-01",
+        "slutdatum": "2027-05-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "KU GRG18",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b4491c3d81e8e09c",
+    "variant_ids": [
+      "v_931e292171e945079d6d1296a64409a8"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-25",
+        "slutdatum": "2027-10-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Stridsteknik sensorer",
+    "ort": "LANDVETTER och SKILLINGARYD",
+    "ansvarig_enhet": "EBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b52e021f2d8d7e2a",
+    "variant_ids": [
+      "v_824e5ecfe44d424e9800e6b94e59232e"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-08",
+        "slutdatum": "2027-03-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Bataljonchefskurs 2",
+    "malgrupp": "Chef/Bataljon",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-27",
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b845412060269584",
+    "variant_ids": [
+      "v_18ed9ef1319449edb15f8e274f60d19a"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-28",
+        "slutdatum": "2027-05-02",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Skyddsvakt grund",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-b84ce2be8720d4d0",
+    "variant_ids": [
+      "v_2bbee08b081c4cdeb8a1008b80eb1c27"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-23",
+        "slutdatum": "2027-02-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "LANDVETTER",
+    "ansvarig_enhet": "EBG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-babaf2fff736ebd4",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-01",
+        "slutdatum": "2027-05-01",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "HGR formellt kast spränghgr56D",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-bac039b90e1a254a",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "period": "2027"
+      }
+    ],
+    "kursbenamning": "GK Personbil 8/ Minibuss med tslpkP barmarkbarmark",
+    "ort": "RINKABY",
+    "installd": false,
+    "ansokan": "external_website",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-be7fb99e0b6d437d",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-14",
+        "slutdatum": "2027-09-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "KVARN",
+    "ansvarig_enhet": "MRV J7",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-14",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-be82641475d3cf97",
+    "variant_ids": [
+      "v_a5e8b40542834dbbb1d10077144b046e"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-11-15",
+        "slutdatum": "2027-11-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "period": "2027"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs Marksensorer",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-c06cad72b7630350",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-17",
+        "slutdatum": "2027-11-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK MRPAS",
+    "ort": "KVARN",
+    "ansvarig_enhet": "MRV J7",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-16",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-c0e534b07fc62ede",
+    "variant_ids": [
+      "v_2a7d93b755bb41b0b8b3af9b25ffa282"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-07-30",
+        "slutdatum": "2027-08-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKÖVDE",
+    "ansvarig_enhet": "SKG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-21",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-c287d4098572263a",
+    "variant_ids": [
+      "v_22f061a6e04344508e315cc05d56b35d"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "dagar": 3,
+        "startdatum": "2027-09-24",
+        "slutdatum": "2027-09-26",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Uppföljning",
+        "form": "plats",
+        "dagar": 1,
+        "period": "2027"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-28",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-c727eecb553e05c2",
+    "variant_ids": [
+      "v_3451f003ee804237ae8ec2a3b3e5ca41",
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-06",
+        "slutdatum": "2027-03-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs 1-2",
+    "ort": "Väddö",
+    "ansvarig_enhet": "MR M",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-15",
+    "registreringskoder": {
+      "v_3451f003ee804237ae8ec2a3b3e5ca41": "ÄMPGK726V110",
+      "v_624b005990bf4e23a6314113d64fb874": "ÄMPFK726V111"
+    }
+  },
+  {
+    "id": "SES-2027-c76217307e531cbb",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-24",
+        "slutdatum": "2027-04-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Förnya förarbevis",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-c791d1fb6cb428b5",
+    "variant_ids": [
+      "v_ce6f16712f7543d7b8d97668206ccf92"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-13",
+        "slutdatum": "2027-09-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-28",
+    "registreringskoder": {
+      "v_ce6f16712f7543d7b8d97668206ccf92": "HVT422FKB03"
+    }
+  },
+  {
+    "id": "SES-2027-c8d85ee830c84b89",
+    "variant_ids": [
+      "v_931e292171e945079d6d1296a64409a8"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-19",
+        "slutdatum": "2027-05-26",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-06",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-c99d40d143789749",
+    "variant_ids": [
+      "v_d0c9b7f5adf64b7693e3a8aed017f422"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-08",
+        "slutdatum": "2027-03-17",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "ansokan": "passed",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-cc0e8e8b023f7c23",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-25",
+        "slutdatum": "2027-01-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Stridsteknik sensorer",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-cc803026e5619eb2",
+    "variant_ids": [
+      "v_2a7d93b755bb41b0b8b3af9b25ffa282"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-22",
+        "slutdatum": "2027-10-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Gävle",
+    "ansvarig_enhet": "GBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-cfcb8402fe56013d",
+    "variant_ids": [
+      "v_931e292171e945079d6d1296a64409a8"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-14",
+        "slutdatum": "2027-04-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-d1341da295ee959d",
+    "variant_ids": [
+      "v_c61f46724d8a4db7aceb74058e73c5bd"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-10",
+        "slutdatum": "2027-09-12",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-d2a7425e209941f6",
+    "variant_ids": [
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-02-17",
+        "slutdatum": "2027-02-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-03-17",
+        "slutdatum": "2027-03-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK 2",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-08",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-d63588b24294335f",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-13",
+        "slutdatum": "2027-03-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-da666d6e9abd8d1d",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-05",
+        "slutdatum": "2027-03-07",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Eldobservatörsutbildning 1",
+    "ort": "Revingehed",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-18",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-da86493f1e0790a3",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-06-01",
+        "slutdatum": "2027-06-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "MTR-B",
+    "malgrupp": "Legitimerad personal",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-04-16",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-dc6f3b3151a25147",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-06",
+        "slutdatum": "2027-09-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Handmotorsåg del 1+2",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-dc9527aade29b01d",
+    "variant_ids": [
+      "v_22f061a6e04344508e315cc05d56b35d"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "dagar": 3,
+        "startdatum": "2027-06-28",
+        "slutdatum": "2027-06-30",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Uppföljning",
+        "form": "plats",
+        "dagar": 1,
+        "startdatum": "2027-12-02",
+        "slutdatum": "2027-12-03",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-04-16",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-dd8e72c546634710",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-11",
+        "slutdatum": "2027-09-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "KU GRG18",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-25",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e08202818a01ee0e",
+    "variant_ids": [
+      "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-29",
+        "slutdatum": "2027-12-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Härnösand",
+    "ansvarig_enhet": "VNG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e0c34c21b405822e",
+    "variant_ids": [
+      "v_d40fbca58e7f431996450fe2df47e10d"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-15",
+        "slutdatum": "2027-03-21",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK ÖLAK",
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-08",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e1525a94421896dc",
+    "variant_ids": [
+      "v_624b005990bf4e23a6314113d64fb874"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-15",
+        "slutdatum": "2027-11-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "IK 2",
+    "ort": "Kiruna alt Grubbnäsudden",
+    "ansvarig_enhet": "LJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-10-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e2773ef6b8249946",
+    "variant_ids": [
+      "v_1a0796deaf4f418bb9a67ed031cac4d7"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-15",
+        "slutdatum": "2027-03-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKÖVDE",
+    "ansvarig_enhet": "SKG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-02-07",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e2d6f412ba42245f",
+    "variant_ids": [
+      "v_48beadfe7f3045218ac5980b34b5fbc6"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-01",
+        "slutdatum": "2027-11-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "malgrupp": "Chef/Bataljon",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-20",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e38574ad3ebbb6fa",
+    "variant_ids": [
+      "v_8f6c4d49ab5c4825974834fd78a0859d"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1",
+        "form": "plats",
+        "startdatum": "2027-03-12",
+        "slutdatum": "2027-03-14",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 2",
+        "form": "plats",
+        "startdatum": "2027-04-26",
+        "slutdatum": "2027-05-02",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "kursbenamning": "Skarpskytt PSG 90 HV",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-10",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e50f42842801ab25",
+    "variant_ids": [
+      "v_d4aa313fe0a84e42961c82cda88d135d"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-05-31",
+        "slutdatum": "2027-06-09",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-19",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e65cf1f0ed96b2d7",
+    "variant_ids": [
+      "v_a5e8b40542834dbbb1d10077144b046e"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-24",
+        "slutdatum": "2027-04-25",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "NBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-19",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e6ca2c255c09ac43",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-07-03",
+        "slutdatum": "2027-07-11",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e7337a46001c7eef",
+    "variant_ids": [
+      "v_5b0817ff42cf49d5b93e2ce59b022c47"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-01-26",
+        "slutdatum": "2027-01-26",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Sollentuna",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-01",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e829d6de9f2bac94",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-23",
+        "slutdatum": "2027-10-31",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e907b116e9a24ac4",
+    "variant_ids": [
+      "v_be874dcdc7ce4c72a9f96a18502e0160"
+    ],
+    "region": "MR M",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-08",
+        "slutdatum": "2027-03-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Plutonchefskurs 1-2",
+    "ort": "Gävle",
+    "ansvarig_enhet": "GBG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-e95b49ddd218ff13",
+    "variant_ids": [
+      "v_7c57a909d07f45be95c9d21d17b0ce53"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "period": "2028-01"
+      }
+    ],
+    "ort": "Lunnevad",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-31",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-ea7ad8bb23de87c0",
+    "variant_ids": [
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-02-22",
+        "slutdatum": "2027-03-03",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "LANDVETTER",
+    "ansvarig_enhet": "EBG",
+    "installd": false,
+    "sista_ansokningsdag": "2026-11-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-eb3d7af516e69c49",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-19",
+        "slutdatum": "2027-11-19",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "HGR formellt kast spränghgr56D",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-04",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f240b9563c02d7cc",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-13",
+        "slutdatum": "2027-03-13",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Eldobservatörsutbildning 2",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2026-12-18",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f28d0f18ec9f28f6",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-29",
+        "slutdatum": "2027-12-08",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Härnösand",
+    "ansvarig_enhet": "VNG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-29",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f28e2418fa50457a",
+    "variant_ids": [],
+    "region": "MR S",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-04-10",
+        "slutdatum": "2027-04-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "KU P-skott",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f3ea9905ca7a057d",
+    "variant_ids": [
+      "v_ebf2b5a614df48f9b344d3a46f863acf"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-08-21",
+        "slutdatum": "2027-08-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-07-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f4e7a99903e4671f",
+    "variant_ids": [
+      "v_d27542e4ace24d1596a50519cb6cc27f"
+    ],
+    "region": "HvSS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-06",
+        "slutdatum": "2027-09-10",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Bataljonchefskurs 3",
+    "malgrupp": "Chef/Bataljon",
+    "ort": "Vällinge",
+    "ansvarig_enhet": "HvSS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-05-28",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f5ec52d6668a3a86",
+    "variant_ids": [
+      "v_6c65b75889324a05984b9010d443b1e3"
+    ],
+    "region": "RHS",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-08-21",
+        "slutdatum": "2027-08-29",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "Boden",
+    "ansvarig_enhet": "RHS",
+    "installd": false,
+    "sista_ansokningsdag": "2027-07-15",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f64a419ffa91a6bc",
+    "variant_ids": [],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-20",
+        "slutdatum": "2027-10-24",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GK Stab/LSS Mark",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-08-20",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f85ea30d29298ca1",
+    "variant_ids": [
+      "v_97bb8c565e4741218f74a54c69b0356b"
+    ],
+    "region": "MR S",
+    "delar": [
+      {
+        "benamning": "Del 1+2",
+        "form": "plats",
+        "startdatum": "2027-03-31",
+        "slutdatum": "2027-04-04",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      },
+      {
+        "benamning": "Del 3+4",
+        "form": "plats",
+        "startdatum": "2027-04-21",
+        "slutdatum": "2027-04-25",
+        "startdatum_kalla": "granskad",
+        "slutdatum_kalla": "granskad"
+      },
+      {
+        "benamning": "Del 4",
+        "form": "plats",
+        "period": "2027"
+      }
+    ],
+    "kursbenamning": "Tung personbil (Pb8)",
+    "ort": "Rinkaby",
+    "ansvarig_enhet": "SSK",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-22",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-f86626e3c0c76bce",
+    "variant_ids": [
+      "v_b242557c2bb24faa9edd8fad464c9623"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-08-23",
+        "slutdatum": "2027-08-27",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "SKILLINGARYD",
+    "ansvarig_enhet": "SKG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-06-13",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-fa9238f3901aaa56",
+    "variant_ids": [
+      "v_9322e4286f884c2caf8e2d35b6972ed2",
+      "v_93d52ebd240e4fbc9a53aebf00bdb858"
+    ],
+    "region": "MR N",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-11-19",
+        "slutdatum": "2027-11-28",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "GC1 + GC2",
+    "ort": "Östersund",
+    "ansvarig_enhet": "FJG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-09-12",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-fd1d7ebbaa495e24",
+    "variant_ids": [
+      "v_e91805a7b59d46b7a75cce6cfbfb7d73"
+    ],
+    "region": "Hemvärnsmusik",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-09-06",
+        "slutdatum": "2028-04-23",
+        "startdatum_kalla": "vecka",
+        "slutdatum_kalla": "vecka"
+      }
+    ],
+    "ort": "Malmö",
+    "ansvarig_enhet": "Försvarsmusiken",
+    "installd": false,
+    "sista_ansokningsdag": "2027-03-31",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-fd48e6a51fbbcc47",
+    "variant_ids": [
+      "v_0724bd2ba283409e9945ab593ebe2344"
+    ],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-03-01",
+        "slutdatum": "2027-03-05",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "ort": "HALMSTAD",
+    "ansvarig_enhet": "HAG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-01-11",
+    "registreringskoder": {}
+  },
+  {
+    "id": "SES-2027-fdb89686591e245a",
+    "variant_ids": [],
+    "region": "MR V",
+    "delar": [
+      {
+        "form": "plats",
+        "startdatum": "2027-10-25",
+        "slutdatum": "2027-11-05",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
+      }
+    ],
+    "kursbenamning": "Instruktörskurs Motorsåg",
+    "ort": "SKÖVDE/KRÅK",
+    "ansvarig_enhet": "SKG",
+    "installd": false,
+    "sista_ansokningsdag": "2027-07-27",
+    "registreringskoder": {}
+  }
+]

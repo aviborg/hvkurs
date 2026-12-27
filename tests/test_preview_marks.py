@@ -98,6 +98,11 @@ class PreviewMarks(unittest.TestCase):
             try:
                 c.request("GET","/preview/")
                 self.assertIn(b"marks.js",c.getresponse().read())
+                for asset in ASSETS:
+                    c.request("GET","/preview/" + asset)
+                    with c.getresponse() as response:
+                        response.read()
+                        self.assertEqual(response.status,200)
                 c.request("GET","/preview/marks")
                 data = json.loads(c.getresponse().read())
                 payload = dict(action="save",revision=data["revision"],target="sessions:test",field="Datum",comment="Test")

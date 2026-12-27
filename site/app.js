@@ -108,7 +108,7 @@ function sessionCard(session, today, showCourses = true) {
     span = session.startdatum || session.slutdatum ? count + " · " + span : count;
   }
   extras.append(el("p", span), el("p", deadline(session, today), "meta"));
-  window.catalogReview?.attach(extras, "sessions", session.session_id);
+  window.catalogReview?.attach(extras, "sessions", session.session_id, session);
   li.append(heading, extras);
   const detail = el("details");
   detail.append(el("summary", "Visa detaljer"));
@@ -155,7 +155,7 @@ function courseCard(course, today) {
   const summary = scheduled.length ? scheduled.length + " kommande" : "Inga kommande tillfällen";
   const extra = el("div", "", "right");
   extra.append(el("p", summary, "meta"));
-  window.catalogReview?.attach(extra, "courses", course.canonical_kurskod);
+  window.catalogReview?.attach(extra, "courses", course.canonical_kurskod, course);
   li.append(body, extra);
   return li;
 }
@@ -232,7 +232,7 @@ function renderDetail(code) {
   }
   const today = swedishDate();
   card.prepend(el("p", course.canonical_kurskod + " · " + course.kursgrupp, "course-code"));
-  window.catalogReview?.attach(card, "courses", course.canonical_kurskod);
+  window.catalogReview?.attach(card, "courses", course.canonical_kurskod, course);
   if (course.malgrupp) card.append(el("p", "Målgrupp · " + course.malgrupp));
   audienceLinks(card, course);
   const length = [

@@ -12,7 +12,7 @@ from .session_parts import part_bounds
 from .validate import require_valid
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ("index.html", "styles.css", "app.js")
+ASSETS = ("index.html", "styles.css", "app.js", "report.js", "issue.js")
 COURSE_FIELDS = {
     "canonical_kurskod", "alternativa_kurskoder", "kursbenamning", "kursgrupp",
     "har_kursplan", "befattningstaggar", "omfattning", "kursansvarig",

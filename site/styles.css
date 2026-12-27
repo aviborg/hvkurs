@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; line-height: 1.55; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button, select { cursor: pointer; }
 a { color: #15583e; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .14em; }
@@ -50,6 +50,23 @@ h1 { font-size: clamp(2.75rem, 8vw, 5rem); letter-spacing: -.055em; line-height:
   text-decoration: none;
 }
 .repository-link:hover { background: #ffffff14; text-decoration: underline; }
+button.repository-link { background: transparent; line-height: inherit; }
+.report-button { padding: .4rem .8rem; border: 1px solid #aebfb4; border-radius: .45rem; background: var(--white); color: var(--pine); font-size: .9rem; font-weight: 600; }
+.report-button:hover { border-color: var(--pine); background: #eff4ed; }
+.report-button:disabled { opacity: .55; }
+.report-button.primary { background: var(--pine); color: var(--white); }
+.report-mark::before { content: "⚑ " / ""; }
+.report-actions { margin-top: .55rem; text-align: right; }
+.detail-card > .report-actions { margin-top: 1.5rem; }
+.report-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.report-dialog { width: min(35rem, 94vw); max-height: 88vh; overflow: auto; overflow-wrap: anywhere; border: 0; border-radius: .85rem; padding: clamp(1rem, 4vw, 1.6rem); color: var(--ink); }
+.report-dialog::backdrop { background: #10291fb0; }
+.report-dialog h2 { flex: 1; font-size: 1.4rem; line-height: 1.2; }
+.report-dialog > .report-row { margin-bottom: 1rem; }
+.report-dialog label { display: block; margin-top: .85rem; font-weight: 650; }
+.report-dialog select, .report-dialog textarea { display: block; width: 100%; margin-top: .3rem; border: 1px solid #879a8c; border-radius: .35rem; padding: .65rem; font-weight: 400; resize: vertical; }
+.report-dialog form > .meta, .report-check, .report-dialog form > .report-row { margin-top: .8rem; }
+.report-error { color: #963726; font-weight: 600; }
 .tabs { display: flex; gap: .4rem; border-bottom: 1px solid var(--line); margin-top: 1.3rem; }
 .tabs button {
   background: transparent;

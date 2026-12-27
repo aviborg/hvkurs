@@ -1,8 +1,7 @@
 # Hemvärnets kurskatalog
 
 Review Swedish course catalogs one PDF at a time, then publish the accepted
-syllabi and sessions as a static website. Removing a source PDF from `input/`
-does not delete any courses or sessions.
+syllabi and sessions as a static website.
 
 ## Start here
 

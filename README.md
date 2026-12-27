@@ -1,126 +1,316 @@
 # Hemvärnets kurskatalog
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines in Swedish.
+Review Swedish course catalogs one PDF at a time, then publish the accepted
+syllabi and sessions as a static website.
 
-The maintained catalog has two files. [Courses](data/courses.json) stores syllabi
-and their course codes. [Sessions](data/sessions.json) stores scheduled
-occurrences, their course links, and separately dated parts. Keep the two JSON
-files under version control. The original catalogs live in the ignored
-`input/` directory, and can be removed after import without affecting either JSON
-file.
+## Start here
 
-## Setup
-
-Run commands from the repository root. In an activated Python 3.12 environment:
+From the repository root, install the dependencies once in a Python 3.12
+environment. In PowerShell you can create and activate one with these commands.
 
 ```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
 python -m pip install -r scripts/requirements.txt
 ```
 
-PDF extraction uses Docling and the OpenAI API. Set `OPENAI_API_KEY` and, if
-needed, `OPENAI_EXTRACT_MODEL` in the environment or an ignored `.env` file.
-The default model is `gpt-6-luna`, carried over from the previous importer.
-Extraction sends parsed catalog text to the API. Validation, CSV edits and
-pruning work without the original PDFs or credentials.
+Set `OPENAI_API_KEY` in the environment or an ignored `.env` file. To override
+the configured default (`gpt-6-luna`), set `OPENAI_EXTRACT_MODEL`.
 
-## Import PDFs
-
-Preview the import, optionally keeping the full proposal as a local report.
+**For normal PDF imports, run just this command.**
 
 ```powershell
-python -m scripts.import_courses "input/your-catalog.pdf" --report reports/courses.json
-python -m scripts.import_sessions "input/your-catalog.pdf" --report reports/sessions.json
+python -m scripts.review_server
 ```
 
-Each command accepts one or more PDF paths. Add `--apply` to save eligible new
-records. A mixed catalog can be supplied to both commands. Run the syllabus
-import first if the schedule includes new courses. Cached extraction is stored
-under `.cache/catalog/`. Use `--refresh` to extract again.
+The server opens [the local review page](http://127.0.0.1:8765/). Choose
+**Ladda upp PDF**, select one file and review the proposals. Choose **Slutför dokument** before
+uploading the next PDF. Open **Granskad katalog** to preview finished reviews.
+Stop the server with Ctrl+C. Starting it again resumes the workspace.
 
-- **Courses.** The report shows proposed changes with the current and incoming
-  records. For a full replacement, repeat the import with the selected PDF and
-  `--accept-update COURSE_CODE --apply`. This retains the canonical code,
-  approved aliases and source history. For a partial update, edit the
-  existing syllabus in `courses.json` and add the source to
-  `kallor` as appropriate. Record only verified aliases in
-  `alternativa_kurskoder`. The `raw_kurskoder` field preserves historical source
-  values. Set `aktiv` to `false` when you retire a course. Before permanently
-  deleting a course, review its session links and syllabus references.
-- **Sessions.** Review possible matches in the report. If the PDF describes a
-  change to an existing session, edit that session by ID. If it is a separate
-  occurrence, repeat the import with `--accept-new SESSION_ID --apply`, using
-  the candidate ID from the report. A session can be stored with an empty list
-  of linked courses while its source code is being checked. Add or correct the
-  link after reviewing the source, using the course's canonical code.
-- **Past or cancelled sessions.** Set `installd` to `true` for a cancellation.
-  To preview pruning, run
-  `python -m scripts.import_sessions --prune-before 2026-01-01`. Add
-  `--apply` to remove the listed sessions. A session with a missing end date
-  or any undated part is preserved. The cutoff is exclusive.
+**A new checkout starts from both files in `data/`.** The review server
+validates `courses.json` and `sessions.json` together, then loads them into
+local SQLite. They supply the earlier courses, aliases, prerequisites,
+variants and sessions for matching and AI comparison. A new clone has no
+local PDF history, so **Granskade dokument** is empty until you complete a
+local review. Check **Granskad katalog** to see the imported records.
 
-Both importers preserve the existing records when an input PDF is absent.
-Review a proposed change and edit the stored record to retain its identity.
-In the schedule, `ansokningsstatus` records what the source said. Use
-`application_status(session, today)` in `scripts/catalog.py` to get the
-current status when displaying it.
+### Continue on another computer
 
-## Edit sessions in a spreadsheet
+1. On the first computer, finish the review, [export, preview and publish](#audit-and-publish).
+   Commit and push the code and **both** files in `data/` together. Staging
+   under `reports/v2/` alone does not update the files in Git.
+2. Clone or pull that commit on the next computer, install the dependencies
+   and configure the API key locally. Run `python -m scripts.review_server`.
+   Check the preview and upload the next PDF. Earlier PDFs are unnecessary.
+3. Before continuing on the first computer, pull the updated pair and start
+   the server normally. Each checkout keeps its own SQLite database.
+
+The server compares changes on disk with your local work and the last shared
+version. Independent changes merge on startup. If both sides changed the same
+field differently, **Synkronisera katalogen** shows the previous value and
+both alternatives. Select a value for each conflict and choose **Spara lokalt
+och fortsätt**. Removing a published record also requires review. If a
+document is open, finish or close the draft first. A refresh shows pending
+changes if the files changed while the server was running.
+
+Export and publication stop if the on-disk files changed since synchronization.
+The server reads the local checkout. It never fetches new commits from GitHub.
+Resolve Git conflicts and keep the JSON pair consistent before restarting.
+Only published facts travel between machines. Source excerpts, PDFs, drafts,
+review history and private error reports stay local.
+
+### Report or correct an error in the local preview
+
+Select **Markera fel** on a course, its detail page or a session. Choose the
+field, describe the problem and select **Spara markering**. Use
+**Felmarkeringar** in the review header or preview to see all notes, including
+those outside the current filters. You can edit an open note, mark it as
+resolved or reopen it. Resolving a note only changes its status. It does not
+edit the catalog or your import decisions.
+
+Notes stay in SQLite. Public JSON and GitHub Pages omit notes and editing
+controls. Finish the open document review before editing the completed
+catalog. No PDF upload or AI call is needed for a direct correction.
+
+1. Open **Felmarkeringar** and select **Rätta uppgift** on a report. You can
+   also choose **Redigera uppgift** on a course or session without a report.
+2. Check the field and value. If a **Kursgrupp** comment matches a group
+   name, the form suggests it. Choose **Förhandsgranska** to see the old and
+   proposed values, affected codes and number of reports that will close.
+3. Choose **Ändra** to revise the proposal or **Bekräfta och spara** to save
+   a new local SQLite revision. A shared course keeps its separate registration
+   codes. Matching group reports for those codes close together. Reopening
+   a report only changes its status. Use the editor again to change a value.
+
+You can edit course text, groups, duration, dates, session details and
+existing parts. Use **Granska igen** for code, link and structural changes.
+The importer compares new information with earlier corrections and flags
+conflicting groups. Export separately when ready to refresh the staged files.
+
+Course codes beginning with **FMUS** use **Musikutbildningar**. Other course
+names beginning with **IK** use **Instruktörsutbildningar**. These rules take
+precedence over the chapter and also apply to schedule-only courses and older
+records in the preview and site build. For a new course found only in a
+schedule, the importer uses the heading above its table on the same page
+when the accepted rows agree. Missing or conflicting headings give **Övrigt**.
+
+### Where changes go
+
+| Location | Contents | How to update it |
+| --- | --- | --- |
+| `.review/v2/catalog.sqlite3` | Private catalog, drafts, evidence and decisions | Finish a document or save a correction |
+| `.review/v2/pdf/` | Uploaded PDFs | Upload through the review page |
+| `.review/v2/backups/` | Database copies with matching JSON manifests | Created after a completed revision |
+| `reports/v2/` | Staged files and private reports | Run `python -m scripts.v2 export` |
+| [data/courses.json](data/courses.json), [data/sessions.json](data/sessions.json) | Published courses, variants and sessions | Run `python -m scripts.v2 publish` after checking the preview |
+| `_site/` | Generated website | Run `python -m scripts.build_site` |
+
+**Back up the entire ignored `.review/` folder** outside the checkout.
+The database copy alone omits the PDF files. To check a backup, keep its
+matching JSON manifest beside it and run `python -m scripts.v2 verify-backup`
+with the path to the backup SQLite file.
+
+### Start a separate verification run
+
+For a clean verification run **only**, use this command on the first start.
 
 ```powershell
-python -m scripts.sessions_csv export reports/sessions.csv
-python -m scripts.sessions_csv import reports/sessions.csv
-python -m scripts.sessions_csv import reports/sessions.csv --apply
+python -m scripts.review_server --empty
 ```
 
-Export to a fresh filename to keep any previous spreadsheet edits.
+This skips the published baseline and refuses to reset an existing workspace.
+Resume with the normal command, without `--empty`. To preserve an existing run, 
+stop the server and archive the
+whole `.review/` folder outside the active workspace. Keep its caches, PDFs,
+backup manifests and database together. The ignored `.review_old/`,
+`.cache_old/` and `reports_old/` folders are private archives. Leave existing
+archives intact. The importer ignores them.
 
-Import the CSV into Excel as UTF-8 comma-delimited text. Keep the columns typed
-as text, especially IDs, course codes, dates and weeks. Save as a UTF-8 CSV using
-a comma delimiter. Use `YYYY-MM-DD` for dates, `true` or `false` for flags,
-and `|` between multiple course codes. Preserve the `session_id` and
-`revision` columns from the export. An edited row based on stale data is
-rejected so that it cannot overwrite a more recent change. Removing a row from
-the CSV leaves the session in the catalog. For edits to course parts or other
-nested data, edit the session's JSON directly.
+Upload one PDF at a time. Review each
+document before continuing. Compare against the archived run after review
+so previous decisions do not influence the new extraction. Keep the
+published files unchanged until you have verified the new catalog.
+If the run intentionally replaces an existing catalog, its first publication
+requires `python -m scripts.v2 publish --replace` after export and preview.
+This replaces the entire previous pair, even if you reviewed only a few PDFs.
+It cannot bypass a change to the files since synchronization. Use ordinary
+`publish` on subsequent runs and on the second computer.
 
-## Validate and review
+## Review a document
+
+1. **Upload in the order you want changes applied.** The most recently added
+   document takes precedence when comparing values, regardless of filename
+   or publication year. Follow progress on the page. Refreshing reconnects
+   to a running import. Use the PDF pane to check the source page, zoom or
+   choose **Hämta PDF**.
+2. **Review courses first.** The importer compares descriptions with the
+   schedule in the same PDF, then checks earlier reviews. Course decisions
+   refresh suggested links on undecided sessions. Saved and deferred session
+   edits are preserved.
+3. **Choose the values to save.** Red shows earlier text and green shows new
+   text. The editable value under **Sparas vid godkännande** is the result.
+   Use **Använd tidigare**, **Använd senaste**, **Använd förslag** or type
+   a correction. Missing fields retain earlier values. Choose **Ta bort
+   befintligt värde** to clear one explicitly. Lists such as prerequisites
+   and reading material are replaced as a whole.
+4. **Save a decision.** **Godkänn** accepts the displayed result.
+   **Behåll befintlig** keeps the selected syllabus unchanged, including its
+   aliases, and remembers the match. **Avvisa** skips the proposal.
+   **Spara till senare** saves an unfinished decision. Resolve all deferred
+   items before choosing **Slutför dokument**.
+
+Use the filter to focus on **Nya kursplaner**, **Oförändrade kursplaner**,
+**Kompletteringar**, **Motstridiga kursplaner** or **Möjliga kursdubbletter**.
+**Nya kurstillfällen** includes new dates for existing courses.
+**Motsägelser att granska** shows conflicts that need an explicit confirmation.
+Use **AI-bedömning** to retry a comparison or compare another selected record.
+For sessions, filter the existing catalog by course name above the comparison
+list. Searching keeps the current selection. A valid **AI-förslag** is selected
+by default unless you already saved a choice. Check the date, location and
+audience before approving, or choose **Lägg till som nytt kurstillfälle**.
+
+**Osäkra fält** shows flagged proposals. Select a field name to toggle its
+marker. Approving with no markers clears an unchanged extraction comment.
+An edited comment or remaining marker keeps the record flagged. **Nya utan
+markeringar** shows candidates for bulk approval. Bulk approval only applies
+to eligible items in the current search and filter.
+
+### Codes, aliases and prerequisites
+
+- **Kod i källan** preserves the printed session code. Edit **Kopplade
+  kurskoder** to change the link. An approved alias identifies the same
+  syllabus. Check the proposed mapping for each level before saving aliases.
+  When correcting a syllabus code, select **Använd den angivna kurskoden som
+  huvudkod** to make the earlier code an alias.
+- For a **combined course**, enter `MAHGK2011230 | MAHFK2011181` in
+  **Kurskod** or choose **Kombinera källkoder**. Leave **Alternativa koder**
+  empty on a combined syllabus. It remains separate from the individual
+  syllabi. Sessions store the component codes as an array. The website matches
+  a combined syllabus by its full set of codes, in either order.
+- When each code in the same schedule cell identifies a different **target
+  audience**, review one session per audience and date. For example, GK2 DNBI
+  Krigssjukvård has separate codes for **Sjukvårdare** and **Legitimerad
+  sjuksköterska/läkare**. Each proposal keeps the original cell, a single
+  course link and its own **Målgrupp**. Select **Annan målgrupp** to check
+  the other proposal. The public catalog links the two courses when both
+  are available. Keep these codes separate when approving the sessions.
+- An accepted session with a clear name and a single new, recognizable code
+  can create a course with `har_kursplan: false`. Unresolved codes stay in
+  `olosta_kurskoder` and are checked again when later documents are completed.
+- Search prerequisites and follow-on courses by name or code. Type a name
+  for an unlisted course. Use **Ny kravgrupp** and **Kurs i gruppen** to
+  express AND/OR requirements. The importer can reuse unambiguous reviewed
+  links and groupings for equivalent wording. Check changes in conditions or
+  levels. A recognized chapter supplies **Kursgrupp**.
+
+### Sessions with several parts
+
+One registration with several mandatory periods is one session. Check each
+period in **Kursdelar**, including its name, week and dates. Use **+ Lägg till
+kursdel** or **Ta bort kursdel** to change the number of parts. The JSON
+`delar` array keeps the separate periods. The overall dates use the earliest
+start and latest end when all scheduled parts provide the respective date.
+Shared remote study is counted once. A **Distansstudier** part with an
+explicit number of days and no scheduled dates contributes to course duration
+without changing the dates of the meetings.
+
+For a draft with separate rows for the same meetings and remote study, filter
+by **Kursdelar att slå ihop** and choose **Granska som ett kurstillfälle**.
+Check the proposed dates and **Dagar** for each part. **Avbryt** keeps the
+separate decisions. Confirm the dates and choose **Godkänn sammanslagning**
+to replace those decisions in the draft. When a complete set of earlier
+sessions matches, **Slutför dokument** consolidates them under the first
+session ID and retains their source references.
+
+An explicit ESO course date with a usable week can be filled from Monday to
+Sunday. An ESO application deadline is separate. Check warnings about dates,
+weeks, application deadlines and duration. When a likely year correction is
+offered, verify it against the PDF before choosing **Använd**. Changing the
+start date also updates the session year.
+
+### Revisiting a decision
+
+Under **Granskade dokument**, choose **Granska igen** or upload the identical
+PDF. Use **Avvisade** or **Behållna befintliga** to find earlier decisions.
+This restores the saved proposals and decisions against the catalog as it
+stood before that document. It does not rerun extraction. Finishing again
+shows the affected records for confirmation, then replays later decisions and direct corrections in order. A conflict leaves the completed catalog
+unchanged. **Stäng utkast** discards unfinished edits. A PDF with changed
+contents starts a separate review.
+
+### What gets sent to AI
+
+The browser uploads the PDF to the local server. Docling extracts text and
+tables locally. Extraction sends catalog text to the configured OpenAI API.
+Matching and comparison can send selected schedule rows, prior records and
+relevant corrections. AI suggestions never approve records.
+
+The importer caches extractions and comparisons privately under `.review/v2/`.
+A cached extraction may still trigger a comparison request. Set `HVKURS_MAX_CALLS`
+(default 60) and `HVKURS_MAX_TOKENS` (default 180000) to adjust automatic
+request limits. The last response can exceed the token limit. A failed
+comparison leaves a manual review. Retrying an incomplete extraction can
+reuse cached chunks.
+
+## Audit and publish
+
+Check the completed SQLite revision locally. The read-only audit at
+`http://127.0.0.1:8766/` shows findings with source evidence when available.
+Use **Kontrollera först** for priority findings. Stop the audit with Ctrl+C.
 
 ```powershell
-python -m scripts.validate --report reports/catalog-review.json
+python -m scripts.validate --reviewed
+python -m scripts.v2 audit --serve
+```
+
+Stage the two [public JSON arrays](schemas/v2) and build a private preview.
+The export reports differences from the previous staging run and refuses
+to overwrite manual edits to staged files.
+
+```powershell
+python -m scripts.v2 export
+python -m scripts.build_site --data-dir reports/v2 --output reports/v2/site
+python -m http.server 8000 --bind 127.0.0.1 --directory reports/v2/site
+```
+
+Open `http://127.0.0.1:8000/`. When satisfied, stop that server and run the
+following commands to update the two tracked JSON files locally.
+
+```powershell
+python -m scripts.v2 publish
+python -m scripts.validate
+python -m scripts.build_site
+git diff --stat -- data
+```
+
+`publish` checks the staged files, database revision and current `data/`
+files. It saves the previous pair under `reports/v2/before-publish/`.
+It does not commit, push or deploy. Review and commit both JSON files
+together. The Pages workflow builds only from `data/`. The builder can read
+the existing flat JSON export until you replace it with a reviewed V2 pair.
+Private PDFs, SQLite files, caches, reports and API credentials stay local.
+
+### Optional CSV review
+
+```powershell
+python -m scripts.v2 csv-export reports/v2/check.csv
+python -m scripts.v2 csv-preview reports/v2/check.csv
+```
+
+Use a new CSV filename for each export. The semicolon-delimited CSV allows
+changes to `ort`, `ansvarig_enhet`, `sista_ansokningsdag` and `installd`.
+The preview checks the revision and reports proposed changes without
+writing them. Apply confirmed edits through **Redigera uppgift** in the local
+preview. Omitting rows does not remove sessions.
+
+## Maintenance and tests
+
+Use the review server for all PDF imports. To retire a course without
+losing it, set `aktiv` to `false`. Mark a cancelled session with `installd`.
+
+Run the automated tests from the repository root.
+
+```powershell
 python -m unittest discover -s tests -v
 ```
-
-Validation reports structural errors separately from records that need source
-review, including unresolved courses and ambiguous historical codes. Errors
-give a nonzero exit status. Check the report before publishing the catalog.
-PDFs, the local baseline backup, caches and review reports are ignored by Git.
-
-## Website and GitHub Pages
-
-Build and preview the Swedish catalog from the repository root.
-
-```powershell
-python -m scripts.build_site
-python -m http.server 8000 --bind 127.0.0.1 --directory _site
-```
-
-Open [the local catalog](http://127.0.0.1:8000/). Keep the server running in
-that terminal while browsing. Double-clicking `site/index.html` or
-`_site/index.html` opens it as a `file://` URL, where the browser blocks the
-JavaScript module and catalog data request.
-
-The same build works under a
-GitHub Pages project path such as `/hvkurs/`. The site lists active courses
-and opens the session view with upcoming sessions selected. Choose **Alla**
-to see past and cancelled sessions. Courses can be opened and shared by URL.
-
-On GitHub, set **Settings → Pages → Build and deployment → Source** to
-**GitHub Actions**. The [Pages workflow](.github/workflows/pages.yml) validates
-and builds on pull requests, then deploys pushes to `main`. It can also be run
-manually from **Actions → Course catalog**.
-
-The Pages artifact contains only the static site and the generated public
-catalog. The build omits local provenance, internal review notes, raw values
-and contact email addresses. If the repository itself is public, any
-committed data is separately visible through GitHub.
-

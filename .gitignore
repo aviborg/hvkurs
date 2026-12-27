@@ -3,6 +3,12 @@ data/.import_kurskataloger_cache/
 data/.catalog.lock
 /input/
 /.cache/
+/.review/
+/.review_old/
+/.cache_old/
+/reports_old/
+*.sqlite3
+*.sqlite3-*
 /reports/
 /_site/
 *.pdf

@@ -10,7 +10,13 @@ from pydantic import TypeAdapter
 
 COURSES = "courses.json"
 SESSIONS = "sessions.json"
-DATA = Path(__file__).resolve().parents[1] / "data"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+
+
+def file_hash(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def json_text(value):
@@ -56,20 +62,29 @@ def data_lock(directory):
         lock.unlink()
 
 
-def save_records(path, records, original, dependencies=()):
-    payload = [record.model_dump() for record in records]
-    if payload == json.loads(original):
-        return False
-    with data_lock(path.parent):
-        for file, snapshot in ((path, original), *dependencies):
-            if file.read_bytes() != snapshot:
-                raise ValueError(f"{file} changed during this operation. Run it again.")
-        write_json(path, payload)
-    return True
+def normalize_part(value):
+    value = value.strip().upper()
+    # PDF extraction sometimes returns a literal backslash-n instead of a line break.
+    compact = "".join(value.replace(r"\R", "").replace(r"\N", "").split())
+    # Older identifiers and name-based keys can have meaningful spaces.
+    if (len(compact) == 12 and compact.isalnum() and compact[:3].isalpha()
+            and sum(c.isdigit() for c in compact) >= 3):
+        return compact
+    return value
 
 
 def normalize_code(value):
-    return value.strip().upper()
+    return " | ".join(normalize_part(part) for part in value.split("|"))
+
+
+def course_codes(value):
+    """Split a syllabus key into distinct component codes, preserving display order."""
+    parts = normalize_code(value).split(" | ")
+    if not all(parts) or any("\n" in p or "\r" in p for p in parts):
+        raise ValueError("Ange en kurskod på varje sida om |.")
+    if len(set(parts)) != len(parts):
+        raise ValueError("En kombinerad kurs måste ha olika kurskoder.")
+    return parts
 
 
 def parse_date(value):
@@ -96,4 +111,3 @@ def report_result(report, destination, protected=()):
             raise ValueError("A report cannot overwrite a catalog or an input.")
         write_json(destination, report)
     print(json_text(report), end="")
-

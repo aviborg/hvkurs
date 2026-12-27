@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granska kurskatalog</title>
+<link rel="stylesheet" href="/review.css">
+<script defer src="/references.js"></script>
+<script defer src="/review.js"></script>
+</head>
+<body>
+<header><strong>HV <span>/</span> Kursgranskning</strong>
+<nav><a href="/preview/?marks" target="_blank">Felmarkeringar ↗</a>
+<a href="/preview/" target="_blank" id="preview">Granskad katalog ↗</a></nav></header>
+<main>
+<section id="document">
+<div><small id="position"></small><h1 id="file">Läser in …</h1>
+<p id="progress" role="status"></p><progress id="meter" aria-labelledby="progress" max="1" value="0"></progress>
+<div id="evidenceInfo" hidden></div>
+<div id="importInfo" hidden><span id="counts"></span><span id="elapsed"></span></div></div>
+<div class="tools"><input type="file" id="upload" accept=".pdf,application/pdf" hidden><button class="primary" id="choose" hidden>Ladda upp PDF</button><button id="close" hidden>Stäng utkast</button><button id="togglePDF" hidden>Dölj PDF</button><button id="bulk" hidden></button><button class="primary" id="mainAction" hidden></button></div>
+</section>
+<details id="queue"><summary>Granskade dokument</summary><ol></ol></details>
+<p id="message" role="status"></p>
+<section id="sync" aria-labelledby="syncTitle" hidden></section>
+<div id="workspace" hidden>
+<aside>
+<input type="search" aria-label="Sök" id="search" placeholder="Sök namn eller kod">
+<select aria-label="Filtrera förslag" id="filter">
+<option value="all">Alla förslag</option><option value="open">Kvar att granska</option>
+<option value="clean">Nya utan markeringar</option>
+<option value="conflicts">Motsägelser att granska</option>
+<option value="parts">Kursdelar att slå ihop</option>
+<option value="flags">Osäkra fält</option><option value="new">Nya kursplaner</option>
+<option value="newSessions">Nya kurstillfällen</option>
+<option value="unchanged">Oförändrade kursplaner</option>
+<option value="update">Kompletteringar</option><option value="conflict">Motstridiga kursplaner</option>
+<option value="duplicate">Möjliga kursdubbletter</option>
+<option value="match">Alla med träff</option><option value="courses">Kurser</option>
+<option value="sessions">Kurstillfällen</option><option value="later">Sparade till senare</option>
+<option value="accept">Godkända</option><option value="keep">Behållna befintliga</option><option value="reject">Avvisade</option>
+</select>
+<nav id="items" aria-label="Förslag"></nav>
+</aside>
+<article id="panel"></article>
+<section id="pdf" aria-label="Källdokument">
+<div class="pageTools">
+<button id="prevPage" aria-label="Föregående sida">‹</button>
+<input id="pageNumber" type="number" min="1" value="1" aria-label="Sida"> / <span id="pageCount"></span>
+<button id="nextPage" aria-label="Nästa sida">›</button>
+<button id="zoomOut" aria-label="Zooma ut">−</button>
+<button id="zoomIn" aria-label="Zooma in">+</button>
+<a id="original" download>Hämta PDF</a>
+</div>
+<div id="pageView"><p id="pageStatus" role="status"></p><img id="pageImage" hidden alt=""></div>
+</section>
+</div>
+</main><datalist id="course-options"></datalist></body></html>

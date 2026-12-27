@@ -1,0 +1,253 @@
+{
+  "$defs": {
+    "Part": {
+      "additionalProperties": false,
+      "properties": {
+        "benamning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Benamning"
+        },
+        "form": {
+          "default": "okänd",
+          "enum": [
+            "plats",
+            "distans",
+            "okänd"
+          ],
+          "title": "Form",
+          "type": "string"
+        },
+        "dagar": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dagar"
+        },
+        "startdatum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Startdatum"
+        },
+        "slutdatum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slutdatum"
+        },
+        "startdatum_kalla": {
+          "anyOf": [
+            {
+              "enum": [
+                "vecka",
+                "granskad",
+                "tryckt"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Startdatum Kalla"
+        },
+        "slutdatum_kalla": {
+          "anyOf": [
+            {
+              "enum": [
+                "vecka",
+                "granskad",
+                "tryckt"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slutdatum Kalla"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}(-0[1-9]|-1[012])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period"
+        }
+      },
+      "title": "Part",
+      "type": "object"
+    },
+    "Session": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "variant_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Variant Ids",
+          "type": "array"
+        },
+        "region": {
+          "minLength": 1,
+          "title": "Region",
+          "type": "string"
+        },
+        "delar": {
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "minItems": 1,
+          "title": "Delar",
+          "type": "array"
+        },
+        "kursbenamning": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kursbenamning"
+        },
+        "malgrupp": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Malgrupp"
+        },
+        "ort": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ort"
+        },
+        "ansvarig_enhet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ansvarig Enhet"
+        },
+        "installd": {
+          "default": false,
+          "title": "Installd",
+          "type": "boolean"
+        },
+        "sista_ansokningsdag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sista Ansokningsdag"
+        },
+        "ansokan": {
+          "anyOf": [
+            {
+              "enum": [
+                "passed",
+                "external_website",
+                "tbd_eso"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ansokan"
+        },
+        "registreringskoder": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Registreringskoder",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "variant_ids",
+        "region",
+        "delar"
+      ],
+      "title": "Session",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Session"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hemvärnets kurskatalog v2 – sessions"
+}

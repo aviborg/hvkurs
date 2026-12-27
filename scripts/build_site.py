@@ -1,9 +1,14 @@
 import argparse
+import json
 import shutil
 from pathlib import Path
 
-from .catalog import COURSES, DATA, SESSIONS, read_records, write_json
+from .audiences import audience_codes
+from .catalog import COURSES, DATA, SESSIONS, course_codes, read_records, write_json
 from .models import Course, Session
+from .review_rules import course_group
+from .session_links import SessionLinks
+from .session_parts import part_bounds
 from .validate import require_valid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,33 +30,86 @@ SESSION_FIELDS = {
 
 def public_catalog(courses, sessions):
     active = {course.canonical_kurskod for course in courses if course.aktiv}
+    combinations = {frozenset(course_codes(key)): key for key in active if "|" in key}
+    names = {course.canonical_kurskod: course.kursbenamning for course in courses}
+
+    def display_ref(ref):
+        code = ref.canonical_kurskod
+        return {"canonical_kurskod": code, "kursbenamning": names.get(code) or ref.kursbenamning or code}
+
     public_courses = []
     for course in courses:
         if not course.aktiv:
             continue
         row = course.model_dump(include=COURSE_FIELDS)
+        row["kursgrupp"] = course_group(course.canonical_kurskod, course.kursbenamning, course.kursgrupp)
+        if "|" in course.canonical_kurskod:
+            row["delkurser"] = course_codes(course.canonical_kurskod)
         duration = course.omfattning
         row["omfattning"] = {"dagar": duration.dagar, "timmar": duration.timmar}
         prerequisites = course.forkunskapskrav_strukturerad
         row["forkunskaper"] = {
-            "kurser": [group.model_dump() for group in prerequisites.kurser],
+            "kurser": [{"typ": group.typ, "alternativ": [display_ref(ref) for ref in group.alternativ]}
+                       for group in prerequisites.kurser],
             "ovriga_krav": prerequisites.ovriga_krav,
         }
         row["ger_behorighet_till"] = [
-            {"canonical_kurskod": ref.canonical_kurskod, "kursbenamning": ref.kursbenamning}
+            {**display_ref(ref), "villkor": ref.villkor}
             for ref in course.ger_behorighet_till
         ]
         row["forkunskaper"]["raw_text"] = prerequisites.raw_text
         public_courses.append(row)
     public_sessions = []
+    links = SessionLinks(courses)
+    by_code = {c["canonical_kurskod"]: c for c in public_courses}
     for session in sessions:
-        if session.canonical_kurskoder and active.isdisjoint(session.canonical_kurskoder):
+        codes = session.canonical_kurskoder
+        if session.olosta_kurskoder:
+            codes, _ = links.split(codes + session.olosta_kurskoder)
+        combined = combinations.get(frozenset(codes))
+        if codes and not combined and active.isdisjoint(codes):
             continue
         row = session.model_dump(include=SESSION_FIELDS)
-        row["canonical_kurskoder"] = [code for code in session.canonical_kurskoder if code in active]
+        row.update(part_bounds(session.delar))
+        row["canonical_kurskoder"] = [code for code in codes if code in active]
+        if session.malgrupp and len(codes) == 1 and codes[0] in active:
+            # Resolve the source's audience mapping against live codes, including promoted aliases.
+            variants = {}
+            for printed, label in audience_codes(session.raw_kurskod).items():
+                linked, _ = links.split([printed])
+                if linked and linked[0] in active:
+                    variants[linked[0]] = label
+            code = codes[0]
+            if variants.pop(code, None) == session.malgrupp and variants:
+                row["malgruppsalternativ"] = variants
+                course = by_code[code]
+                course["malgrupp"] = session.malgrupp
+                course.setdefault("malgruppsalternativ", {}).update(variants)
+        if combined:
+            row["kombinerad_kurskod"] = combined
         row["delar"] = [part.model_dump(exclude={"datum_raw"}) for part in session.delar]
         public_sessions.append(row)
     return {"courses": public_courses, "sessions": public_sessions}
+
+
+def read_catalog(directory):
+    """Build from public V2 files, or read the original tracked export until replaced."""
+    from .v2.publication import read_public, site_catalog
+
+    # Only the existing flat export has these keys. Do not retry malformed V2
+    # records through the more permissive source models.
+    first = []
+    for name in (COURSES, SESSIONS):
+        records = json.loads((directory / name).read_bytes())
+        if not isinstance(records, list) or not all(isinstance(row, dict) for row in records):
+            raise ValueError(f"{name} must be an array of records.")
+        first.append(records[0] if records else {})
+    if ("canonical_kurskod" in first[0] or "session_id" in first[1]) and all("id" not in r for r in first):
+        courses, _ = read_records(directory / COURSES, Course)
+        sessions, _ = read_records(directory / SESSIONS, Session)
+        require_valid(courses, sessions)
+        return public_catalog(courses, sessions)
+    return site_catalog(*read_public(directory))
 
 
 def main():
@@ -61,10 +119,7 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     try:
-        courses, _ = read_records(args.data_dir / COURSES, Course)
-        sessions, _ = read_records(args.data_dir / SESSIONS, Session)
-        require_valid(courses, sessions)
-        catalog = public_catalog(courses, sessions)
+        catalog = read_catalog(args.data_dir)
 
         if output.exists():
             unexpected = {path.name for path in output.iterdir()} - {*ASSETS, "catalog.json"}
@@ -83,4 +138,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

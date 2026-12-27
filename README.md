@@ -304,6 +304,23 @@ The preview checks the revision and reports proposed changes without
 writing them. Apply confirmed edits through **Redigera uppgift** in the local
 preview. Omitting rows does not remove sessions.
 
+## Check error reports from the website
+
+Reports from the public website become GitHub issues labelled `webbrapport`.
+In Claude Code, type `/check-reports`, or `/check-reports 12` for one issue.
+It compares each report with the published catalog, the local review evidence
+and the PDFs, then proposes a correction and a reply. Nothing is changed or
+posted without your approval. Make data corrections yourself with **Redigera
+uppgift**, then export and publish.
+
+Run it on the computer that has `.review/` and `input/`. The underlying
+read-only command also works alone.
+
+```powershell
+python -m scripts.check_reports
+python -m scripts.check_reports --find "FMUS425A75X"
+```
+
 ## Maintenance and tests
 
 Use the review server for all PDF imports. To retire a course without

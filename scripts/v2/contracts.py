@@ -180,5 +180,5 @@ def schemas(folder):
     for name, adapter in (("courses", COURSES), ("sessions", SESSIONS)):
         schema = adapter.json_schema()
         schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
-        schema["title"] = f"Hemvärnets kurskatalog v2 – {name}"
+        schema["title"] = f"Hemvärnets kurskatalog v2 - {name}"
         write_json(folder / (name + ".schema.json"), schema)

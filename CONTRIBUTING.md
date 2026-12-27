@@ -5,7 +5,10 @@ förbättra dokumentationen eller skicka ändringar i en pull request.
 
 ## Rapportera fel eller föreslå funktioner
 
-Sök gärna bland befintliga ärenden först. Skapa sedan ett ärende och använd
+Du kan rapportera fel direkt på webbplatsen med **Markera fel** på en kurs
+eller ett kurstillfälle, eller **Rapportera fel** högst upp på sidan.
+
+På GitHub kan du också skapa ett ärende själv. Sök gärna bland befintliga ärenden först. Skapa sedan ett ärende och använd
 mallen för felrapport, funktionsförslag eller **Fel i kursinnehåll**.
 Använd den sistnämnda för faktafel i kursbeskrivningar och ange gärna kurskod
 och en källa som styrker rättelsen. Dela inte personuppgifter, hemligheter

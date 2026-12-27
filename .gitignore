@@ -1,4 +1,8 @@
 # Project specific files
+/worker/.dev.vars
+/worker/.wrangler/
+/node_modules/
+*.pem
 data/.import_kurskataloger_cache/
 data/.catalog.lock
 /input/

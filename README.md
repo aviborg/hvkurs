@@ -313,4 +313,9 @@ Run the automated tests from the repository root.
 
 ```powershell
 python -m unittest discover -s tests -v
+node --test worker/index.test.mjs
 ```
+
+The second command needs Node.js and tests the
+[error report service](worker/README.md) behind **Markera fel** and
+**Rapportera fel** on the public website.

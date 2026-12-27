@@ -6237,7 +6237,10 @@
     "delar": [
       {
         "form": "plats",
-        "period": "2027-08-01"
+        "startdatum": "2027-08-01",
+        "slutdatum": "2028-01-30",
+        "startdatum_kalla": "tryckt",
+        "slutdatum_kalla": "tryckt"
       }
     ],
     "ort": "Lunnevad",

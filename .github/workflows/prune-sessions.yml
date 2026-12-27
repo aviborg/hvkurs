@@ -1,0 +1,30 @@
+name: Remove expired course sessions
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: prune-sessions
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Remove expired sessions
+        run: python -m scripts.prune_sessions
+      - name: Open or update cleanup pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/prune-expired-sessions
+          delete-branch: true
+          title: Remove expired course sessions
+          commit-message: Remove expired course sessions
+          body: Automatically remove course sessions whose end dates have passed.

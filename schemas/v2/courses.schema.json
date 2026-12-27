@@ -393,5 +393,5 @@
   },
   "type": "array",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Hemvärnets kurskatalog v2 – courses"
+  "title": "Hemvärnets kurskatalog v2 - courses"
 }

@@ -4297,6 +4297,55 @@
     }
   },
   {
+    "id": "c_b5c904fba5b841f3abf6a20a803aba1f",
+    "kursbenamning": "Instruktörskurs 1 + 2",
+    "kursgrupp": "Instruktörsutbildningar",
+    "varianter": [
+      {
+        "id": "v_0e1fc523d9a3451e857742140eefc2f8",
+        "alternativa_kurskoder": []
+      }
+    ],
+    "komponenter": [
+      "c_77fe1d6ba6a74cba8a0495113bae8f8d",
+      "c_e97d37dd57a248dfaa3713112c16ff23"
+    ],
+    "befattningstaggar": [
+      "Instruktör"
+    ],
+    "kursplan": {
+      "typ": "kursplan",
+      "omfattning": {
+        "dagar": 14.0
+      },
+      "syfte": "Deltagaren är efter slutförd och godkänd kurs formellt grundutbildad som instruktör i Försvarsmakten.",
+      "innehall": "Kursen består av teoretiska grunder samt praktiska trupputbildningsövningar. Under kursen planerar, genomför och utvärderar deltagaren trupputbildningspass tillsammans med handledare. Praktiska genomförare sker på egen ”trupp”.",
+      "delmal": [
+        "Känna till de sex utgångspunkterna i Försvarsmaktens pedagogiska grunder.",
+        "Känna till hur metoden handledning fungerar (ej handleda själv).",
+        "Ha kunskap om begreppet tillfälligt sammansatta arbetslag.",
+        "Redogöra var man kan finna stöd i litteratur.",
+        "Kunna planera, genomföra och utvärdera övning.",
+        "Kunna välja utbildningsmetod utifrån mål på övning, svårighetsgrad, utbildningsståndpunkt på trupp och övriga påverkansfaktorer.",
+        "Kunna tillämpa övningsplaneringens olika moment enligt handbok utbildningsmetodik.",
+        "Kunna tillämpa feedback.",
+        "Kunna genomföra utbildning på lägst tropps storlek (pluton).",
+        "Kunna upprätta stegringsplaner i övningsplaneringen."
+      ],
+      "kursansvarig": "Flygvapenfrivilliga (FVRF)",
+      "examination": "Bedömning av deltagare sker formativt. Deltagarens lämplighet som instruktör bedöms även den formativt. Frånvaro överstigande 15 % kan vara grund för betyg Icke godkänd. Vid kurs delges betyget G eller IG.",
+      "ovrigt": "Betyg: G eller IG.",
+      "kurslitteratur": [],
+      "forkunskaper": {
+        "kurser": [],
+        "ovriga_krav": [
+          "VPL, GMU, GU, eller GU-F"
+        ]
+      },
+      "ger_behorighet_till": []
+    }
+  },
+  {
     "id": "c_b5f5c1967c6e4bcab380a44e993cc591",
     "kursbenamning": "IK GRG18",
     "kursgrupp": "Instruktörsutbildningar",
@@ -5196,53 +5245,6 @@
     ],
     "komponenter": [],
     "befattningstaggar": []
-  },
-  {
-    "id": "c_e617db90a35c499fb78f560f763e9cf4",
-    "kursbenamning": "Instruktörsutbildning (sammanslagen)",
-    "kursgrupp": "Instruktörsutbildningar",
-    "varianter": [
-      {
-        "id": "v_bc12e02103d44f03997a2a4b4202297c",
-        "kurskod": "IK 1 + 2",
-        "alternativa_kurskoder": []
-      }
-    ],
-    "komponenter": [],
-    "befattningstaggar": [
-      "Instruktör"
-    ],
-    "kursplan": {
-      "typ": "kursplan",
-      "omfattning": {
-        "dagar": 14.0
-      },
-      "syfte": "Deltagaren är efter slutförd och godkänd kurs formellt grundutbildad som instruktör i Försvarsmakten.",
-      "innehall": "Kursen består av teoretiska grunder samt praktiska trupputbildningsövningar. Under kursen planerar, genomför och utvärderar deltagaren trupputbildningspass tillsammans med handledare. Praktiska genomförare sker på egen ”trupp”.",
-      "delmal": [
-        "Känna till de sex utgångspunkterna i Försvarsmaktens pedagogiska grunder.",
-        "Känna till hur metoden handledning fungerar (ej handleda själv).",
-        "Ha kunskap om begreppet tillfälligt sammansatta arbetslag.",
-        "Redogöra var man kan finna stöd i litteratur.",
-        "Kunna planera, genomföra och utvärdera övning.",
-        "Kunna välja utbildningsmetod utifrån mål på övning, svårighetsgrad, utbildningsståndpunkt på trupp och övriga påverkansfaktorer.",
-        "Kunna tillämpa övningsplaneringens olika moment enligt handbok utbildningsmetodik.",
-        "Kunna tillämpa feedback.",
-        "Kunna genomföra utbildning på lägst tropps storlek (pluton).",
-        "Kunna upprätta stegringsplaner i övningsplaneringen."
-      ],
-      "kursansvarig": "Flygvapenfrivilliga (FVRF)",
-      "examination": "Bedömning av deltagare sker formativt. Deltagarens lämplighet som instruktör bedöms även den formativt. Frånvaro överstigande 15 % kan vara grund för betyg Icke godkänd. Vid kurs delges betyget G eller IG.",
-      "ovrigt": "Betyg: G eller IG.",
-      "kurslitteratur": [],
-      "forkunskaper": {
-        "kurser": [],
-        "ovriga_krav": [
-          "VPL, GMU, GU, eller GU-F"
-        ]
-      },
-      "ger_behorighet_till": []
-    }
   },
   {
     "id": "c_e97d37dd57a248dfaa3713112c16ff23",

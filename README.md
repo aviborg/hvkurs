@@ -231,18 +231,33 @@ start date also updates the session year.
 
 ### Revisiting a decision
 
-Under **Granskade dokument**, choose **Granska igen** or upload the identical
-PDF. Use **Avvisade** or **Behållna befintliga** to find earlier decisions.
-This restores the saved proposals and decisions against the catalog as it
-stood before that document. It does not rerun extraction. Finishing again
-shows the affected records for confirmation, then replays later decisions and direct corrections in order. A conflict leaves the completed catalog
-unchanged. **Stäng utkast** discards unfinished edits. A PDF with changed
-contents starts a separate review.
+Under **Granskade dokument**, choose how to revisit a completed review.
+
+- **Granska igen** restores the saved proposals and decisions. Uploading the
+  identical PDF does the same. Use **Avvisade** or **Behållna befintliga**
+  to find earlier decisions.
+- **Läs in på nytt** runs the current importer on the locally stored PDF.
+  This creates fresh Markdown and makes new AI extraction calls. Review the
+  new proposals against the previous decisions for that PDF. Select **Använd
+  granskat värde** to copy an earlier correction into the editor. Check the
+  list of previous entries without a clear match before finishing.
+
+Both options use the catalog as it stood before that document. **Stäng utkast**
+discards the draft. **Slutför dokument** previews the catalog changes, including
+removals, after replaying later decisions and direct corrections in order.
+Only **Bekräfta och slutför** saves the revised review. A conflict leaves the
+completed catalog unchanged. A PDF with changed contents starts a separate review.
 
 ### What gets sent to AI
 
-The browser uploads the PDF to the local server. Docling extracts text and
-tables locally. Extraction sends catalog text to the configured OpenAI API.
+The browser uploads the PDF to the local server. For recognized syllabus forms,
+the importer reads the PDF text layer directly, including continuation pages.
+The local Markdown uses `#` for chapters, `##` for courses and `###` for sections.
+Docling handles schedules and other layouts. The importer keeps each syllabus
+together when it fits in the 18,000-character limit and repeats the chapter
+heading when an AI request begins partway through a chapter.
+
+Extraction sends catalog text to the configured OpenAI API.
 Matching and comparison can send selected schedule rows, prior records and
 relevant corrections. AI suggestions never approve records.
 

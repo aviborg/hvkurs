@@ -84,6 +84,10 @@ forkunskapskrav_strukturerad och för behörigheter ger_behorighet_till.
 Markera inte en tydlig hänvisning bara för att ett kursnummer saknas."""
 
 PROMPT += """
+I strukturerade kursplaner anger # kapitlet, ## följt av kursuppgifter en ny
+kurs och ### ett avsnitt i samma kurs. Läs även fortsättningen efter sidbyten.
+Koppla mål, krav och litteratur till rätt kurs, även när flera kurser står på
+samma sida. Håll efterföljande schematabeller skilda från kursplanen.
 Stäm av varje kursplan med egen rubrik, kurskod och kursbenämning mot resultatet.
 Ta med alla nivåer var för sig även när en annan nivå nämns som förkunskapskrav.
 Ta med kursplaner även om utbildningen ges av en annan skola."""
@@ -236,23 +240,37 @@ def suggest_parts(root, report=ignore_progress):
 def extract_document(root, pdf, digest, pages, report=ignore_progress):
     cache = root / ".cache"
     path = cache / "extractions" / f"{digest}.json"
-    markdown = cache / "catalog" / f"{digest}.markdown.json"
+    markdown = cache / "catalog" / f"{digest}.md"
+    legacy_markdown = cache / "catalog" / f"{digest}.markdown.json"
+    markdown.parent.mkdir(parents=True, exist_ok=True)
+
+    def read_markdown():
+        if markdown.exists():
+            return markdown.read_text(encoding="utf-8")
+        if legacy_markdown.exists():
+            # Older caches stored a JSON-encoded string. Keep it readable while
+            # new and converted caches use plain Markdown.
+            return json.loads(legacy_markdown.read_text(encoding="utf-8"))
+        return None
+
     if path.exists():
         report("Läser sparad extraktion")
         result = json.loads(path.read_bytes())
-        if "chunking" not in result and markdown.exists():
-            repair_legacy(result, json.loads(markdown.read_bytes()))
+        text = read_markdown()
+        if "chunking" not in result and text is not None:
+            repair_legacy(result, text)
         recover_syllabuses(result, pages, cache, pdf.name, retry=False, report=report)
         return result
-    if not markdown.exists():
-        report(f"Tolkar text och tabeller på {len(pages)} sidor med Docling")
-        write_json(markdown, pdf_markdown(pdf))
+    text = read_markdown()
+    if text is None:
+        report(f"Tolkar kursplaner, text och tabeller på {len(pages)} sidor")
+        text = pdf_markdown(pdf)
+        markdown.write_text(text, encoding="utf-8", newline="\n")
     report("Delar upp katalogtexten för analys")
-    text = json.loads(markdown.read_bytes())
     if not text.strip():
         raise ValueError("PDF-filen saknar läsbar text.")
     result = {"courses": [], "sessions": [], "origin": "Ny extraktion", "chunking": "syllabus"}
-    parts = list(chunks(text, 18000))
+    parts = list(chunks(text, 18000, repeat_chapters=True))
     for index, chunk in enumerate(parts):
         report(f"AI-analys · textdel {index+1} av {len(parts)}",
                completed=index, total=len(parts), records=result)

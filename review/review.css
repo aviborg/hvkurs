@@ -90,6 +90,8 @@ blockquote,.warning{font-size:.9rem;margin:10px 0 16px;padding:12px 16px;line-he
 #pageImage{display:block;width:100%}
 .no-pdf #pdf{display:none}
 #queue li{margin:8px 0}
+.reviewDiff{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:8px}
+.reviewDiff .version{background:#f8faf6}
 .diff-new,.diff-old{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .diff-new{margin-bottom:10px}
 .diff-old del{color:#932126;background:#ffe1de}

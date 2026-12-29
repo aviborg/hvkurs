@@ -32,7 +32,7 @@ def validate(rows):
 
 
 def eligible(item):
-    return not (item.get("decision") or item["flags"] or item["matches"] or item.get("advice")
+    return not (item.get("decision") or item.get("previous_review") or item["flags"] or item["matches"] or item.get("advice")
                 or item["candidate"]["needs_human_review"])
 
 

@@ -3,7 +3,7 @@ import hashlib
 import re
 from uuid import uuid4
 
-from .catalog import data_lock, fingerprint
+from .catalog import data_lock, file_hash, fingerprint
 from .syllabus import CONTENT
 from .review import ReviewActions, apply_decisions
 from .review_notes import refresh_course_notes
@@ -54,7 +54,7 @@ class UploadWorkflow(ReviewActions):
                     combinedCourses=True, sessionLinkPicker=True, syllabusFields=sorted(CONTENT),
                     revision=fingerprint([current, item, package]))
 
-    def select(self, revision, digest=None, name=None, content=None):
+    def select(self, revision, digest=None, name=None, content=None, reextract=False):
         with data_lock(self.folder):
             state = self.state()
             if revision != state["revision"]:
@@ -68,11 +68,11 @@ class UploadWorkflow(ReviewActions):
                         raise ValueError("PDF-filen saknar sidor.")
                 digest = hashlib.sha256(content).hexdigest()
             if state["current"]:
-                if state["current"]["sha256"] == digest:
+                if not reextract and state["current"]["sha256"] == digest:
                     return
                 raise ValueError("Slutför eller stäng pågående granskning först.")
             previous = next((h for h in state["queue"] if h["sha256"] == digest), None)
-            if not previous and content is None:
+            if not previous and (reextract or content is None):
                 raise ValueError("Dokumentet saknas.")
             item = dict(previous or {"name": name, "sha256": digest})
             item["draft"] = uuid4().hex
@@ -83,13 +83,18 @@ class UploadWorkflow(ReviewActions):
             if not pdf.exists():
                 raise ValueError("Ladda upp samma PDF igen.")
             item["path"] = pdf.relative_to(self.root).as_posix()
-            if previous:
+            if reextract:
+                if file_hash(pdf) != digest:
+                    raise ValueError("Den sparade PDF-filen har ändrats. Ladda upp originalfilen igen.")
+                item["reextract"] = True
+            elif previous:
                 self.save_package(self.package_path(item, None), self.read_version(previous["version"]))
             self.save_package(self.active, item)
 
     def change(self, request):
-        if request["action"] == "reopen":
-            return self.select(request["revision"], digest=request["sha256"])
+        if request["action"] in {"reopen", "reextract"}:
+            return self.select(request["revision"], digest=request["sha256"],
+                               reextract=request["action"] == "reextract")
         if request["action"] == "close":
             with data_lock(self.folder):
                 if request["revision"] != self.state()["revision"]:
@@ -107,6 +112,12 @@ class UploadWorkflow(ReviewActions):
     def plan_revision(self, base, item, package):
         """Replay later decisions without writing history or touching the active draft."""
         current = self.base()
+        if item.get("reextract"):
+            # The comparison belongs to this draft, not to the next saved review.
+            package = {**package, "items": [
+                {k:v for k,v in entry.items() if k != "previous_review"} for entry in package["items"]
+            ]}
+            package.pop("unmatched_reviews", None)
         snapshots = {fingerprint(package): package}
         history = [dict(h) for h in current.get("history", [])]
         index = next((i for i,h in enumerate(history) if h["sha256"] == item["sha256"]), len(history))

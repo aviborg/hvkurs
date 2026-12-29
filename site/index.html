@@ -17,7 +17,8 @@
       <h1>Kurskatalog</h1>
       <p class="intro">Hitta kurser, förkunskapskrav och planerade kurstillfällen.</p>
       <a class="repository-link" href="https://github.com/aviborg/hvkurs">Källkod på GitHub ↗</a>
-      <button id="report-general" class="repository-link" type="button" hidden>Rapportera fel</button>
+      <button id="report-general" class="repository-link" type="button" hidden>Rapportera fel på webbsidan</button>
+      <button id="privacy-open" class="repository-link" type="button">Personuppgifter och kakor</button>
     </div>
   </header>
 
@@ -52,6 +53,17 @@
     <article id="detail" hidden></article>
   </main>
   <footer class="wrap footer">Kontrollera aktuella datum och villkor med arrangören inför ansökan.</footer>
+  <dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-heading">
+    <div class="report-row">
+      <h2 id="privacy-heading">Personuppgifter och kakor</h2>
+      <button id="privacy-close" class="report-button" type="button">Stäng</button>
+    </div>
+    <p>Webbplatsens kod sätter inga kakor och använder ingen analys, reklam eller annan spårning. Den sparar inte sökningar eller filter i webbläsaren och använder inte lokal lagring.</p>
+    <h3>Vanlig användning</h3>
+    <p>Webbsidan hämtar kursdata och andra filer från webbplatsens värd. Den hanterar inga egna listor över besökare. Webbläsarens anslutningsuppgifter, till exempel IP-adress, kan behandlas tekniskt av webbplatsens och underleverantörernas tjänster enligt deras rutiner.</p>
+    <h3>Felrapporter</h3>
+    <p>Felrapportering är frivillig. När du skickar en rapport behandlas rapportens text och uppgifter om den berörda kursen av Cloudflare och rapporten publiceras som ett offentligt ärende på GitHub. Cloudflare använder IP-adress och Turnstile-kontrollen för att motverka spam. Skriv därför inga personuppgifter eller andra känsliga uppgifter i en rapport.</p>
+  </dialog>
 </body>
 </html>
 

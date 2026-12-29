@@ -12,6 +12,7 @@ const prettyDate = new Intl.DateTimeFormat("sv-SE", {
 const swedishDate = () => calendarDate.format(new Date());
 const normalized = (text) => text.normalize("NFC").toLocaleLowerCase("sv").trim().replace(/\s+/g, " ");
 const compare = (a, b) => collator.compare(a.kursbenamning, b.kursbenamning);
+const privacyDialog = byId("privacy-dialog");
 const currentView = { name: "courses" };
 let courses = [];
 let sessions = [];
@@ -339,6 +340,8 @@ function setView(name) {
 
 byId("courses-tab").addEventListener("click", () => setView("courses"));
 byId("sessions-tab").addEventListener("click", () => setView("sessions"));
+byId("privacy-open").addEventListener("click", () => privacyDialog.showModal());
+byId("privacy-close").addEventListener("click", () => privacyDialog.close());
 byId("clear").addEventListener("click", () => {
   for (const input of [search, category, region, year]) input.value = "";
   period.value = "upcoming";

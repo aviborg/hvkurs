@@ -6,7 +6,7 @@ förbättra dokumentationen eller skicka ändringar i en pull request.
 ## Rapportera fel eller föreslå funktioner
 
 Du kan rapportera fel direkt på webbplatsen med **Markera fel** på en kurs
-eller ett kurstillfälle, eller **Rapportera fel** högst upp på sidan.
+eller ett kurstillfälle, eller **Rapportera fel på webbsidan** högst upp på sidan.
 
 På GitHub kan du också skapa ett ärende själv. Sök gärna bland befintliga ärenden först. Skapa sedan ett ärende och använd
 mallen för felrapport, funktionsförslag eller **Fel i kursinnehåll**.

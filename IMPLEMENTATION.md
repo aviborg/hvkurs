@@ -1,234 +1,414 @@
-# Catalog architecture and verification
+# How the catalog works
 
-**SQLite is the only review backend.** Start it with `python -m scripts.review_server`.
-[README.md](README.md) covers the operating commands. [scripts/v2](scripts/v2)
-owns evidence, reconciliation, revisions, checks and public contracts. Shared
-modules handle PDF extraction, proposals, upload and human decisions.
+[Start the review server](README.md#import-and-review) to process one PDF.
+Each completed review updates a private SQLite catalog. Publishing is a
+separate operation that produces two public JSON files. Removing a local PDF
+doesn't remove the courses or cancel the sessions it described.
 
-The review database stores source-shaped snapshots and a relational public
-projection for each revision. Course descriptions without a formal syllabus
-can use `typ = beskrivning`. Direct edits require a preview and confirmation.
-They replay at their document boundary. Source conflicts remain visible to
-the reviewer. The audit and CSV preview are advisory.
+[Import](#from-pdf-to-proposals) · [Retrieval](#retrieval-and-ai-comparison) ·
+[Review](#review-a-document) · [Data model](#courses-and-sessions) ·
+[Storage](#local-storage) · [Publication](#publication) ·
+[Verification](#historical-evaluation)
 
-The following sections describe the design and quality goals. Coverage
-checks can miss rows. Live model accuracy, latency and cost still need to
-be measured on the fresh import.
-
-## 1. Decisions and success criteria
-
-Keep the Swedish review interface, one-document upload, local PDF preview,
-editable comparisons and static GitHub Pages site. Keep
-`python -m scripts.review_server` as the entry point.
-
-Change the unit of review. Gather the evidence for a course, its variants and
-related sessions before proposing changes. A schedule row may describe several
-registrations. Several rows may describe a single registration. The reviewer
-must see which interpretation the importer proposes and why.
-
-- A missing PDF never removes a syllabus, cancels a session or revokes a link.
-- Every proposed change can be traced to source evidence or an explicit human
-  correction. A reviewer can challenge an earlier decision.
-- Repeating the same import or reopening a review must not duplicate records.
-- A clean clone can validate and build the site offline once dependencies are
-  installed. The build needs neither private documents nor API credentials.
-- Measure missed records, incorrect merges, review effort, runtime and token
-  use against independently checked records and the archived run.
-
-## 2. Current system and target architecture
-
-Today [review_extract.py](scripts/review_extract.py) caches document facts,
-[review.py](scripts/review.py) builds proposals and applies decisions, and
-[uploads.py](scripts/uploads.py) manages drafts and review history. Course
-codes often serve as identity. Matching, grouping and corrections are spread
-across several steps. A correction can affect many references, and a later
-document can expose an incorrect decision in a finished review.
-
-The SQLite workspace connects extraction, reconciliation, review and publication.
+## From PDF to proposals
 
 ```mermaid
 flowchart TD
-    PDF[Local PDF] --> Extract[Extract tables and syllabus sections]
-    Extract --> Evidence[(Local evidence and observations)]
-    Evidence --> Retrieve[Find related records and source passages]
-    Accepted[(Reviewed catalog and decision history)] --> Retrieve
-    Retrieve --> Group[Group by course and possible registration]
-    Group --> Rules[Resolve unambiguous facts locally]
-    Group --> AI[Ask AI about ambiguous relationships]
-    Rules --> Check[Validate proposed changes]
-    AI --> Check
-    Check --> UI[Review evidence and proposed result]
-    UI -->|Finish document| Accepted
-    Accepted --> Audit[Audit earlier decisions]
-    Evidence --> Audit
-    Audit --> UI
-    Accepted --> Export[Export a reviewed revision]
-    Export --> Git[Versioned courses.json and sessions.json]
-    Git --> Pages[Static site and GitHub Pages]
+    Upload[Upload one PDF] --> Hash{Already reviewed here?}
+    Hash -->|Yes| Saved[Open saved proposals and decisions]
+    Hash -->|No| Read[Read PDF locally]
+    Saved --> Draft[Review draft]
+    SavedPDF[Read stored PDF again] --> Read
+    Read --> Forms[PDFium reads recognized syllabus forms]
+    Read --> Other[Docling reads other layouts and schedules]
+    Forms --> MD[Markdown in page order]
+    Other --> MD
+    MD --> Plan[Identify courses and schedule rows]
+    Plan --> Reuse[Compare source fingerprints]
+    Reuse -->|Eligible exact match| Previous[Reuse approved values]
+    Reuse -->|New or changed| Extract[Extract structured records with AI]
+    Previous --> Check[Validate dates, identities and links]
+    Extract --> Check
+    Check --> Compare[Retrieve candidates and compare uncertain matches]
+    Compare --> Draft
+    Draft -->|Finish document| DB[(Local SQLite revision)]
 ```
 
-The two local stores in the diagram are logical sections of one SQLite
-database. Only the review service commits accepted changes. Extraction,
-retrieval, AI and auditing can propose changes without editing accepted facts.
+### Document identity and page layout
 
-## 3. Storage, Git and recovery
+[Upload handling](scripts/review/uploads.py) validates the PDF and hashes
+its bytes with SHA-256. A renamed copy has the same identity. An edited PDF
+with the same filename has a new identity. Only one draft can be active.
+The reviewer controls import order through uploads.
 
-**Never upload the SQLite database or its backups to GitHub.** Store the
-working database locally at `.review/v2/catalog.sqlite3`.
-The current [ignore rules](.gitignore) already
-cover that path and SQLite journal, WAL and shared-memory files. The server
-uses only this workspace and ignores archived runs.
+[PDF reading](scripts/importer/pdf_reader.py) combines two local extraction paths.
 
-| Location | Ownership and retention |
+- [Syllabus forms](scripts/importer/syllabus_pages.py) use the PDF text layer.
+  The reader identifies titles from labelled metadata, checks the characters
+  recovered from the two metadata columns and keeps the prose in reading order.
+  This avoids treating a box around a page of learning objectives as a table.
+- Docling uses accurate TableFormer recognition for the remaining page ranges.
+  [Schedule processing](scripts/importer/schedule_tables.py) checks column
+  positions, page edges and row contents before joining adjacent tables.
+  A dated row at the top of a continuation page can then remain a data row.
+
+The Markdown hierarchy reflects the source. A continuation page can add more
+sections to the same course. Two labelled courses can also share a page.
+
+```markdown
+# Chefsutbildningar
+
+## Gruppchefskurs 1
+
+| Kurskod: | Kursbenämning: |
 | --- | --- |
-| Git | Python, review UI, site, schema definitions, numbered SQL migrations, synthetic tests and the two public JSON exports |
-| Local SQLite | Catalog identities, versions, observations, source references, decisions, open issues, proposals and draft edits |
-| Private local files | Uploaded PDFs and original review history. Retain separately if source-page inspection or historical replay is required |
-| Rebuildable local cache | Parsed layouts, model responses and search indexes. Save evidence used for decisions in the database before discarding caches |
-| Private backup storage | Consistent database snapshots, matching manifests and any retained PDFs. Keep a copy outside the checkout and preferably off the workstation |
-| GitHub Pages | Only the generated public catalog and static assets |
+| MAHGK2011230 | Gruppchefskurs 1 |
 
-Use Python's `sqlite3.Connection.backup()` for a consistent snapshot before
-migrations and after completed reviews. Record the schema version, catalog
-revision, document hashes and snapshot checksum. Keep multiple generations.
-A copy of a live main file alone can miss committed WAL contents. See
-[SQLite's backup API](https://www.sqlite.org/backup.html) and
-[WAL documentation](https://www.sqlite.org/wal.html).
+### Innehåll
 
-Restore into an empty private directory, check integrity and foreign keys,
-then reproduce the expected JSON for the backed-up revision. Test this before
-cutover. A Git clone recovers the published catalog. Recovering unpublished
-work, review reasoning and source evidence requires the private backup.
-Use one authoritative review workspace initially. If concurrent editors
-become necessary, put the review service behind a shared application API.
-Do not synchronize open database files between machines or branches.
+### Kursens innehåll och undervisningsformer
 
-### Sharing a published baseline
+## Gruppchefskurs 2
+```
 
-The two arrays in `data/` are the handoff between checkouts. On first startup
-[baseline.py](scripts/v2/baseline.py) validates the pair, restores the local
-review representation and maps codes and aliases to the published course and
-variant IDs. Session IDs, part dates, date provenance and links survive the
-round trip. A flat export without durable IDs receives deterministic starting
-IDs. No PDF, approval or extraction history is synthesized.
+For ordinary extraction batches the importer packs complete syllabuses up
+to 18,000 characters, repeating chapter or schedule headings when needed.
+Longer individual sections can still split. OCR is disabled. A scanned
+catalog without a usable text layer may require a searchable source PDF.
 
-[sync.py](scripts/v2/sync.py) compares the last shared pair in SQLite, the
-latest local projection and the incoming files by ID. Independent dictionary
-fields merge separately. Lists are treated as units to preserve ordered parts,
-variants and prerequisites. Conflicts and incoming removals require a decision.
-A sync records a new local revision only if the projection changes. Deltas
-replay at the corresponding document boundary. A pending draft defers sync.
-The database transaction checks the merged projection before advancing the
-shared baseline. Staging and publication check for intervening file changes.
-The server does not pull from Git. Contributors exchange both files in one commit.
+### Incremental extraction
 
-## 4. Data contracts and identity
+[The planner](scripts/importer/incremental.py) fingerprints the recognized
+syllabus sections after normalizing whitespace. The complete fingerprint
+also includes the chapter. Schedule rows have their own fingerprints based
+on the row, column headings and surrounding context. This allows a new
+session to be reviewed even when the syllabus is unchanged.
 
-Define three contracts separately. The extraction model accepts missing,
-contradictory and verbatim values. The relational model stores reviewed facts
-and their history. The public JSON models explicitly allow only fields needed
-by the site. Generate versioned JSON Schemas from the public Pydantic models
-and check examples in CI. Keep SQL migrations and schema tests in Git.
+```mermaid
+flowchart TD
+    Unit[Recognized syllabus] --> Eligible{Unique code and current approved record?}
+    Eligible -->|No| Full[Read the complete syllabus]
+    Eligible -->|Yes| Same{Same chapter and section fingerprints?}
+    Same -->|Yes| Proof{Fingerprint saved with the review?}
+    Proof -->|Yes| Check{Unique match with no conflicts or flags?}
+    Proof -->|Reconstructed| Confirm[Require human confirmation]
+    Check -->|Yes| Keep[Preselect the existing record in the draft]
+    Check -->|No| Confirm
+    Same -->|No| Safe{Only independent sections changed?}
+    Safe -->|No| Full
+    Safe -->|Yes| Patch[Send metadata and changed sections]
+    Patch -->|Missing or ambiguous reply| Full
+    Patch -->|Usable reply| Review[Review proposed values]
+    Full --> Review
+    Confirm --> Review
+    Keep --> Review
+```
 
-Use stable opaque text IDs, allocated once, for courses, variants, sessions
-and parts. A corrected name, code, location or date must leave the ID intact.
-Preserve existing `session_id` values across revisions where unique. Never
-derive identity from a mutable title or make a code the primary key.
+For example, a change to **Genomförande skola** can be extracted from the
+course metadata and that section alone. The importer carries the other
+approved values forward. A changed chapter, ambiguous identity or new
+section structure triggers a full read. **Läs in på nytt** explicitly bypasses
+this reuse path for the selected document.
 
-The tables below are proposed logical schemas. Each row has an ID unless a
-composite key is specified. A trailing `?` denotes an optional value. Dates
-are ISO calendar dates and day counts are positive. Enable foreign keys on
-every SQLite connection and check the catalog revision before each write.
+Schedule reuse requires an unambiguous approved row with a single code,
+course name, region and explicit dates in the cells. Audience-specific
+registrations and multipart rows need separate interpretation. An overlap
+with one period of an existing registration can still help find it.
 
-### Courses and syllabi
+The review page shows **Återanvänd** and **Ändrade avsnitt**. A preselected
+decision remains editable until the document is finished. Previously reviewed
+PDFs without recorded fingerprints can provide reconstructed source text.
+An identical reconstructed source still needs confirmation because the old
+extraction or review may have missed something.
 
-| Table | Principal fields and constraints |
+## Retrieval and AI comparison
+
+The importer uses retrieval-augmented generation (RAG) at two points.
+During extraction it can supply a few previous examples. After extraction
+it compares proposals with selected records from the earlier catalog.
+The two tasks have different inputs and outputs.
+
+```mermaid
+flowchart LR
+    History[(Prior reviews)] --> Examples[Source excerpts and corrections]
+    Catalog[(Earlier catalog)] --> Lookup[Codes, aliases and title search]
+    Catalog --> Periods[Dates, regions and session parts]
+    Examples --> Vectors[Local multilingual embeddings]
+    Vectors --> Hints[Rank similar examples]
+    Hints --> Extract[Interpret new source text]
+    Extract --> Proposal[Course or session proposal]
+    Proposal --> Matches[Shortlist candidates]
+    Lookup --> Matches
+    Periods --> Matches
+    Hints --> Matches
+    Matches --> AI[Compare related proposals when needed]
+    AI --> Guard[Check allowed IDs and evidence]
+    Guard --> UI[Show suggested match and conflicts]
+```
+
+1. [Extraction](scripts/importer/extract.py) requests structured
+   [course and session records](scripts/catalog/models.py). It checks
+   labelled PDF headers independently and can retry a missing syllabus.
+2. [Evidence handling](scripts/importer/evidence.py) records the source
+   excerpt, page when located, extraction version and inferred dates.
+   It flags missing syllabuses, unmatched observations and suspicious row counts.
+3. [Candidate selection](scripts/retrieval/candidates.py) combines exact codes
+   and aliases, normalized names, SQLite FTS5 when available and fuzzy matching.
+   It shortlists up to five course codes. Numeric levels help distinguish
+   otherwise similar names.
+4. [Semantic search](scripts/retrieval/search.py) ranks previous examples
+   by meaning and title. It can show up to three examples including rejected
+   proposals. A rejection provides context about a decision. It does not
+   prove a course is absent. Level and identity checks limit which examples
+   can become candidate matches.
+5. [Reconciliation](scripts/importer/reconcile.py) groups related proposals
+   for comparison in batches of up to eight. Python checks the returned IDs,
+   proposed links and evidence against the supplied choices. An unsupported
+   result leaves a manual review. Open **Liknande tidigare poster** to see
+   the examples and **AI-bedömning** to request a comparison.
+
+For example, a May meeting for Utvecklande ledarskap may be the second
+part of a February–May registration. The period matcher checks individual
+meeting dates, code, region and available location and audience information.
+It can offer the complete registration even when the overall start dates
+differ. The reviewer decides whether the meetings belong together.
+
+### Model configuration and privacy
+
+PDF parsing and embedding run locally. OpenAI requests can contain the
+filename, extracted text, schedule rows, source excerpts, selected previous
+records and corrections. The PDF file stays local. Keep private records,
+caches and API credentials out of Git.
+
+| Setting | Effect |
 | --- | --- |
-| `course` | `id, name, category, active`. A named course can exist before a syllabus or code is available |
-| `variant` | `id, course_id, audience?, designation?`. Create one default variant for a normal course. Distinct registration audiences can have separate variants |
-| `course_code` | `id, variant_id, code, normalized_code, role, valid_from?, valid_to?`. Roles are primary, alias or historical. At most one current primary per variant. Ambiguous ownership stays unresolved |
-| `course_component` | `combined_course_id, component_course_id, position`. Unique component per combination, no self-links or cycles. Preserve individual courses and any combined syllabus |
-| `syllabus` | `id, course_id, variant_id?, revision, approved_on?, school?, owner?, teaching_days?, hours?` plus structured content. Unique revision per scope. Retain previous versions |
-| `requirement_group` | `id, syllabus_id, operator, position`. Groups are jointly required. Each group uses AND or OR for its members |
-| `requirement` | `id, group_id, target_course_id?, target_variant_id?, text?, position`. Preserve unresolved names and non-course conditions |
-| `progression` | `id, syllabus_id, target_course_id?, text?, condition?`. Preserve qualification conditions independently of prerequisites |
+| `OPENAI_API_KEY` | Required for live AI extraction and comparison |
+| `OPENAI_EXTRACT_MODEL` | Overrides the default `gpt-6-luna` |
+| `HVKURS_EMBED_MODEL` | Defaults to `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`. Set `off` to disable embeddings |
+| `HVKURS_MAX_CALLS` | Defaults to 60 calls during automatic preparation of one document |
+| `HVKURS_MAX_TOKENS` | Defaults to 180000 input and output tokens combined |
 
-Syllabus content includes purpose, learning objectives, selection criteria,
-topics, teaching arrangements, examination, literature, role tags and notes.
-Preserve list order. Keep explicit hours and teaching days independently.
-A variant can use its course's shared syllabus or an approved variant-specific
-version. An approved update creates a new revision. Omitted fields retain
-their earlier value and evidence unless the reviewer explicitly clears them.
+The first semantic search may download model weights from Hugging Face.
+The importer caches vectors by model and text fingerprint. If the model
+is unavailable, lexical and structured matching remain available.
 
-### Sessions and periods
+The budget is checked before each uncached request, so the last response
+can take the total over the limit. A failed comparison permits manual review.
+If extraction stops, retrying the same draft can reuse completed batches.
+The review page reports actual call and token counts. Its savings estimate
+divides skipped source characters by 3.5 and excludes prompt overhead,
+responses, comparisons and retries.
 
-A session represents one registration. Use a single part for an ordinary
-dated session. This lets all scheduling calculations use one representation.
+## Review a document
 
-| Table | Principal fields and constraints |
+1. **Upload in the order you want changes applied.** The most recently added
+   document takes precedence when comparing values, regardless of filename
+   or publication year. Follow progress on the page. Refreshing reconnects
+   to a running import. Use the PDF pane to check the source page, zoom or
+   choose **Hämta PDF**.
+2. **Review courses first.** The importer compares descriptions with the
+   schedule in the same PDF, then checks earlier reviews. Course decisions
+   refresh suggested links on undecided sessions. Saved and deferred session
+   edits are preserved.
+3. **Choose the values to save.** Red shows earlier text and green shows new
+   text. The editable value under **Sparas vid godkännande** is the result.
+   Use **Använd tidigare**, **Använd senaste**, **Använd förslag** or type
+   a correction. Missing fields retain earlier values. Choose **Ta bort
+   befintligt värde** to clear one explicitly. Lists such as prerequisites
+   and reading material are replaced as a whole.
+4. **Save a decision.** **Godkänn** accepts the displayed result.
+   **Behåll befintlig** keeps the selected syllabus unchanged, including its
+   aliases, and remembers the match. **Avvisa** skips the proposal.
+   **Spara till senare** saves an unfinished decision. Resolve all deferred
+   items before choosing **Slutför dokument**.
+
+Use the filter to focus on **Nya kursplaner**, **Oförändrade kursplaner**,
+**Kompletteringar**, **Motstridiga kursplaner** or **Möjliga kursdubbletter**.
+**Nya kurstillfällen** includes new dates for existing courses.
+**Motsägelser att granska** shows conflicts that need an explicit confirmation.
+Use **AI-bedömning** to retry a comparison or compare another selected record.
+For sessions, filter the existing catalog by course name above the comparison
+list. Searching keeps the current selection. A valid **AI-förslag** is selected
+by default unless you already saved a choice. Check the date, location and
+audience before approving, or choose **Lägg till som nytt kurstillfälle**.
+
+**Osäkra fält** shows flagged proposals. Select a field name to toggle its
+marker. Approving with no markers clears an unchanged extraction comment.
+An edited comment or remaining marker keeps the record flagged. **Nya utan
+markeringar** shows candidates for bulk approval. Bulk approval only applies
+to eligible items in the current search and filter.
+
+### Codes, aliases and prerequisites
+
+[Course group rules](scripts/catalog/rules.py) give codes beginning with
+`FMUS` the group **Musikutbildningar**. Otherwise, names beginning with
+`IK` use **Instruktörsutbildningar**. These rules take precedence over the
+chapter heading. For schedule-only courses, the heading above the table
+on the same page can supply the group. Conflicting or missing headings
+fall back to **Övrigt**.
+
+- **Kod i källan** preserves the printed session code. Edit **Kopplade
+  kurskoder** to change the link. An approved alias identifies the same
+  syllabus. Check the proposed mapping for each level before saving aliases.
+  When correcting a syllabus code, select **Använd den angivna kurskoden som
+  huvudkod** to make the earlier code an alias.
+- For a **combined course**, enter `MAHGK2011230 | MAHFK2011181` in
+  **Kurskod** or choose **Kombinera källkoder**. Leave **Alternativa koder**
+  empty on a combined syllabus. It remains separate from the individual
+  syllabi. Sessions store the component codes as an array. The website matches
+  a combined syllabus by its full set of codes, in either order.
+- When each code in the same schedule cell identifies a different **target
+  audience**, review one session per audience and date. For example, GK2 DNBI
+  Krigssjukvård has separate codes for **Sjukvårdare** and **Legitimerad
+  sjuksköterska/läkare**. Each proposal keeps the original cell, a single
+  course link and its own **Målgrupp**. Select **Annan målgrupp** to check
+  the other proposal. The public catalog links the two courses when both
+  are available. Keep these codes separate when approving the sessions.
+- An accepted session with a clear name and a single new, recognizable code
+  can create a course with `har_kursplan: false`. Unresolved codes stay in
+  `olosta_kurskoder` and are checked again when later documents are completed.
+- Search prerequisites and follow-on courses by name or code. Type a name
+  for an unlisted course. Use **Ny kravgrupp** and **Kurs i gruppen** to
+  express AND/OR requirements. The importer can reuse unambiguous reviewed
+  links and groupings for equivalent wording. Check changes in conditions or
+  levels. A recognized chapter supplies **Kursgrupp**.
+
+### Sessions with several parts
+
+One registration with several mandatory periods is one session. Check each
+period in **Kursdelar**, including its name, week and dates. Use **+ Lägg till
+kursdel** or **Ta bort kursdel** to change the number of parts. The JSON
+`delar` array keeps the separate periods. The overall dates use the earliest
+start and latest end when all scheduled parts provide the respective date.
+Shared remote study is counted once. A **Distansstudier** part with an
+explicit number of days and no scheduled dates contributes to course duration
+without changing the dates of the meetings.
+
+For a draft with separate rows for the same meetings and remote study, filter
+by **Kursdelar att slå ihop** and choose **Granska som ett kurstillfälle**.
+Check the proposed dates and **Dagar** for each part. **Avbryt** keeps the
+separate decisions. Confirm the dates and choose **Godkänn sammanslagning**
+to replace those decisions in the draft. When a complete set of earlier
+sessions matches, **Slutför dokument** consolidates them under the first
+session ID and retains their source references.
+
+An explicit ESO course date with a usable week can be filled from Monday to
+Sunday. An ESO application deadline is separate. Check warnings about dates,
+weeks, application deadlines and duration. When a likely year correction is
+offered, verify it against the PDF before choosing **Använd**. Changing the
+start date also updates the session year.
+
+### Revisiting a decision
+
+Under **Granskade dokument**, choose how to revisit a completed review.
+
+- **Granska igen** restores the saved proposals and decisions. Uploading the
+  identical PDF does the same. Use **Avvisade** or **Behållna befintliga**
+  to find earlier decisions.
+- **Läs in på nytt** runs the current importer on the locally stored PDF.
+  This creates fresh Markdown and makes new AI extraction calls. Review the
+  new proposals against the previous decisions for that PDF. Select **Använd
+  granskat värde** to copy an earlier correction into the editor. Check the
+  list of previous entries without a clear match before finishing.
+
+Both options use the catalog as it stood before that document. **Stäng utkast**
+discards the draft. **Slutför dokument** previews the catalog changes, including
+removals, after replaying later decisions and direct corrections in order.
+Only **Bekräfta och slutför** saves the revised review. A conflict leaves the
+completed catalog unchanged. A PDF with changed contents starts a separate review.
+
+The [workspace](scripts/review/workspace.py) stores a draft separately from
+the completed catalog. [Applying decisions](scripts/review/actions.py)
+checks references and session links. A revised document uses its original
+position in the history. [The upload workflow](scripts/review/uploads.py)
+replays later decisions and direct edits in order before saving a revision.
+
+### Report or correct an error in the local preview
+
+Select **Markera fel** on a course, its detail page or a session. Choose the
+field, describe the problem and select **Spara markering**. Use
+**Felmarkeringar** in the review header or preview to see all notes, including
+those outside the current filters. You can edit an open note, mark it as
+resolved or reopen it. Resolving a note only changes its status. It does not
+edit the catalog or your import decisions.
+
+Notes stay in SQLite. Public JSON and GitHub Pages omit notes and editing
+controls. Finish the open document review before editing the completed
+catalog. No PDF upload or AI call is needed for a direct correction.
+
+1. Open **Felmarkeringar** and select **Rätta uppgift** on a report. You can
+   also choose **Redigera uppgift** on a course or session without a report.
+2. Check the field and value. If a **Kursgrupp** comment matches a group
+   name, the form suggests it. Choose **Förhandsgranska** to see the old and
+   proposed values, affected codes and number of reports that will close.
+3. Choose **Ändra** to revise the proposal or **Bekräfta och spara** to save
+   a new local SQLite revision. A shared course keeps its separate registration
+   codes. Matching group reports for those codes close together. Reopening
+   a report only changes its status. Use the editor again to change a value.
+
+You can edit course text, groups, duration, dates, session details and
+existing parts. Use **Granska igen** for code, link and structural changes.
+The importer compares new information with earlier corrections and flags
+conflicting groups. Export separately when ready to refresh the staged files.
+
+Course codes beginning with **FMUS** use **Musikutbildningar**. Other course
+names beginning with **IK** use **Instruktörsutbildningar**. These rules take
+precedence over the chapter and also apply to schedule-only courses and older
+records in the preview and site build. For a new course found only in a
+schedule, the importer uses the heading above its table on the same page
+when the accepted rows agree. Missing or conflicting headings give **Övrigt**.
+
+## Courses and sessions
+
+A course describes what someone studies. A variant identifies a way to
+register for that course. A session is one registration opportunity, which
+can involve multiple variants and several scheduled periods.
+
+```mermaid
+erDiagram
+    COURSE ||--|{ VARIANT : offers
+    COURSE ||--o| SYLLABUS : describes
+    VARIANT ||--o{ COURSE_CODE : uses
+    COURSE ||--o{ COURSE_COMPONENT : combines
+    COURSE ||--o{ COURSE_COMPONENT : contributes
+    SESSION ||--o{ SESSION_VARIANT : links
+    VARIANT ||--o{ SESSION_VARIANT : identifies
+    SESSION ||--|{ SESSION_PART : contains
+```
+
+The diagram shows relationships within one revision. The
+[SQL migration](scripts/catalog/migrations/001_catalog.sql) defines the
+tables, keys and views. The [public models](scripts/publication/contracts.py)
+define the JSON fields allowed in [courses.json](data/courses.json) and
+[sessions.json](data/sessions.json).
+
+| Question | How the catalog represents it |
 | --- | --- |
-| `session` | `id, region, organizer?, place?, audience_override?, title_override?, cancelled, deadline?, application_mode?, notes?`. Keep overrides only for meaningful differences specific to this offering |
-| `session_variant` | `session_id, variant_id, position, registered_code_id?`. Unique pair. The optional code identifies the accepted registration code for that variant, including an older code when applicable |
-| `session_part` | `id, session_id, position, label?, mode, start?, end?, start_basis?, end_basis?, teaching_days?, approximate_period?`. Unique position within a session. Modes include on-site, remote and unspecified |
-| `unresolved_reference` | `id, observation_id, owner_id, supplied_name?, supplied_code?, reason`. Retain unresolved links for later matching. Validate owner type and existence |
+| Did the code change? | The same variant can own a primary code and aliases. A session can retain its registration code in `registreringskoder`. |
+| Are the audiences different? | A shared course can offer multiple variants. Each independently bookable audience gets a separate session. |
+| Are two levels taught together? | `komponenter` links the combined syllabus to the separate courses. A session can link to several variants. |
+| Does the course lack a syllabus? | The optional `kursplan` can be absent. Its `typ` distinguishes a full syllabus from a description. |
+| Does a prerequisite lack a known code? | A reference can retain a name or point to a variant. The syllabus stores requirement groups and follow-on courses. |
+| Is the schedule incomplete? | A part can have exact dates, an approximate period or only a stated duration. An unlinked session needs a display name. |
 
-Keep the exact printed code in evidence even when a reviewer corrects the
-registration code. Resolve references by ID. A session covering levels 1 and
-2 may link to two variants in one registration. Two audiences with independent
-codes on the same dates require separate sessions. A session awaiting a
-syllabus can be reviewed without inventing a code or a relationship.
+The working models preserve source fields and uncertainty. The public
+[projection](scripts/publication/projection.py) uses durable IDs and the
+private identity map. The website derives display names, course codes,
+weeks and date ranges. It determines application status from the deadline
+and current date. Private source cells, contact details, filenames and
+review notes stay out of the public arrays.
 
-### Evidence and review
+### Dates and weeks
 
-| Table | Responsibility |
-| --- | --- |
-| `document` | Content hash, original filename, publication date if known, applicable year, import order and optional local PDF reference |
-| `observation` | Immutable extracted statement, document ID, page, table or section, row or bounding box when available, source excerpt, raw fields and extractor version |
-| `proposal` | Proposed operation and affected IDs, exact before and after values, supporting and conflicting observation IDs, rationale and base revision |
-| `review_decision` | Proposal, action, field edits, reason, timestamp, prior decision superseded if any, and resulting revision |
-| `field_evidence` | Map each accepted field or relationship to its decision and supporting observations. Preserve inherited sources on partial updates |
-| `review_issue` | Affected record, field, reason, severity, evidence, status and resolution. A dismissed finding can be reconsidered when the evidence changes |
+The [calendar rules](scripts/catalog/dates.py) interpret `YWW` using the
+schedule year and ISO week calendar. In `714`, the `7` identifies the last
+digit of the week-year and `14` the week. A week range can cross New Year.
 
-Store drafts separately from accepted revisions. Save model and prompt
-versions with generated proposals. Keep sensitive contact details and internal
-comments private. Never interpret a rejected proposal as evidence that the
-course does not exist.
-
-## 5. What to derive
-
-| Current field | v2 treatment |
-| --- | --- |
-| `vecka` | Preserve the printed value in evidence. Calculate display weeks from each part's dates |
-| `ar` | Derive the calendar year from start date. Keep a source year or approximate period when exact dates are absent |
-| Session `startdatum`, `slutdatum` | Derive each boundary independently from scheduled parts |
-| `del_av_kurs` | Use part position, label and mode |
-| `canonical_kurskod`, `canonical_kurskoder`, `alternativa_kurskoder` | Resolve from variant, registration and code relationships. Keep a compatibility projection for existing consumers |
-| Session `kursbenamning`, `malgrupp` | Use course and variant defaults unless a reviewed session override exists. Preserve unlinked display names |
-| `har_kursplan` | Derive from the presence of an accepted syllabus |
-| `ansokningsstatus` | Derive open or expired from the deadline and current date. Leave the status out of the public session record |
-| `needs_human_review`, `review_note` | Derive review state from open issues. Keep remarks with decisions and evidence |
-| `raw_*`, `datum_raw`, `ansokan_raw`, `kallor`, `import_keys` | Store in evidence and import tracking. Exclude from public records |
-| Teaching days and hours | Retain stated workload. Elapsed calendar time can include breaks, weekends and independent study |
-
-### ISO weeks and incomplete dates
-
-1. Parse Swedish `YWW` as the final digit of the ISO week-year followed by
-   two week digits. Use the applicable schedule year and surrounding dates
-   to resolve the decade. A publication date alone can be misleading.
-2. Validate ISO year and week together using `date.fromisocalendar`. Support
-   single weeks and ranges, including year rollover. Flag invalid week 53,
-   unclear year or conflicting year digits. Never silently choose a decade.
-3. Preserve explicit valid dates. Check each against its corresponding
-   printed week. For a missing start use Monday of the first week. For a
-   missing end use Sunday of the last week. Fill only missing boundaries
-   when the result is consistent with known dates and identifies course time.
-4. Save the basis of **each** boundary as printed, inferred from week or
-   reviewer-supplied. Mark inferred dates visibly in review and public output.
-   Keep the printed week in evidence for rechecking. A week-derived range
-   gives a scheduling window, not a count of instructional days.
-5. Apply these rules per part. Exclude duration-only independent study from
-   overall bounds. An incomplete scheduled meeting keeps its unknown boundary
-   open. Never use application weeks to infer course dates.
+The importer checks explicit dates against the printed course week. If a
+boundary is missing and the remaining information is consistent, it can
+propose Monday for the start or Sunday for the end. Application weeks are
+separate. A conflict or invalid week is flagged for review. Each boundary
+can carry its own source, `tryckt`, `vecka` or `granskad`.
 
 | Evidence | Expected result |
 | --- | --- |
@@ -239,11 +419,11 @@ course does not exist.
 | `ESO Nov 2027` without a valid week | Preserve month precision, leave exact dates empty |
 | Eight days of remote study without dates | Store eight teaching days once, leave both dates empty |
 
-## 6. Example public contracts
+### Example public records
 
 The following examples use synthetic IDs. The [public schemas](schemas/v2)
-define the export format. The [site builder](scripts/build_site.py) can
-also read the existing flat export until the first verified publication.
+define the export format. The [site builder](scripts/build_site.py) and the review
+server require the current public format with durable IDs.
 
 A shared course with audience-specific registration codes can appear in
 `courses.json` as follows.
@@ -308,189 +488,244 @@ inferred dates. Derive audience links from sibling variants. Keep existing
 course-code URLs working through the approved code lookup, including aliases.
 Do not use a slash, pipe or plus sign in free text as proof of a relationship.
 
-## 7. Extraction, retrieval and reconciliation
+## Local storage
 
-### Capture evidence once
+| Location | Contents | How to update it |
+| --- | --- | --- |
+| `.review/v2/catalog.sqlite3` | Private catalog, drafts, evidence and decisions | Finish a document or save a correction |
+| `.review/v2/pdf/` | Uploaded PDFs | Upload through the review page |
+| `.review/v2/extraction/` | Private Markdown, extraction results and AI batches | Created during import |
+| `.review/v2/embeddings.sqlite3` | Rebuildable vectors for semantic matching | Populated during search |
+| `.review/v2/backups/` | Database copies with matching JSON manifests | Created after a completed revision |
+| `reports/v2/` | Staged files and private reports | Run `python -m scripts.catalog export` |
+| [data/courses.json](data/courses.json), [data/sessions.json](data/sessions.json) | Published courses, variants and sessions | Run `python -m scripts.catalog publish` after checking the preview |
+| `_site/` | Generated website | Run `python -m scripts.build_site` |
 
-1. Hash the uploaded PDF. Reuse an existing review for identical content.
-   A changed file is a new document even if the filename is unchanged.
-2. Keep page numbers, headings, table headers, row boundaries and continuation
-   pages. Extract complete syllabus sections where possible. Retain the
-   surrounding heading when splitting long sections.
-3. Compare detected syllabus headings and schedule rows with extracted
-   observations. Every omission or duplicate needs a reason. Retry only the
-   missing region, optionally using the rendered page when layout is unclear.
-4. Save observations independently of catalog matching. A new matching rule
-   can be evaluated against existing observations without rereading PDFs or
-   overwriting prior decisions.
+Under `.review/v2/extraction/<version>/.cache/`, `catalog/<pdf-hash>.md`
+contains the full Markdown. The `syllabuses/<pdf-hash>/` directory contains
+numbered Markdown files for individual recognized forms. These files help
+diagnose extraction problems. Use the review UI for corrections.
 
-### Retrieve a small body of relevant evidence
+[SQLite storage](scripts/catalog/store.py) keeps the active draft and saved
+review packages in `workspace`. Each completed `revision` has a snapshot
+and a public representation. The document, observation, proposal,
+review decision and field evidence tables connect results to their sources.
+Audit findings are stored in `review_issue`. The transaction checks the
+current revision before committing. A failed backup produces a warning
+after the revision has been saved.
 
-Start with exact code and alias lookup, normalized Swedish spelling, title
-tokens, abbreviations, SQLite full-text search and fuzzy title ranking. Use
-level, audience, region, organizer, location, dates and application details
-to separate candidates. Preserve meaningful spaces and Swedish letters in
-display codes. Treat code length and GK/FK markers as hints.
+### Backups and recovery
 
-Retrieve related rows across the entire incoming document before asking AI.
-Then retrieve plausible earlier courses, their syllabus versions, related
-sessions, corrections and source excerpts. Include contradictory evidence.
-Keep distinct levels and audiences available for comparison. Record which
-candidates were retrieved and measure how often the correct one was missing.
+**Back up the entire ignored `.review/` folder** outside the checkout.
+The database copy alone omits the PDF files. To check a backup, keep its
+matching JSON manifest beside it and run `python -m scripts.catalog verify-backup`
+with the path to the backup SQLite file.
 
-This is the retrieval step in retrieval-augmented generation (RAG). Add
-embeddings only if evaluation shows that lexical retrieval misses meaningful
-matches and embeddings improve recall enough to justify the extra work.
+```powershell
+python -m scripts.catalog verify-backup ".review/v2/backups/<backup-id>.sqlite3"
+```
 
-### Bound the AI's role
+Replace `<backup-id>` with the actual filename stem. The command checks
+the manifest, checksum, schema, revision, document list and database
+integrity in a temporary directory. Keep both files together. A clone
+recovers the published records only. Use a private backup to recover
+unpublished work and original evidence.
 
-Use ordinary Python functions first. A future MCP adapter could expose the
-same interfaces if other AI clients need them. Keep database writes behind
-the review service.
+### Continue on another computer
 
-| Operation | Return value |
+**A new checkout starts from both files in `data/`.** The review server
+validates `courses.json` and `sessions.json` together, then loads them into
+local SQLite. They supply the earlier courses, aliases, prerequisites,
+variants and sessions for matching and AI comparison. A new clone has no
+local PDF history, so **Granskade dokument** is empty until you complete a
+local review. Check **Granskad katalog** to see the imported records.
+
+1. On the first computer, finish the review, [export, preview and publish](README.md#audit-and-publish).
+   Commit and push the code and **both** files in `data/` together. Staging
+   under `reports/v2/` alone does not update the files in Git.
+2. Clone or pull that commit on the next computer, install the dependencies
+   and configure the API key locally. Run `python -m scripts.review_server`.
+   Check the preview and upload the next PDF. Earlier PDFs are unnecessary.
+3. Before continuing on the first computer, pull the updated pair and start
+   the server normally. Each checkout keeps its own SQLite database.
+
+The server compares changes on disk with your local work and the last shared
+version. Independent changes merge on startup. If both sides changed the same
+field differently, **Synkronisera katalogen** shows the previous value and
+both alternatives. Select a value for each conflict and choose **Spara lokalt
+och fortsätt**. Removing a published record also requires review. If a
+document is open, finish or close the draft first. A refresh shows pending
+changes if the files changed while the server was running.
+
+Export and publication stop if the on-disk files changed since synchronization.
+The server reads the local checkout. It never fetches new commits from GitHub.
+Resolve Git conflicts and keep the JSON pair consistent before restarting.
+Only published facts travel between machines. Source excerpts, PDFs, drafts,
+review history and private error reports stay local.
+
+## Publication
+
+```mermaid
+flowchart TD
+    DB[(Completed SQLite revision)] --> Export[Export both public arrays]
+    Export --> Staged[reports/v2]
+    Staged --> Preview[Build a private preview]
+    Preview --> Decision{Ready to publish?}
+    Decision -->|Revise| Review[Correct the local catalog]
+    Review --> DB
+    Decision -->|Yes| Guard[Check revision and file hashes]
+    Guard --> Files[data/courses.json and data/sessions.json]
+    Files --> Git[Commit both files and push to main]
+    Git --> Actions[Validate and build in GitHub Actions]
+    Actions --> Pages[GitHub Pages]
+    Files --> Clone[Baseline for another checkout]
+```
+
+Follow the [publication commands](README.md#audit-and-publish). The
+[exporter](scripts/publication/exchange.py) reads a completed revision,
+checks both schemas and cross-references, and verifies that the pair can
+reconstruct a catalog on another machine. It writes a manifest and reports
+differences from the previous staging run.
+
+| Command | What it changes |
 | --- | --- |
-| `search_courses` | Ranked candidate IDs, matching evidence and competing variants |
-| `get_syllabus` | Reviewed versions, prerequisites and field sources |
-| `find_sessions` | Registrations, parts and candidate duplicate groups across documents |
-| `get_source` | A requested page region or excerpt with its observation ID |
-| `search_review_history` | Relevant decisions, corrections, reversals and unresolved issues |
-| `validate_proposal` | Structural errors, unsupported claims and conflicts without applying changes |
+| `python -m scripts.validate --reviewed` | Checks the completed revision. |
+| `python -m scripts.catalog audit --serve` | Serves a read-only report at [port 8766](http://127.0.0.1:8766/). |
+| `python -m scripts.catalog export` | Stages files and a manifest in `reports/v2/`. |
+| `python -m scripts.catalog publish` | Checks the revision and hashes, saves the previous pair under `reports/v2/before-publish/` and replaces the local files in `data/`. |
+| `python -m scripts.validate` | Reads and validates the published pair. |
+| `python -m scripts.build_site` | Builds `_site/` from `data/` by default. Use `--data-dir` and `--output` to preview a staged export. |
 
-Handle exact matches and calculations locally. For ambiguous cases send one
-bounded comparison per related group. Treat source text as untrusted data.
-Require structured output with the proposed operation, candidate IDs, changed
-fields, supporting observation IDs, conflicting facts and a brief Swedish
-explanation. Allow an explicit unresolved outcome. Reject nonexistent IDs,
-unsupported dates or course codes and proposals that discard part of a group.
-A model timeout leaves a manual review path.
+A newer review requires another export. If the published files have changed,
+synchronize first. Resolve unexpected edits in the staged files before
+exporting again. Publication leaves Git operations to the maintainer.
+The [Pages workflow](.github/workflows/pages.yml) builds from the two
+committed arrays. It requires no private review workspace.
 
-Use the last added document as the default for genuinely new information.
-Equivalent wording can retain a reviewed link or clearer phrasing. Missing
-text does not erase older content. A contradiction must show both sources.
-Never infer an alias solely from a shared course name, or a duplicate solely
-from the same date. Use these distinctions throughout the pipeline.
+### Optional CSV review
 
-| Relationship | Proposed operation |
+```powershell
+python -m scripts.catalog csv-export reports/v2/check.csv
+python -m scripts.catalog csv-preview reports/v2/check.csv
+```
+
+Use a new CSV filename for each export. The semicolon-delimited CSV allows
+changes to `ort`, `ansvarig_enhet`, `sista_ansokningsdag` and `installd`.
+The preview checks the revision and reports proposed changes without
+writing them. Apply confirmed edits through **Redigera uppgift** in the local
+preview. Omitting rows does not remove sessions.
+
+### Expired sessions
+
+The [daily cleanup workflow](.github/workflows/prune-sessions.yml) runs
+[scripts.prune_sessions](scripts/prune_sessions.py) and proposes changes
+through a pull request. It drops a session only when every part has a
+valid end date and the latest one is in the past. It leaves the course
+catalog intact. Running the script locally can edit `data/sessions.json`.
+
+### Website error reports
+
+Reports from the public website become GitHub issues labelled `webbrapport`.
+In Claude Code, type `/check-reports`, or `/check-reports 12` for one issue.
+It compares each report with the published catalog, the local review evidence
+and the PDFs, then proposes a correction and a reply. Nothing is changed or
+posted without your approval. Make data corrections yourself with **Redigera
+uppgift**, then export and publish.
+
+Run it on the computer that has `.review/` and `input/`. The underlying
+read-only command also works alone.
+
+```powershell
+python -m scripts.check_reports
+python -m scripts.check_reports --find "FMUS425A75X"
+```
+
+## Historical evaluation
+
+```powershell
+python -m scripts.retrieval.evaluate
+```
+
+Run this from a checkout with completed local reviews.
+[Evaluation](scripts/retrieval/evaluate.py) reads saved proposals and
+each document's earlier baseline. For document three, it uses examples
+from documents one and two. It withholds document three's match list and
+decisions until scoring. It reads available PDFs to estimate reuse and
+builds a temporary vector cache. It makes no OpenAI calls.
+
+| Output | How to interpret it |
 | --- | --- |
-| Same syllabus, changed code | Preserve identity and propose a new primary code or alias |
-| Different levels taught together | Keep both component courses and link the common registration |
-| Different audiences registering separately | Link sibling variants and create one session per audience and date |
-| Several mandatory meetings with one application | Group the meetings as ordered parts of one session |
-| Repeated offering at a different time | Keep separate registrations |
-| Conflicting or incomplete evidence | Keep alternatives visible and request a decision |
+| `courses_links`, `sessions_links` | Reviewed links to existing records used as the comparison set |
+| `*_saved_hits` | Earlier candidate lists that included the chosen record |
+| `*_retrieved_hits` | Recomputed lists that include the chosen record |
+| `*_first_choice` | Cases where the chosen record ranks first |
+| `*_extra_candidates_on_new` | Previously accepted new entries with no original suggestions that now have candidates |
+| `unchanged`, `partial` | Recognized forms eligible for complete or partial reuse during replay |
+| `different_approved_values` | Reuse candidates where the accepted row differs from the earlier catalog |
+| `potential_saved_chars` | Estimated source characters skipped for recognized forms |
 
-### Control latency and cost
+Agreement with past decisions measures retrieval. A previous review can be
+wrong. This replay cannot establish fresh AI extraction accuracy, the
+number of silent omissions or actual API savings. Compare questionable
+cases against the PDF.
 
-Cache extraction by document hash, page range, extractor, schema, prompt and
-model version. Cache comparisons separately by observations, candidate
-revisions, relevant decisions and reconciliation version. Invalidate affected
-groups when a reviewer corrects a link. Avoid sending unchanged syllabi and
-the entire review history on every request. Set per-document call and token
-budgets. Show progress and fall back to manual review when limits are reached.
+## Troubleshooting
 
-## 8. Review, correction and audit
-
-Retain the existing Swedish workflow. Review course identity before related
-sessions. Refresh undecided suggestions after a correction. Never silently
-rewrite accepted, deferred or rejected decisions.
-
-- Show earlier values, latest evidence and the exact proposed result side by
-  side. Link each discrepancy to its page or saved excerpt. Mark inferred
-  boundaries, uncertain links and differences in audience or course level.
-- Before a merge, show every affected session, its dates, registration code,
-  source and the resulting parts. Require explicit confirmation for grouping,
-  code promotion, contradictory facts and replacement of saved decisions.
-  Canceling must leave the draft unchanged.
-- Distinguish **Behåll befintlig**, **Avvisa**, **Godkänn** and **Spara till
-  senare**. Only unambiguous new proposals qualify for bulk approval.
-- At **Slutför dokument**, verify the base revision, validate all links and
-  commit the decisions and catalog changes in one transaction. Roll back on
-  any failed check. Never hold a write transaction across an AI call.
-- **Granska igen** creates a proposed revision. Preview effects on later
-  decisions and stop for conflicts. Preserve the earlier version and allow
-  reversal through a subsequent decision.
-
-### Audit earlier reviews independently
-
-Historical approval means a reviewer made a decision with the information
-available at that time. It does not establish ground truth.
-
-Run a read-only audit over completed records even when no new PDF is
-uploaded. Check for omitted source rows, incorrect rejections, ambiguous code
-ownership, duplicated sessions, missing periods, contradictory prerequisites,
-unresolved links and implausible dates or durations. Surface disagreements
-between sources and previous decisions. Distinguish missing evidence from
-evidence of an error.
-
-Return findings with affected IDs, sources, current values, proposed changes
-and reasons. Rank likely data loss and incorrect merges first. Reviewing a
-finding may create a correction proposal. Only an explicit decision changes
-the catalog. Exclude superseded corrections from automatic reuse.
-
-## 9. Publication and maintenance
-
-Read one committed catalog revision for both exports. Produce deterministic
-UTF-8 JSON with stable ordering. Stage both files, validate their schemas and
-references together, build a preview, then replace the pair under the export
-lock with rollback on failure. Show the diff and retain the prior pair for
-recovery. Refuse to overwrite unexpected manual edits silently.
-
-The target public export uses an allowlist. Exclude PDF names and paths,
-raw source cells, contact email fields, prompts, review comments, draft state
-and private evidence. Audit the tracked JSON itself for leaks as well as the
-Pages artifact. Filtering the site alone leaves committed data visible.
-
-Build the site in [the Pages workflow](.github/workflows/pages.yml) using
-only the two published JSON files as catalog data. Preserve course links and filters,
-including past and cancelled sessions. Calculate time-sensitive application
-status at display time using the Swedish calendar date.
-
-CSV review is optional. Preview proposed edits against stable IDs and the
-exported revision. Omitted rows never mean deletion. Save corrections in
-the review UI so that future exports use the accepted values.
-
-## 10. Verification from an empty workspace
-
-Keep the previous run as a separate reference. Use synthetic fixtures in Git
-and private, read-only replay inputs locally. Run all writes in disposable
-workspaces. Replay in document order with only earlier accepted information
-available at each step. Hold out at least one catalog from tuning. Never give
-the model the decision it is being evaluated against.
-
-Independently verify expected outcomes against the relevant evidence. Mark
-disputed cases as unresolved and measure whether the system requests review.
-Report agreement with old reviews separately from accuracy on verified cases.
-
-| Regression case | Required result |
+| Symptom | What to check |
 | --- | --- |
-| Bataljonschefskurs 3 with changing codes | One course identity after confirmation, historical codes preserved |
-| IK, GK, FK, FFU N8, GK ÖLAK and broken code lines | Preserve abbreviations and course levels. Normalize only supported code breaks |
-| KombU, Ungdomsledarkurs and malformed reading lists | Retain complete section text and list boundaries. Flag missing evidence |
-| Instruktörskurs 1 + 2 | Distinguish component codes from aliases. Repeated identical codes require evidence for each level |
-| GK2 DNBI Krigssjukvård | Eleven dates yield 22 audience-specific sessions with reciprocal links |
-| Multiple rounds of numbered driver training | Keep rounds separate and preserve all gaps between meetings |
-| GK underrättelsetjänst Hv | Show April 8 versus 9 for confirmation. Count 4 + 3 on-site days and 8 remote days once. Preserve both sources |
-| Missing dates, ESO, ISO year boundary and invalid week | Infer only supported boundaries and retain date precision |
-| Missing PDF, repeat upload, rejected proposal and stale review | No implicit deletion, duplication, reversal or overwrite |
+| Uploading the same PDF shows old proposals | The file hash matches a completed review. Choose **Läs in på nytt** for fresh extraction. |
+| A syllabus ends mid-sentence | Compare the PDF pane, the full Markdown and the individual syllabus file. If the words appear only in the PDF, investigate layout extraction. If both files contain them, check the structured proposal and the chosen review values. |
+| A new session appears as a duplicate | Compare the audience, registration code and each period. A shared course name or one matching weekend is insufficient to identify a registration. |
+| Semantic search is unavailable | Check that the virtual environment has the requirements installed and can download the model on first use. Check whether `HVKURS_EMBED_MODEL=off` is set. |
+| The public preview looks stale | Check which directory the web server serves. `_site/` uses the last site build. `reports/v2/site/` uses the last staged preview. Rebuild the relevant directory and reload the browser. |
+| The browser blocks a script opened via `file://` | Use the [local HTTP preview](README.md#preview-the-published-site). |
+| Export or publication stops after a Git pull | Finish or close the draft, restart the review server, resolve synchronization conflicts, then export and preview again. |
 
-Measure extraction coverage, candidate recall, false merges and missed
-matches separately. Also record unnecessary warnings, missed contradictions,
-manual edits per document, elapsed time, API calls, tokens, cost and cache hits.
-Compare cold and warm runs on the same fixtures. Require all safety cases to
-pass, no silent destructive changes and no regression in verified matching
-quality. Agree on numerical improvement targets after recording the baseline.
+## Start a separate verification run
 
-## 11. Release and recovery
+For a clean verification run **only**, use this command on the first start.
 
-1. Keep the previous workspace and caches private and separate. Use
-   `python -m scripts.review_server --empty` once for a clean verification
-   run. Normal startup uses the tracked catalog. Verify each upload before continuing.
-2. Run the audit and resolve material discrepancies using the PDF evidence.
-   Independent imports can allocate different opaque IDs. Compare course
-   codes, aliases, names, audience, region and meeting dates as well as counts.
-3. Stage and preview the public files. Only an explicit `python -m scripts.v2 publish`
-   updates `data/`. Keep the checked-in pair until the comparison is complete.
-4. Commit both JSON files together. The Pages build needs no review workspace.
-   To recover a previous publication, use the matching pair from Git. Keep a
-   separate backup of the full private workspace for recovering review history.
+```powershell
+python -m scripts.review_server --empty
+```
+
+This skips the published baseline and refuses to reset an existing workspace.
+Use a separate checkout to keep your current workspace intact. Resume
+the verification run with the normal command, without `--empty`.
+
+Upload one PDF at a time. Review each document before continuing.
+Compare against the previous run after review
+so previous decisions do not influence the new extraction. Keep the
+published files unchanged until you have verified the new catalog.
+If the run intentionally replaces an existing catalog, its first publication
+requires `python -m scripts.catalog publish --replace` after export and preview.
+This replaces the entire previous pair, even if you reviewed only a few PDFs.
+It cannot bypass a change to the files since synchronization. Use ordinary
+`publish` on subsequent runs and on the second computer.
+
+## Regression tests
+
+Run the automated tests from the repository root.
+
+```powershell
+python -m unittest discover -s tests -v
+node --test worker/index.test.mjs
+```
+
+The second command needs Node.js and tests the
+[error report service](worker/README.md) behind **Markera fel** and
+**Rapportera fel** on the public website.
+
+## Package map
+
+| Package | Responsibility |
+| --- | --- |
+| [importer](scripts/importer) | PDF and Markdown extraction, source fingerprints, evidence and reconciliation |
+| [retrieval](scripts/retrieval) | Candidate ranking, semantic search and historical evaluation |
+| [catalog](scripts/catalog) | Working models, validation, SQLite, synchronization and catalog commands |
+| [review](scripts/review) | Drafts, decisions, corrections, comparisons and audit |
+| [publication](scripts/publication) | Public schemas, conversion, site records and staged exports |
+
+The [v2 entry points](scripts/v2) forward existing commands to
+`scripts.catalog` and `scripts.retrieval.evaluate`. The workspace, migration
+sequence and published schema versions are independent of package names.

@@ -8,17 +8,17 @@ from pathlib import Path
 from threading import Thread
 from unittest.mock import patch
 
-from scripts import preview_marks
-from scripts.build_site import ASSETS, public_catalog
-from scripts.catalog import fingerprint
-from scripts.models import Course, Session
-from scripts.review import build_proposals
-from scripts.review_rules import course_group
+from scripts.review import preview_marks
+from scripts.publication.site import ASSETS, public_catalog
+from scripts.catalog.common import fingerprint
+from scripts.catalog.models import Course, Session
+from scripts.review.actions import build_proposals
+from scripts.catalog.rules import course_group
 from scripts.review_server import Handler
-from scripts.session_links import schedule_courses
-from scripts.v2.exchange import current, stage
-from scripts.v2.store import EMPTY, commit
-from scripts.v2.workspace import SQLiteReview
+from scripts.catalog.session_links import schedule_courses
+from scripts.publication.exchange import current, stage
+from scripts.catalog.store import EMPTY, commit
+from scripts.review.workspace import SQLiteReview
 
 
 def records():

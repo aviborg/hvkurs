@@ -1,12 +1,12 @@
 import unittest
 from copy import deepcopy
 
-from scripts.audiences import audience_codes
-from scripts.build_site import public_catalog
-from scripts.models import Course, Session
-from scripts.review import apply_decisions, build_proposals
-from scripts.review_sessions import refresh_pending_combinations
-from scripts.validate import check_catalog
+from scripts.catalog.audiences import audience_codes
+from scripts.publication.site import public_catalog
+from scripts.catalog.models import Course, Session
+from scripts.review.actions import apply_decisions, build_proposals
+from scripts.review.sessions import refresh_pending_combinations
+from scripts.catalog.validation import check_catalog
 
 
 NAME = "GK2 DNBI Krigssjukvård"

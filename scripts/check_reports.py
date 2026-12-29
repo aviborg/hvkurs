@@ -8,10 +8,9 @@ from pathlib import Path
 from tempfile import mkdtemp
 from urllib.request import Request, urlopen
 
-from .build_site import read_catalog
-from .catalog import file_hash, normalize_code
-from .v2.publication import site_catalog
-from .v2.store import connection, load_public
+from scripts.catalog.common import file_hash, normalize_code
+from scripts.publication.projection import read_catalog, site_catalog
+from scripts.catalog.store import connection, load_public
 
 ROOT = Path(__file__).resolve().parents[1]
 ISSUES = "https://api.github.com/repos/aviborg/hvkurs/issues"
@@ -156,7 +155,7 @@ def check(issue, published, sources):
 
 def save_page(path, number):
     """Render one page as an image, since extracted text can mix up table columns."""
-    from .review_server import render_page
+    from scripts.review_server import render_page
 
     png, _ = render_page(path, number)
     target = Path(mkdtemp(prefix="check-reports-")) / f"page-{number}.png"

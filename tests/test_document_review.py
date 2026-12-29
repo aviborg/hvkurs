@@ -2,13 +2,13 @@ import unittest
 from copy import deepcopy
 from unittest.mock import Mock
 
-from scripts.document_review import session_checks, suggested_years
-from scripts.session_matching import link_courses
-from scripts.models import Course, Session
-from scripts.references import learn_edits, REQUIRED
-from scripts.review import apply_decisions, build_proposals
-from scripts.review_extract import ScheduleMatch
-from scripts.session_links import course_title, matching_titles
+from scripts.catalog.checks import session_checks, suggested_years
+from scripts.catalog.session_matching import link_courses
+from scripts.catalog.models import Course, Session
+from scripts.catalog.references import learn_edits, REQUIRED
+from scripts.review.actions import apply_decisions, build_proposals
+from scripts.importer.extract import ScheduleMatch
+from scripts.catalog.session_links import course_title, matching_titles
 
 
 def course(name, code="", **fields):

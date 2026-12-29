@@ -2,12 +2,12 @@ import json
 import unittest
 from datetime import date
 
-from scripts.session_matching import link_courses
-from scripts.review import apply_decisions, build_proposals
-from scripts.build_site import public_catalog
-from scripts.catalog import application_status
-from scripts.models import Course, Session, SessionPart
-from scripts.validate import check_catalog
+from scripts.catalog.session_matching import link_courses
+from scripts.review.actions import apply_decisions, build_proposals
+from scripts.publication.site import public_catalog
+from scripts.catalog.common import application_status
+from scripts.catalog.models import Course, Session, SessionPart
+from scripts.catalog.validation import check_catalog
 
 
 def course(code="ABC123", name="Testkurs", **changes):

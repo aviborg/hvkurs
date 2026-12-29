@@ -360,6 +360,13 @@ function render() {
     state.package.observations.length+" källposter",usage.calls+" AI-anrop",
     usage.hits+" cacheträffar",(usage.input_tokens+usage.output_tokens)+" token"
   ].join(" · ")));
+  if(state.package?.retrieval) {
+    const p=state.package;
+    const reused=p.items.filter(i=>i.reused && ["keep","accept"].includes(i.decision?.action)).length;
+    const changed=p.items.filter(i=>i.changed_sections).length;
+    info.append(el("p",[p.retrieval,reused+" återanvända",changed+" delvis ändrade",
+      "Uppskattat sparad källtext ≈ "+Math.round(p.saved_chars/3.5)+" token (före jämförelse)"].join(" · ")));
+  }
   const coverage=state.package?.coverage || [];
   if(coverage.length) {
     const box=el("details"), list=el("ul");
@@ -501,7 +508,8 @@ function renderItems() {
     const session=item.kind==="sessions";
     const kind=session?"Kurstillfälle":"Kursplan";
     const status=partOffer(item)?"Kan slås ihop":statusText[item.decision?.action] || (conflicts(item).length?"Motsägelse":item.matches.length?"Jämför":"");
-    const caption=!item.decision && item.category?categories[item.category]:
+    const caption=item.reused && ["keep","accept"].includes(item.decision?.action)?"Återanvänd · "+kind:
+      item.changed_sections && !item.decision?"Ändrade avsnitt":!item.decision && item.category?categories[item.category]:
       status?kind+" · "+status:session?"Nytt kurstillfälle":"Ny kursplan";
     b.append(el("small",[caption,row.canonical_kurskod || item.audience?.code || row.raw_kurskod,row.startdatum,item.page && "s. "+item.page].filter(Boolean).join(" · ")),
       el("strong",row.kursbenamning));
@@ -617,6 +625,19 @@ function renderPanel(item) {
     const links=(item.audience ? sessionCodes(row) : row.canonical_kurskoder).map(code=>referenceLabel({kurskod:code},choices));
     panel.append(el("p",links.length?"Kurskoppling · "+links.join(" | "):"Kontrollera kursnamn och kopplade kurskoder. En ny kurs kan registreras utan kursplan.",
       links.length?"resultInfo":"warning"));
+  }
+  if(item.reuse_source) panel.append(el("p","Identisk källtext · "+item.reuse_source.document+(item.reuse_source.page?" · s. "+item.reuse_source.page:"")));
+  if(item.changed_sections) panel.append(el("p","Ändrade avsnitt · "+item.changed_sections.map(k=>labels[k]||k).join(", ")));
+  if(item.examples?.length) {
+    const examples=el("details");
+    examples.append(el("summary","Liknande tidigare poster · "+item.examples.length));
+    for(const e of item.examples) {
+      examples.append(el("strong",e.title+" · "+(statusText[e.action]||"Katalog")));
+      examples.append(el("p",[e.document,e.page && "s. "+e.page,e.key].filter(Boolean).join(" · ")));
+      if(e.excerpt) examples.append(el("blockquote",e.excerpt));
+      if(e.changes?.length) examples.append(el("p","Tidigare ändringar · "+e.changes.map(k=>labels[k]||k).join(", ")));
+    }
+    panel.append(examples);
   }
   if(item.excerpt) panel.append(el("blockquote",item.excerpt));
   if(item.inferred) {

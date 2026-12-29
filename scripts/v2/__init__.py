@@ -1,1 +1,1 @@
-"""SQLite catalog, review evidence and version 2 publication contracts."""
+"""Compatibility entry points for the original v2 command names."""

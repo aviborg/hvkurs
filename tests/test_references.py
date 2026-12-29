@@ -2,11 +2,11 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from scripts.build_site import public_catalog
-from scripts.models import Course
-from scripts.references import Directory, PROGRESSION, REQUIRED, learn_edits
-from scripts.review import build_proposals, eligible, reconcile_catalog
-from scripts.review_extract import Suggestion, advise
+from scripts.publication.site import public_catalog
+from scripts.catalog.models import Course
+from scripts.catalog.references import Directory, PROGRESSION, REQUIRED, learn_edits
+from scripts.review.actions import build_proposals, eligible, reconcile_catalog
+from scripts.importer.extract import Suggestion, advise
 
 
 def course(code, name):
@@ -86,7 +86,7 @@ class ReferenceTest(unittest.TestCase):
         self.assertEqual(group["typ"], "OR")
         self.assertEqual([r["kursbenamning"] for r in group["alternativ"]], ["Nytt namn", "Extern"])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.ask")
     def test_ai_receives_only_relevant_corrections(self, ask):
         from pathlib import Path
         row = course("A1", "Test")

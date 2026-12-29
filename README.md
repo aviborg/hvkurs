@@ -5,6 +5,11 @@ syllabi and sessions as a static website.
 
 ## Start here
 
+The review server, site builder and validation commands are unchanged.
+The catalog CLI is now `python -m scripts.catalog`. Existing commands
+using `python -m scripts.v2` and `python -m scripts.v2.evaluate` still work.
+The package changes require no database or file migration.
+
 From the repository root, install the dependencies once in a Python 3.12
 environment. In PowerShell you can create and activate one with these commands.
 
@@ -102,13 +107,13 @@ when the accepted rows agree. Missing or conflicting headings give **Övrigt**.
 | `.review/v2/catalog.sqlite3` | Private catalog, drafts, evidence and decisions | Finish a document or save a correction |
 | `.review/v2/pdf/` | Uploaded PDFs | Upload through the review page |
 | `.review/v2/backups/` | Database copies with matching JSON manifests | Created after a completed revision |
-| `reports/v2/` | Staged files and private reports | Run `python -m scripts.v2 export` |
-| [data/courses.json](data/courses.json), [data/sessions.json](data/sessions.json) | Published courses, variants and sessions | Run `python -m scripts.v2 publish` after checking the preview |
+| `reports/v2/` | Staged files and private reports | Run `python -m scripts.catalog export` |
+| [data/courses.json](data/courses.json), [data/sessions.json](data/sessions.json) | Published courses, variants and sessions | Run `python -m scripts.catalog publish` after checking the preview |
 | `_site/` | Generated website | Run `python -m scripts.build_site` |
 
 **Back up the entire ignored `.review/` folder** outside the checkout.
 The database copy alone omits the PDF files. To check a backup, keep its
-matching JSON manifest beside it and run `python -m scripts.v2 verify-backup`
+matching JSON manifest beside it and run `python -m scripts.catalog verify-backup`
 with the path to the backup SQLite file.
 
 ### Start a separate verification run
@@ -132,7 +137,7 @@ document before continuing. Compare against the archived run after review
 so previous decisions do not influence the new extraction. Keep the
 published files unchanged until you have verified the new catalog.
 If the run intentionally replaces an existing catalog, its first publication
-requires `python -m scripts.v2 publish --replace` after export and preview.
+requires `python -m scripts.catalog publish --replace` after export and preview.
 This replaces the entire previous pair, even if you reviewed only a few PDFs.
 It cannot bypass a change to the files since synchronization. Use ordinary
 `publish` on subsequent runs and on the second computer.
@@ -248,6 +253,38 @@ removals, after replaying later decisions and direct corrections in order.
 Only **Bekräfta och slutför** saves the revised review. A conflict leaves the
 completed catalog unchanged. A PDF with changed contents starts a separate review.
 
+### Incremental imports and local search
+
+Each recognized syllabus has a Markdown file under
+`.review/v2/extraction/<version>/.cache/syllabuses/<pdf-hash>/`. The importer
+fingerprints the chapter, title, metadata and sections. It also indexes
+schedule rows with their table headings. A different chapter, ambiguous
+identity or structural change requires full extraction. **Läs in på nytt**
+deliberately bypasses reuse for the selected PDF.
+
+An identical source with a unique, still-current accepted record can appear
+as **Återanvänd** in the draft. Check it or change its decision before
+finishing. Older reviews without saved fingerprints require confirmation
+when the importer reconstructs their source from a local PDF. Only independent
+changed fields can be extracted separately. Check **Ändrade avsnitt** for
+these proposals. The saved token estimate uses 3.5 source characters per
+token and excludes prompts, replies, comparisons and retries. The request
+counter shows actual API usage.
+
+The first semantic search downloads the weights of
+`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` from Hugging
+Face. Embedding runs locally. The private, rebuildable vector cache is
+`.review/v2/embeddings.sqlite3`. Set `HVKURS_EMBED_MODEL=off` for lexical
+search only. If the model is unavailable the review page shows the fallback.
+Search includes course codes, aliases, names and individual session periods.
+Open **Liknande tidigare poster** for examples and earlier corrections.
+
+Run `python -m scripts.retrieval.evaluate` to compare matching against the completed
+local reviews. It uses saved proposals and each document's earlier catalog,
+withholds that document's decisions until scoring, and builds a temporary
+vector cache. It makes no OpenAI calls. Hit counts measure retrieval, not
+extraction accuracy. Character savings are estimates for recognized forms.
+
 ### What gets sent to AI
 
 The browser uploads the PDF to the local server. For recognized syllabus forms,
@@ -258,8 +295,8 @@ together when it fits in the 18,000-character limit and repeats the chapter
 heading when an AI request begins partway through a chapter.
 
 Extraction sends catalog text to the configured OpenAI API.
-Matching and comparison can send selected schedule rows, prior records and
-relevant corrections. AI suggestions never approve records.
+Interpretation and comparison can include selected previous examples,
+source excerpts, filenames, schedule rows, prior records and corrections. AI suggestions never approve records.
 
 The importer caches extractions and comparisons privately under `.review/v2/`.
 A cached extraction may still trigger a comparison request. Set `HVKURS_MAX_CALLS`
@@ -276,7 +313,7 @@ Use **Kontrollera först** for priority findings. Stop the audit with Ctrl+C.
 
 ```powershell
 python -m scripts.validate --reviewed
-python -m scripts.v2 audit --serve
+python -m scripts.catalog audit --serve
 ```
 
 Stage the two [public JSON arrays](schemas/v2) and build a private preview.
@@ -284,7 +321,7 @@ The export reports differences from the previous staging run and refuses
 to overwrite manual edits to staged files.
 
 ```powershell
-python -m scripts.v2 export
+python -m scripts.catalog export
 python -m scripts.build_site --data-dir reports/v2 --output reports/v2/site
 python -m http.server 8000 --bind 127.0.0.1 --directory reports/v2/site
 ```
@@ -293,7 +330,7 @@ Open `http://127.0.0.1:8000/`. When satisfied, stop that server and run the
 following commands to update the two tracked JSON files locally.
 
 ```powershell
-python -m scripts.v2 publish
+python -m scripts.catalog publish
 python -m scripts.validate
 python -m scripts.build_site
 git diff --stat -- data
@@ -302,15 +339,15 @@ git diff --stat -- data
 `publish` checks the staged files, database revision and current `data/`
 files. It saves the previous pair under `reports/v2/before-publish/`.
 It does not commit, push or deploy. Review and commit both JSON files
-together. The Pages workflow builds only from `data/`. The builder can read
-the existing flat JSON export until you replace it with a reviewed V2 pair.
+together. The Pages workflow builds only from `data/`. Both the review server
+and the site builder require the [current public schemas](schemas/v2).
 Private PDFs, SQLite files, caches, reports and API credentials stay local.
 
 ### Optional CSV review
 
 ```powershell
-python -m scripts.v2 csv-export reports/v2/check.csv
-python -m scripts.v2 csv-preview reports/v2/check.csv
+python -m scripts.catalog csv-export reports/v2/check.csv
+python -m scripts.catalog csv-preview reports/v2/check.csv
 ```
 
 Use a new CSV filename for each export. The semicolon-delimited CSV allows

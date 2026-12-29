@@ -1,12 +1,12 @@
 import unittest
 from copy import deepcopy
 
-from scripts.build_site import public_catalog
-from scripts.catalog import course_codes
-from scripts.session_matching import link_courses
-from scripts.models import Course, Session
-from scripts.review import apply_decisions, build_proposals, normalize_decision
-from scripts.validate import check_catalog
+from scripts.publication.site import public_catalog
+from scripts.catalog.common import course_codes
+from scripts.catalog.session_matching import link_courses
+from scripts.catalog.models import Course, Session
+from scripts.review.actions import apply_decisions, build_proposals, normalize_decision
+from scripts.catalog.validation import check_catalog
 
 
 def syllabus(code, name, **kwargs):

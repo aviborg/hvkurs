@@ -7,6 +7,7 @@ from ..uploads import UploadWorkflow
 from .direct_edits import correct, current_corrections, replay_edits
 from .publication import site_catalog
 from .reconcile import prepare
+from .reextract import compare_review
 from .store import backup, commit, connection, encode, initialize, latest, load_public
 from .sync import check_current, pending, synchronize
 
@@ -112,7 +113,12 @@ class SQLiteReview(UploadWorkflow):
 
     def prepare_package(self, item, pdf, pages, report, base):
         prior = {}
-        for step in base.get("history", []):
+        history = base.get("history", [])
+        if item.get("reextract"):
+            # A historical baseline omits the history list. Only earlier
+            # documents were available at the time of this review.
+            history = self.base()["history"][:len(base["reviewed"])]
+        for step in history:
             for entry in self.read_version(step["version"])["items"]:
                 decision = entry["decision"]
                 if decision["action"] != "accept":
@@ -129,7 +135,16 @@ class SQLiteReview(UploadWorkflow):
             if isinstance(value, dict):
                 value = {k:v for k,v in value.items() if k != "raw_text"}
             entry.setdefault("corrected", {})[field] = value
-        return prepare(self.folder, pdf, item["sha256"], pages, report, base, prior)
+        if not item.get("reextract"):
+            return prepare(self.folder, pdf, item["sha256"], pages, report, base, prior)
+        previous = self.read_version(item["version"])
+        package = prepare(self.folder, pdf, item["sha256"], pages, report, base, prior,
+                          fresh_draft=item["draft"])
+        if not package["items"]:
+            raise ValueError("Inga poster hittades. Den tidigare granskningen finns kvar.")
+        report("Jämför med förra granskningen av samma PDF")
+        compare_review(package, previous)
+        return package
 
     def publish_revision(self, current, updated, *, marks=None, synchronization=None):
         versions = {h["version"]: self.read_version(h["version"]) for h in updated["history"]}

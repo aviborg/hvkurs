@@ -15,7 +15,7 @@ const labels = {
 };
 const title = k => labels[k] || k[0].toUpperCase()+k.slice(1).replaceAll("_"," ");
 const hidden = ["session_id","import_keys","kallor","raw_kurskoder","olosta_kurskoder","needs_human_review"];
-const eligible = item => !item.decision && !item.matches.length && !item.advice &&
+const eligible = item => !item.decision && !item.previous_review && !item.matches.length && !item.advice &&
   !Object.keys(item.flags).length && !item.candidate.needs_human_review;
 const keyOf = row => row.session_id || row.canonical_kurskod;
 const splitCodes = value => value.split("|").map(s=>s.trim().toUpperCase());
@@ -163,12 +163,12 @@ async function request(action, payload={}) {
       throw new Error("En äldre server körs. Starta om med python -m scripts.review_server och ladda om sidan.");
     }
     const previous=state?.package?.items;
-    if(["upload","reopen","close","finish"].includes(action)) {
+    if(["upload","reopen","reextract","close","finish"].includes(action)) {
       $("filter").value="all";$("search").value="";selected=null;$("queue").open=false;
     }
     state=result;
     dirty=false;
-    if(state.current && !state.package && (!action || action==="upload" || action==="prepare")) {
+    if(state.current && !state.package && (!action || ["upload","reextract","prepare"].includes(action))) {
       try {
         state=await prepareDocument(!action);
       } catch(error) {
@@ -255,6 +255,8 @@ async function previewRevision() {
     dialog.className="impact";
     dialog.append(el("h2","Följder av omgranskningen"),
       el("p",result.effects.length+" poster påverkas i den granskade katalogen."));
+    const removals=result.effects.filter(effect=>effect.op==="Tas bort").length;
+    if(removals) dialog.append(el("p",removals+" poster tas bort om du slutför. Kontrollera listan nedan.","warning"));
     if(result.later.length) dialog.append(el("p","Senare dokument som räknats om · "+result.later.join(", ")));
     for(const effect of result.effects) {
       const d=el("details");
@@ -322,16 +324,37 @@ function render() {
   $("queue").hidden=!queue.length;
   $("queue").querySelector("ol").replaceChildren(...queue.map(entry=>{
     const li=el("li",entry.name+" ");
-    if(!current && !state.sync) li.append(button("Granska igen",()=>request("reopen",{sha256:entry.sha256})));
+    if(!current && !state.sync) {
+      const reopen=button("Granska igen",()=>request("reopen",{sha256:entry.sha256}));
+      reopen.title="Öppna sparade förslag och beslut";
+      const fresh=button("Läs in på nytt",()=>request("reextract",{sha256:entry.sha256}));
+      fresh.title="Tolka den sparade PDF-filen med dagens importör och jämför med förra granskningen";
+      li.append(reopen," ",fresh);
+    }
     return li;
   }));
-  $("position").textContent=current?.version?"GRANSKA IGEN":"LOKAL IMPORT";
+  $("position").textContent=current?.reextract?"NY INLÄSNING":current?.version?"GRANSKA IGEN":"LOKAL IMPORT";
   const info=$("evidenceInfo");
   info.replaceChildren();
   if(catalog.shared && !current && !state.sync && !queue.length) {
     info.append(el("p","Katalogen har lästs in från data/courses.json och data/sessions.json. Tidigare PDF-granskningar finns på den dator där de gjordes."));
   }
   if(state.backupWarning) info.append(el("p",state.backupWarning,"warning"));
+  if(current?.reextract && state.package) {
+    const items=state.package.items;
+    const linked=items.filter(i=>i.previous_review).length;
+    const missing=state.package.unmatched_reviews || [];
+    info.append(el("p",linked+" förslag har en tidigare granskning · "+(items.length-linked)+
+      " saknar säker träff. Granska förslagen på nytt. Stäng utkastet för att behålla förra granskningen."));
+    if(missing.length) {
+      const details=el("details"), list=el("ul");
+      details.append(el("summary",missing.length+" tidigare poster saknar säker träff i den nya inläsningen","warning"));
+      for(const row of missing) list.append(el("li",[row.name,row.date,row.code,statusText[row.action],
+        row.page && "s. "+row.page].filter(Boolean).join(" · ")));
+      details.append(list);
+      info.append(details);
+    }
+  }
   const usage=state.package?.usage;
   if(usage) info.append(el("p",[
     state.package.observations.length+" källposter",usage.calls+" AI-anrop",
@@ -483,6 +506,12 @@ function renderItems() {
     b.append(el("small",[caption,row.canonical_kurskod || item.audience?.code || row.raw_kurskod,row.startdatum,item.page && "s. "+item.page].filter(Boolean).join(" · ")),
       el("strong",row.kursbenamning));
     if(row.malgrupp) b.append(el("small",row.malgrupp));
+    if(state.current.reextract && !item.decision) {
+      const prior=item.previous_review;
+      const count=Object.keys(prior?.changes || {}).length;
+      b.append(el("small",prior?"Förra gången · "+statusText[prior.action]+(count?" · "+count+(count===1?" skillnad":" skillnader"):""):
+        "Ingen säker träff i förra granskningen"));
+    }
     if(flags(item).length) b.classList.add("marked");
     if(item===current) b.setAttribute("aria-current","true");
     list.append(b);
@@ -631,6 +660,29 @@ function renderPanel(item) {
   const sameTitle=candidates.filter(c=>c.kursbenamning.trim().toLowerCase()===source.kursbenamning.trim().toLowerCase());
   const byName=item.kind==="courses" && sameTitle.length===1 && item.matches.includes(keyOf(sameTitle[0]))?sameTitle[0]:null;
   const preferred=exact || byName;
+  const prior=item.previous_review;
+  if(prior) {
+    const box=el("div",undefined,"resultInfo");
+    box.append(el("strong","Förra granskningen av samma PDF · "+statusText[prior.action]));
+    const keys=Object.keys(prior.changes || {});
+    if(prior.action==="accept") {
+      box.append(el("p",keys.length?"Skillnader mot den nya inläsningen · "+keys.map(title).join(", "):
+        "Inga skillnader i de jämförda fälten."));
+      if(prior.alias) box.append(el("p","Du valde att spara alias."));
+      if(prior.promote) box.append(el("p","Du valde att ändra huvudkod."));
+      if(prior.cleared.length) box.append(el("p","Du tog bort · "+prior.cleared.map(title).join(", ")));
+    }
+    if(prior.action!=="reject" && !item.part_match && catalog.length) {
+      const option=[...target.options].find(o=>o.value===prior.target);
+      if(option) box.append(button("Välj som förra gången · "+option.textContent,()=>{
+        if(target.value===prior.target) return;
+        if(picker) {picker.bar.querySelector("input").value="";picker.update();}
+        target.value=prior.target;
+        target.dispatchEvent(new Event("change"));
+      }));
+    }
+    panel.append(box);
+  }
   const keep=button("Behåll befintlig",()=>{
     if(confirm("Behåll "+target.selectedOptions[0].text+" utan ändringar? Inga fält eller alias från förslaget sparas."))
       request("save",{id:item.id,decision:{action:"keep",target:target.value}});
@@ -801,7 +853,8 @@ function renderPanel(item) {
       const value=retain && !cleared.has(key) && missing(currentValue)?old[key]:currentValue;
       const field=el("div",undefined,"field");
       const changed=old && format(old[key])!==format(source[key]);
-      if(old && !(grouping && key==="delar") && !changed && format(old[key])===format(value) && !marks.has(key) && !conflicts(item).includes(key) && !["canonical_kurskod","canonical_kurskoder","raw_kurskod"].includes(key)) {
+      const previousChange=Object.hasOwn(prior?.changes || {},key);
+      if(old && !previousChange && !(grouping && key==="delar") && !changed && format(old[key])===format(value) && !marks.has(key) && !conflicts(item).includes(key) && !["canonical_kurskod","canonical_kurskoder","raw_kurskod"].includes(key)) {
         field.classList.add("unchanged");
         field.hidden=!allFields.checked;
       }
@@ -851,6 +904,32 @@ function renderPanel(item) {
         }
       }
       if(item.flags[key]) label.append(el("small",item.flags[key]));
+      function previousComparison(display,restore) {
+        if(!previousChange) return;
+        const previous=prior.changes[key];
+        const compare=el("div",undefined,"reviewDiff");
+        const before=el("div",undefined,"version"), after=el("div",undefined,"version");
+        const left=el("div",undefined,"diff-old"), right=el("div",undefined,"diff-new");
+        compareWords(left,right,display(previous)||"—",display(source[key])||"—");
+        before.append(el("small","Förra granskningen av samma PDF"),left);
+        after.append(el("small","Ny inläsning"),right);
+        if(restore) {
+          const pick=value=>{
+            if(retain) {
+              const remove=label.querySelector(".retain input");
+              remove.checked=missing(value);
+              remove.dispatchEvent(new Event("change"));
+            }
+            restore(structuredClone(value));
+            dirty=true;
+            confirmed.checked=false;
+          };
+          before.append(button("Använd granskat värde",()=>pick(previous),"copy"));
+          if(!retain) after.append(button("Använd ny inläsning",()=>pick(source[key]),"copy"));
+        }
+        compare.append(before,after);
+        field.append(compare);
+      }
       function present(editor,display,restore) {
         inputs.set(key,editor);
         editor.restore=restore;
@@ -858,6 +937,7 @@ function renderPanel(item) {
         editor.inert=retain && cleared.has(key);
         if(!changed || ["canonical_kurskod","alternativa_kurskoder","review_note"].includes(key)) {
           field.append(label,el("div",old?display(old[key]) || "—":"","before"),editor);
+          previousComparison(display,restore);
           table.append(field);
           return;
         }
@@ -898,6 +978,7 @@ function renderPanel(item) {
           final.append(suggestion);
         }
         field.append(label,left,right,final);
+        previousComparison(display,restore);
         table.append(field);
       }
       if(key==="raw_kurskod") {
@@ -909,6 +990,7 @@ function renderPanel(item) {
         printed.rows=Math.max(1,printed.value.split("\n").length);
         printed.placeholder="Ingen kod angiven i källan";
         field.append(label,el("div",old?old[key] || "—":"","before"),printed);
+        previousComparison(format);
         table.append(field);
         continue;
       }

@@ -15,6 +15,7 @@ from ..comparisons import Comparisons, classify_courses, conflicting_facts
 from ..review import build_proposals
 from ..review_extract import (PROMPT, Records, ask, extract_document, suggest_parts, suggest_schedule,
                               usage_meter)
+from ..pdf_reader import TABLE_EXTRACTION_VERSION
 from ..session_links import name_key, title_key
 from .evidence import attach, facts
 
@@ -236,11 +237,14 @@ def reconcile(document, base, name, pages, *, root=None, digest="offline", extra
                 origin=document.get("origin", "V2"), sha256=digest)
 
 
-def prepare(folder, pdf, digest, pages, report, base, prior=None):
+def prepare(folder, pdf, digest, pages, report, base, prior=None, *, fresh_draft=None):
     load_dotenv()
     model = os.getenv("OPENAI_EXTRACT_MODEL", "gpt-6-luna")
-    version = fingerprint([model, PROMPT, Records.model_json_schema(), "layout-1"])
-    cache = folder / "extraction" / version
+    version = fingerprint([model, PROMPT, Records.model_json_schema(), TABLE_EXTRACTION_VERSION])
+    # A new extraction bypasses both cached Markdown and parsed records. A
+    # retry of the same draft can still reuse its own completed chunks.
+    namespace = fingerprint([version, fresh_draft]) if fresh_draft else version
+    cache = folder / "extraction" / namespace
     meter = Meter()
     token = usage_meter.set(meter)
     try:

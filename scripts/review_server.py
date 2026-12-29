@@ -1,4 +1,4 @@
-﻿"""Local review UI. Only serve explicit assets and the active PDF."""
+"""Local review UI. Only serve explicit assets and the active PDF."""
 import argparse
 import json
 import mimetypes
@@ -10,10 +10,10 @@ from threading import Lock
 from time import monotonic
 from urllib.parse import urlsplit, unquote, parse_qs
 
-from .build_site import ASSETS
-from . import preview_marks
-from .catalog import ROOT
-from .v2.workspace import SQLiteReview
+from scripts.publication.site import ASSETS
+from scripts.review import preview_marks
+from scripts.catalog.common import ROOT
+from scripts.review.workspace import SQLiteReview
 
 
 # PDFium cannot run concurrently across HTTP worker threads.

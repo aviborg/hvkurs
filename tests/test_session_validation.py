@@ -1,7 +1,7 @@
 import unittest
 
-from scripts import validate
-from scripts.models import Course, Session, SessionPart
+from scripts.catalog import validation as validate
+from scripts.catalog.models import Course, Session, SessionPart
 
 
 class SessionValidationTest(unittest.TestCase):

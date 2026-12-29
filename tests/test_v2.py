@@ -10,20 +10,22 @@ from unittest.mock import patch
 
 import pypdfium2 as pdfium
 
-from scripts import build_site, preview_marks
-from scripts.review_rules import schedule_heading
-from scripts.catalog import fingerprint, write_json
-from scripts.models import Course, Session
-from scripts.v2.__main__ import audit
-from scripts.v2.audit import findings
-from scripts.v2.contracts import Part, schemas, validate
-from scripts.v2.dates import infer_dates, period_hint, week_window
-from scripts.v2.evidence import facts
-from scripts.v2.exchange import csv_export, csv_preview, current, publish, stage
-from scripts.v2.publication import project, read_public, site_catalog
-from scripts.v2.reconcile import GroupAnswer, reconcile, schedule_alternatives
-from scripts.v2.store import EMPTY, commit, connection, load_public, verify_backup
-from scripts.v2.workspace import SQLiteReview
+from scripts import build_site
+from scripts.review import preview_marks
+from scripts.catalog.rules import schedule_heading
+from scripts.catalog.common import fingerprint, write_json
+from scripts.catalog.models import Course, Session
+from scripts.catalog.__main__ import audit
+from scripts.review.audit import findings
+from scripts.publication.contracts import Part, schemas, validate
+from scripts.catalog.dates import infer_dates, period_hint, week_window
+from scripts.importer.evidence import facts
+from scripts.publication.exchange import csv_export, csv_preview, current, publish, stage
+from scripts.publication.projection import project, read_public, site_catalog
+from scripts.importer.reconcile import GroupAnswer, reconcile
+from scripts.retrieval.candidates import schedule_alternatives
+from scripts.catalog.store import EMPTY, commit, connection, load_public, verify_backup
+from scripts.review.workspace import SQLiteReview
 
 
 def course(code="AAA123456789", **fields):
@@ -173,7 +175,7 @@ class Contracts(unittest.TestCase):
             self.assertTrue(request[key]["previous"])
             return GroupAnswer(results=[dict(id=key,match="AAA123456789",course_codes=[],conflicting_fields=[],
                                              uncertain_fields=[],reason="test",evidence=["fabricated"])])
-        with tempfile.TemporaryDirectory() as tmp, patch("scripts.v2.reconcile.ask",side_effect=reply) as ask:
+        with tempfile.TemporaryDirectory() as tmp, patch("scripts.importer.reconcile.ask",side_effect=reply) as ask:
             package = reconcile(doc,base,"test.pdf",[],root=Path(tmp),report=lambda *a,**k:None,
                                 prior={"AAA123456789":{"changed":["syfte"]}})
             ask.assert_called_once()
@@ -199,8 +201,8 @@ class ReviewRoundTrip(unittest.TestCase):
 
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.enterContext(patch("scripts.review_extract.ask",side_effect=RuntimeError("Offline")))
-        self.enterContext(patch("scripts.v2.reconcile.ask",side_effect=RuntimeError("Offline")))
+        self.enterContext(patch("scripts.importer.extract.ask",side_effect=RuntimeError("Offline")))
+        self.enterContext(patch("scripts.importer.reconcile.ask",side_effect=RuntimeError("Offline")))
         self.review = SQLiteReview(self.root)
 
     def change(self, action, **opts):
@@ -214,7 +216,7 @@ class ReviewRoundTrip(unittest.TestCase):
             doc.new_page(200+n,300)
             doc.save(pdf)
         self.review.select(self.review.state()["revision"],name=pdf.name,content=pdf.read_bytes())
-        with patch("scripts.v2.reconcile.extract_document",return_value=dict(origin="fixture",**rows)):
+        with patch("scripts.importer.reconcile.extract_document",return_value=dict(origin="fixture",**rows)):
             self.change("prepare")
         return self.review.state()["current"]["sha256"]
 
@@ -268,7 +270,7 @@ class ReviewRoundTrip(unittest.TestCase):
         self.change("save",id=item["id"],decision=dict(action="accept",row=item["candidate"],marks=[],
                                                       target="AAA123456789",confirmed=True))
         before = self.review.base()
-        with patch("scripts.v2.store.save_public",side_effect=ValueError("broken")), self.assertRaises(ValueError):
+        with patch("scripts.catalog.store.save_public",side_effect=ValueError("broken")), self.assertRaises(ValueError):
             self.change("finish")
         self.assertEqual(before,self.review.base())
         self.assertTrue(self.review.state()["current"])
@@ -306,7 +308,7 @@ class ReviewRoundTrip(unittest.TestCase):
 
     def test_audience_registration_links(self):
         page = "Kontakt\nSjukvårdsutbildningar\nKURSKOD KURSBENÄMNING VECKA\nGK2 DNBI Krigssjukvård"
-        with patch("scripts.review.page_text", return_value=[""]*5+[page]):
+        with patch("scripts.review.actions.page_text", return_value=[""]*5+[page]):
             self.upload(courses=[],sessions=self.audience_rows())
         self.decide()
         courses,sessions = current(self.root)[1]
@@ -348,7 +350,7 @@ class ReviewRoundTrip(unittest.TestCase):
             self.mark("edit-save",**request,token=plan["token"])
         with self.assertRaises(ValueError):
             self.mark("edit-save",**request,token="stale",confirmed=True)
-        with patch("scripts.v2.store.save_public",side_effect=ValueError("failed")), self.assertRaisesRegex(ValueError,"failed"):
+        with patch("scripts.catalog.store.save_public",side_effect=ValueError("failed")), self.assertRaisesRegex(ValueError,"failed"):
             self.mark("edit-save",**request,token=plan["token"],confirmed=True)
         self.assertEqual(preview_marks.state(self.review),notes)
         self.mark("edit-save",**request,token=plan["token"],confirmed=True)
@@ -392,7 +394,7 @@ class ReviewRoundTrip(unittest.TestCase):
                     row=item["candidate"],marks=[],confirmed=True))
         self.change("finish")
         page = "Musikutbildningar\nÖvningskurs\nKurskod: AAA123456789"
-        with patch("scripts.review.page_text",return_value=[page]):
+        with patch("scripts.review.actions.page_text",return_value=[page]):
             self.upload(3,courses=[course()],sessions=[])
         item = self.review.state()["package"]["items"][0]
         self.assertEqual(item["candidate"]["kursgrupp"],"Musikutbildningar")
@@ -425,6 +427,12 @@ class ReviewRoundTrip(unittest.TestCase):
         self.assertFalse(data.exists())
         write_json(data / "courses.json", [course("CCC123456789")])
         write_json(data / "sessions.json", [])
+        with self.assertRaises(ValueError):
+            build_site.read_catalog(data)
+        with self.assertRaises(ValueError):
+            SQLiteReview(self.root)
+        public, _ = project(dict(courses=[course("CCC123456789")], sessions=[]), {})
+        write_json(data / "courses.json", [c.model_dump(exclude_none=True) for c in public])
         self.assertEqual(len(build_site.read_catalog(data)["courses"]), 1)
         with self.assertRaisesRegex(ValueError,"changed since"):
             publish(self.root)

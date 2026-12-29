@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from scripts import check_reports
-from scripts.v2.store import connection, initialize
+from scripts.catalog.store import connection, initialize
 
 COURSE = dict(canonical_kurskod="ABC123", alternativa_kurskoder=["OLD1"], kursbenamning="Testkurs")
 SESSION = dict(session_id="SES-1", canonical_kurskoder=["ABC123"], registreringskoder={}, kursbenamning="Testkurs")

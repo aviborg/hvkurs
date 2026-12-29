@@ -10,13 +10,13 @@ from unittest.mock import patch
 
 import pypdfium2 as pdfium
 
-from scripts.models import Course, Session
-from scripts.review_extract import Records, Suggestion, MergeText, advise
-from scripts.v2.workspace import SQLiteReview
-from scripts.v2.reconcile import GroupAnswer
-from scripts.v2.exchange import stage
+from scripts.catalog.models import Course, Session
+from scripts.importer.extract import Records, Suggestion, MergeText, advise
+from scripts.review.workspace import SQLiteReview
+from scripts.importer.reconcile import GroupAnswer
+from scripts.publication.exchange import stage
 from scripts.review_server import Handler
-from scripts.session_matching import link_courses
+from scripts.catalog.session_matching import link_courses
 
 
 def course(code="MAHGK9090001"):
@@ -53,8 +53,8 @@ class TestUploads(unittest.TestCase):
                 raise ValueError("Avbruten analys")
             return Records(courses=[course()] if len(updates) == 2 else [], sessions=[])
 
-        with patch("scripts.review_extract.pdf_markdown", return_value="x" * 19000), \
-                patch("scripts.review_extract.ask", side_effect=analyze):
+        with patch("scripts.importer.extract.pdf_markdown", return_value="x" * 19000), \
+                patch("scripts.importer.extract.ask", side_effect=analyze):
             with self.assertRaisesRegex(ValueError, "Avbruten analys"):
                 self.change("prepare")
             self.assertIsNone(self.review.progress)
@@ -88,11 +88,11 @@ class TestUploads(unittest.TestCase):
                     server.shutdown()
 
     def setUp(self):
-        self.enterContext(patch("scripts.review_extract.ask", side_effect=RuntimeError("Offline test")))
+        self.enterContext(patch("scripts.importer.extract.ask", side_effect=RuntimeError("Offline test")))
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.enterContext(patch("scripts.v2.reconcile.ask", side_effect=RuntimeError("Offline test")))
+        self.enterContext(patch("scripts.importer.reconcile.ask", side_effect=RuntimeError("Offline test")))
         self.review = SQLiteReview(self.root)
 
     def upload(self, n, courses=(), sessions=()):
@@ -105,7 +105,7 @@ class TestUploads(unittest.TestCase):
         extracted = dict(origin="test",courses=[c.model_dump() for c in courses],
                          sessions=[s.model_dump() for s in sessions])
         self.review.select(self.review.state()["revision"],name=pdf.name,content=content)
-        with patch("scripts.v2.reconcile.extract_document",return_value=extracted):
+        with patch("scripts.importer.reconcile.extract_document",return_value=extracted):
             self.change("prepare")
         return digest
 
@@ -132,7 +132,7 @@ class TestUploads(unittest.TestCase):
 
     def test_one_application_across_pages(self):
         rows = self.multipart_rows()
-        with patch("scripts.review.page_text", return_value=[
+        with patch("scripts.review.actions.page_text", return_value=[
             "Förarutbildning del 1(3) 2027-01-02 Förarutbildning del 2(3) 2027-02-02",
             "Förarutbildning del 3(3) 2027-03-02",
         ]):
@@ -157,10 +157,10 @@ class TestUploads(unittest.TestCase):
         saved, = self.review.base()["sessions"]
         self.assertEqual(saved["slutdatum"], "2027-03-08")
 
-    @patch("scripts.review_extract.pdf_markdown", return_value="x" * 19000)
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.pdf_markdown", return_value="x" * 19000)
+    @patch("scripts.importer.extract.ask")
     def test_group_across_extraction_chunks(self, ask, markdown):
-        from scripts.session_parts import PartGroups
+        from scripts.catalog.session_parts import PartGroups
         rows = self.multipart_rows()
         rows[0].ovrigt = "Alla tre momenten är obligatoriska."
         ask.side_effect = [Records(courses=[], sessions=rows[:2]),
@@ -178,9 +178,9 @@ class TestUploads(unittest.TestCase):
         self.assertEqual([p["startdatum"] for p in item["candidate"]["delar"]],
                          [row.startdatum for row in rows])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.ask")
     def test_document_wide_grouping_on_cached_extraction(self, ask):
-        from scripts.session_parts import PartGroups
+        from scripts.catalog.session_parts import PartGroups
         rows = self.multipart_rows()
         rows[0].ovrigt = "En anmälan gäller hela utbildningen."
         ask.return_value = PartGroups(groups=[[0, 1, 2]])
@@ -192,7 +192,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(item["candidate"]["kursbenamning"], "Förarutbildning")
 
     def test_ambiguous_parts_stay_separate(self):
-        from scripts.session_parts import combine_parts
+        from scripts.catalog.session_parts import combine_parts
         rows = self.multipart_rows()
         for batch in (rows[:2], rows + rows, rows[1:] + [rows[1]]):
             self.assertEqual(combine_parts(batch), batch)
@@ -256,7 +256,7 @@ class TestUploads(unittest.TestCase):
             self.assertEqual(self.review.base()[key], base[key])
 
     def test_picker_label_resolves_by_known_code(self):
-        from scripts.session_links import SessionLinks
+        from scripts.catalog.session_links import SessionLinks
         links = SessionLinks([course()])
         self.assertEqual(links.split(["INSTRUKTÖRSKURS 1 · MAHGK9090001"]),
                          (["MAHGK9090001"], []))
@@ -326,7 +326,7 @@ class TestUploads(unittest.TestCase):
             row.vecka = week
             row.datum_raw = text
             rows.append(row)
-        with patch("scripts.review.page_text", return_value=[
+        with patch("scripts.review.actions.page_text", return_value=[
             "Skyddsvakt grundutbildning", "610 Skyddsvakt V603 V604", "636 Skyddsvakt V629 V630"]):
             self.upload(1, sessions=rows)
         items = self.review.state()["package"]["items"]
@@ -351,7 +351,7 @@ class TestUploads(unittest.TestCase):
             event.kursbenamning = "Instruktörskurs 1 + 2"
             event.startdatum = f"2027-{month}-14"
             events.append(event)
-        with patch("scripts.session_matching.combined_aliases", return_value={}):
+        with patch("scripts.catalog.session_matching.combined_aliases", return_value={}):
             digest = self.upload(3, sessions=events)
             state = self.review.state()
             self.assertFalse(state["package"]["items"][0].get("alias_pairs"))
@@ -423,7 +423,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(saved["kursbenamning"], "Stabschefskurs")
         self.assertTrue((directory / "courses.json").exists())
 
-    @patch("scripts.review.page_text", return_value=["Kursnamn Vecka Kursstart FFU N8 545 ESO"])
+    @patch("scripts.review.actions.page_text", return_value=["Kursnamn Vecka Kursstart FFU N8 545 ESO"])
     def test_eso_and_printed_abbreviation_in_cached_schedule(self, pages):
         event = session()
         event.kursbenamning = "Ffu N8"
@@ -438,7 +438,7 @@ class TestUploads(unittest.TestCase):
         self.assertIn("Beräknat från kursvecka", item["flags"]["startdatum"])
 
     def test_uppercase_syllabus_and_acronyms(self):
-        from scripts.session_links import course_title
+        from scripts.catalog.session_links import course_title
         self.assertEqual(course_title("GK ÖLAK"), "GK ÖLAK")
         self.assertEqual(course_title("GK ölak"), "GK ÖLAK")
         self.assertEqual(course_title("IK SUSA", "IK susa"), "IK SUSA")
@@ -463,7 +463,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(item["candidate"]["kursbenamning"], prior.kursbenamning)
         self.assertNotIn("advice", item)
 
-    @patch("scripts.v2.reconcile.ask")
+    @patch("scripts.importer.reconcile.ask")
     def test_compare_on_import_latest_wins_after_conflict_review(self, ask):
         old = course()
         old.syfte = "Tidigare."
@@ -496,7 +496,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(saved["omfattning"]["dagar"], 5)
         self.assertEqual(saved["kurslitteratur"], ["Handbok"])
 
-    @patch("scripts.v2.reconcile.ask")
+    @patch("scripts.importer.reconcile.ask")
     def test_skip_unchanged_then_compare_code_change_and_correction(self, ask):
         self.upload(1, [course()])
         self.decide()
@@ -525,7 +525,7 @@ class TestUploads(unittest.TestCase):
         self.assertTrue(item["advice"]["unavailable"])
         self.assertIn("omfattning", item["advice"]["conflicting_fields"])
 
-    @patch("scripts.v2.reconcile.ask")
+    @patch("scripts.importer.reconcile.ask")
     def test_compare_session_update_and_preserve_printed_code(self, ask):
         self.upload(1, [course()])
         self.decide()
@@ -560,14 +560,14 @@ class TestUploads(unittest.TestCase):
         self.upload(3, sessions=[event])
         item, = self.review.state()["package"]["items"]
         answer = Suggestion(match=key, reason="Samma kurstillfälle.", uncertain_fields=[])
-        with patch("scripts.review_extract.ask", return_value=answer):
+        with patch("scripts.importer.extract.ask", return_value=answer):
             self.change("advise", id=item["id"], target="")
         item, = self.review.state()["package"]["items"]
         self.assertEqual(item["advice"]["target"], key)
         self.assertIn("ort", item["advice"]["conflicting_fields"])
         self.assertNotIn("decision", item)
 
-    @patch("scripts.v2.reconcile.ask")
+    @patch("scripts.importer.reconcile.ask")
     def test_ambiguous_match_needs_a_human_choice(self, ask):
         self.upload(1, [course(), course("MAHGK9090002")])
         for item in self.review.state()["package"]["items"]:
@@ -580,7 +580,7 @@ class TestUploads(unittest.TestCase):
         self.assertEqual(item["advice"]["target"], "")
         self.assertIn("kursbenamning", item["advice"]["uncertain_fields"])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.ask")
     def test_only_verbatim_merges_are_offered(self,ask):
         ask.return_value=Suggestion(match="C",reason="Samma kurs",uncertain_fields=[],
             merges=[MergeText(field="syfte",fragments=["Gammal.","Ny."]),

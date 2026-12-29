@@ -3,13 +3,13 @@ from copy import deepcopy
 from unittest.mock import patch
 from pathlib import Path
 
-from scripts.session_matching import related
-from scripts.models import Course, Session
-from scripts.references import Directory, REQUIRED
-from scripts.review import apply_decisions, build_proposals, eligible
-from scripts.review_extract import evidence, Suggestion, advise, recover_syllabuses, Records
-from scripts.review_sessions import refresh_sessions
-from scripts.review_notes import refresh_course_notes
+from scripts.catalog.session_matching import related
+from scripts.catalog.models import Course, Session
+from scripts.catalog.references import Directory, REQUIRED
+from scripts.review.actions import apply_decisions, build_proposals, eligible
+from scripts.importer.extract import evidence, Suggestion, advise, recover_syllabuses, Records
+from scripts.review.sessions import refresh_sessions
+from scripts.review.notes import refresh_course_notes
 
 
 def course(code="A1", name="Testkurs", **changes):
@@ -53,7 +53,7 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(schedule["candidate"]["raw_kurskod"], raw)
         self.assertEqual(proposals([course("KURS NAMN 1")], [])[0]["candidate"]["canonical_kurskod"], "KURS NAMN 1")
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.ask")
     def test_missing_level_retries_only_its_pages(self, ask):
         pages = ["Kurskod: Kursbenämning: MAHGK119KB01 Bataljonchefskurs 1 Kursgrupp: Chef",
                  "Fortsättning med kurslitteratur",
@@ -71,7 +71,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(document["courses"][1]["syfte"], "Mål")
         self.assertTrue(document["courses"][1]["needs_human_review"])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.ask")
     def test_cache_gap_is_visible_without_an_api_call(self, ask):
         pages = ["Kurskod: Kursbenämning: MAHGK 4101701 Skarpskytt PSG90 Hv Kursgrupp: Funktion "
                  "Kursinnehåll och undervisningsformer: Övningar Urval Skyttar",
@@ -144,7 +144,7 @@ class ReviewQualityTests(unittest.TestCase):
         self.assertIn("canonical_kurskoder", unknown["flags"])
         self.assertNotIn("master", unknown["candidate"]["review_note"])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.ask")
     def test_foreign_advice_falls_back_to_swedish(self, ask):
         ask.return_value = Suggestion(match=None, reason="Deze cursus is onbekend.", uncertain_fields=[])
         result = advise(Path("."), {"candidate": course().model_dump()}, {}, {})

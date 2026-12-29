@@ -1,18 +1,18 @@
-﻿import tempfile
+import tempfile
 import unittest
 import pypdfium2 as pdfium
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.catalog import write_json
-from scripts.models import Course
-from scripts.v2.workspace import SQLiteReview
-from scripts.v2.exchange import stage
+from scripts.catalog.common import write_json
+from scripts.catalog.models import Course
+from scripts.review.workspace import SQLiteReview
+from scripts.publication.exchange import stage
 
 
 class ReviewTest(unittest.TestCase):
     def setUp(self):
-        self.enterContext(patch("scripts.review_extract.ask", side_effect=RuntimeError("Offline test")))
+        self.enterContext(patch("scripts.importer.extract.ask", side_effect=RuntimeError("Offline test")))
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
@@ -21,9 +21,9 @@ class ReviewTest(unittest.TestCase):
         for name in ("courses", "sessions"):
             write_json(self.root / "data" / f"{name}.json", [])
         self.review = SQLiteReview(self.root)
-        self.enterContext(patch("scripts.v2.reconcile.ask", side_effect=RuntimeError("Offline test")))
-        self.extract = self.enterContext(patch("scripts.v2.reconcile.extract_document"))
-        self.pages = patch("scripts.review.page_text", return_value=["Kurskod A1 Testkurs"])
+        self.enterContext(patch("scripts.importer.reconcile.ask", side_effect=RuntimeError("Offline test")))
+        self.extract = self.enterContext(patch("scripts.importer.reconcile.extract_document"))
+        self.pages = patch("scripts.review.actions.page_text", return_value=["Kurskod A1 Testkurs"])
         self.pages.start()
         self.addCleanup(self.pages.stop)
 

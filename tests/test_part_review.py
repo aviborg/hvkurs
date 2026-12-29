@@ -3,14 +3,14 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from scripts.build_site import public_catalog
-from scripts.catalog import fingerprint
-from scripts.models import Course, Session
-from scripts.review import apply_decisions, build_proposals
-from scripts.session_parts import combine_parts
-from scripts.v2.workspace import SQLiteReview
-from scripts.v2.store import EMPTY, commit
-from scripts.validate import check_catalog
+from scripts.publication.site import public_catalog
+from scripts.catalog.common import fingerprint
+from scripts.catalog.models import Course, Session
+from scripts.review.actions import apply_decisions, build_proposals
+from scripts.catalog.session_parts import combine_parts
+from scripts.review.workspace import SQLiteReview
+from scripts.catalog.store import EMPTY, commit
+from scripts.catalog.validation import check_catalog
 
 
 CODE = "HVT422FFU00"

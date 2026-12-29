@@ -4,12 +4,12 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.comparisons import Comparisons, conflicting_facts
-from scripts.models import Course
-from scripts.references import Directory, PROGRESSION, REQUIRED, learn_edits
-from scripts.review import build_proposals
-from scripts.review_extract import Suggestion
-from scripts.review_rules import chapter_pages, past_date
+from scripts.review.comparisons import Comparisons, conflicting_facts
+from scripts.catalog.models import Course
+from scripts.catalog.references import Directory, PROGRESSION, REQUIRED, learn_edits
+from scripts.review.actions import build_proposals
+from scripts.importer.extract import Suggestion
+from scripts.catalog.rules import chapter_pages, past_date
 
 
 def course(name="Testkurs", code="A1", **fields):
@@ -51,7 +51,7 @@ class ReviewRules(unittest.TestCase):
         self.assertEqual(short["candidate"][key], "2020-03-02")
         self.assertNotIn(key, short["flags"])
 
-    @patch("scripts.review_extract.ask")
+    @patch("scripts.importer.extract.ask")
     def test_harmless_changes_are_not_conflicts_even_if_model_flags_them(self, ask):
         old = course(genomforande_skola="HvSS eller utbildningsgrupp.", faststallande_datum="2018-01-01")
         new = course(genomforande_skola="HvSS eller MR-grupp", faststallande_datum="2023-01-01")

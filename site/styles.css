@@ -63,6 +63,12 @@ button.repository-link { background: transparent; line-height: inherit; }
 .report-dialog::backdrop { background: #10291fb0; }
 .report-dialog h2 { flex: 1; font-size: 1.4rem; line-height: 1.2; }
 .report-dialog > .report-row { margin-bottom: 1rem; }
+.privacy-dialog { width: min(40rem, 94vw); max-height: 88vh; overflow: auto; overflow-wrap: anywhere; border: 0; border-radius: .85rem; padding: clamp(1rem, 4vw, 1.6rem); color: var(--ink); box-shadow: 0 12px 60px #0823194d; }
+.privacy-dialog::backdrop { background: #10291fb0; }
+.privacy-dialog h2 { flex: 1; font-size: 1.4rem; line-height: 1.2; }
+.privacy-dialog h3 { margin-top: 1.2rem; font-size: 1.05rem; }
+.privacy-dialog p { margin-top: .45rem; }
+.privacy-dialog > .report-row { margin-bottom: 1rem; }
 .report-dialog label { display: block; margin-top: .85rem; font-weight: 650; }
 .report-dialog select, .report-dialog textarea { display: block; width: 100%; margin-top: .3rem; border: 1px solid #879a8c; border-radius: .35rem; padding: .65rem; font-weight: 400; resize: vertical; }
 .report-dialog form > .meta, .report-check, .report-dialog form > .report-row { margin-top: .8rem; }

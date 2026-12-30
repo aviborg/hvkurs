@@ -7,6 +7,24 @@ Run these commands in PowerShell from the repository root.
 See [How the importer works](IMPLEMENTATION.md) for diagrams, review examples,
 storage locations and [troubleshooting](IMPLEMENTATION.md#troubleshooting).
 
+## Course applications
+
+Choose **Skapa ansökan** on a session, check the prefilled details and use
+**Skapa blankett** to download an editable PDF. Review all required fields
+and send the application yourself. The site does not submit it.
+
+The browser remembers personal details by default. Uncheck the save option
+to skip saving changes. **Persondata** lets you clear the saved profile or
+transfer it using a JSON file. Both the profile and downloads are unencrypted.
+Clearing the profile leaves downloaded files and browser autofill intact.
+Course details, notes and the health declaration are excluded from the profile.
+
+The site serves a blank copy of `input/Blankett kursansökan Hemvärnet.pdf`
+as `site/kursansokan.pdf` and loads the bundled pdf-lib 1.17.1 ES module
+only when creating a PDF. If the template changes, check its field names
+against `site/application.js` and `site/blankett.js` and run
+`node --test tests/application.test.mjs`.
+
 ## Set up once
 
 Use Python 3.12. Create a virtual environment and install the dependencies.

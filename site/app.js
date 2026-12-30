@@ -1,3 +1,5 @@
+import { openApplication } from "./application.js";
+
 const byId = (id) => document.getElementById(id);
 const search = byId("search");
 const category = byId("category");
@@ -109,6 +111,10 @@ function sessionCard(session, today, showCourses = true) {
     span = session.startdatum || session.slutdatum ? count + " · " + span : count;
   }
   extras.append(el("p", span), el("p", deadline(session, today), "meta"));
+  const apply = el("button", "Skapa ansökan", "report-button primary");
+  apply.type = "button";
+  apply.addEventListener("click", () => openApplication(session, code, dates(session)));
+  extras.append(apply);
   window.catalogReview?.attach(extras, "sessions", session.session_id, session);
   li.append(heading, extras);
   const detail = el("details");

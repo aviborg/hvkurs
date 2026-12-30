@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - run: node --test worker/index.test.mjs
+      - run: node --test worker/index.test.mjs tests/application.test.mjs
       - run: python -m scripts.validate --data-dir data
       - run: python -m scripts.build_site
       - uses: actions/upload-pages-artifact@v4

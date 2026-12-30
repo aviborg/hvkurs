@@ -422,6 +422,8 @@ class ReviewRoundTrip(unittest.TestCase):
         self.assertEqual(sitemap.findtext("{*}url/{*}loc"), url)
         self.assertIn('href="favicon.svg"', page)
         self.assertTrue((output/"favicon.svg").is_file())
+        verification = "googleaf21eb2c32c617b2.html"
+        self.assertEqual((output/verification).read_bytes(), (build_site.ROOT/"site"/verification).read_bytes())
         (folder/"sessions.json").write_bytes(b"[]")
         with self.assertRaises(ValueError):
             stage(self.root)

@@ -7,6 +7,7 @@ from scripts.catalog.session_parts import part_bounds
 
 
 ASSETS = (
+    "googleaf21eb2c32c617b2.html",
     "index.html", "favicon.svg", "sitemap.xml", "styles.css", "app.js", "report.js", "issue.js",
     "application.js", "blankett.js", "kursansokan.pdf", "pdf-lib.min.js", "pdf-lib.LICENSE.txt",
 )

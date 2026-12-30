@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 import pypdfium2 as pdfium
 
@@ -414,6 +415,13 @@ class ReviewRoundTrip(unittest.TestCase):
         with patch.object(sys,"argv",["build_site","--data-dir",str(folder),"--output",str(output)]):
             build_site.main()
         self.assertEqual(json.loads((output/"catalog.json").read_bytes()),self.review.preview())
+        page = (output/"index.html").read_text(encoding="utf-8")
+        url = "https://aviborg.github.io/hvkurs/"
+        self.assertIn(f'rel="canonical" href="{url}"', page)
+        sitemap = ElementTree.parse(output/"sitemap.xml")
+        self.assertEqual(sitemap.findtext("{*}url/{*}loc"), url)
+        self.assertIn('href="favicon.svg"', page)
+        self.assertTrue((output/"favicon.svg").is_file())
         (folder/"sessions.json").write_bytes(b"[]")
         with self.assertRaises(ValueError):
             stage(self.root)

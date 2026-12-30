@@ -1,5 +1,7 @@
 # Hemvärnets kurskatalog
 
+[Öppna Hemvärnets kurskatalog](https://aviborg.github.io/hvkurs/)
+
 Import Swedish course catalogs one PDF at a time, review the proposed courses
 and sessions, and publish the approved catalog on GitHub Pages.
 

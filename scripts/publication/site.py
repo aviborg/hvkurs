@@ -6,7 +6,10 @@ from scripts.catalog.session_links import SessionLinks
 from scripts.catalog.session_parts import part_bounds
 
 
-ASSETS = ("index.html", "styles.css", "app.js", "report.js", "issue.js")
+ASSETS = (
+    "index.html", "styles.css", "app.js", "report.js", "issue.js",
+    "application.js", "blankett.js", "kursansokan.pdf", "pdf-lib.min.js", "pdf-lib.LICENSE.txt",
+)
 COURSE_FIELDS = {
     "canonical_kurskod", "alternativa_kurskoder", "kursbenamning", "kursgrupp",
     "har_kursplan", "befattningstaggar", "omfattning", "kursansvarig",

@@ -16,6 +16,7 @@ data/.catalog.lock
 /reports/
 /_site/
 *.pdf
+!site/kursansokan.pdf
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

@@ -19,6 +19,7 @@
       <a class="repository-link" href="https://github.com/aviborg/hvkurs">Källkod på GitHub ↗</a>
       <button id="report-general" class="repository-link" type="button" hidden>Rapportera fel på webbsidan</button>
       <button id="privacy-open" class="repository-link" type="button">Personuppgifter och kakor</button>
+      <button id="person-open" class="repository-link" type="button">Persondata</button>
     </div>
   </header>
 
@@ -53,12 +54,47 @@
     <article id="detail" hidden></article>
   </main>
   <footer class="wrap footer">Kontrollera aktuella datum och villkor med arrangören inför ansökan.</footer>
+  <dialog id="application" class="report-dialog" aria-labelledby="application-heading">
+    <div class="report-row">
+      <h2 id="application-heading"></h2>
+      <button type="button" class="report-button" id="application-close">Stäng</button>
+    </div>
+    <form method="dialog" autocomplete="on">
+      <section id="session-fields">
+        <p id="session-summary"></p>
+        <p class="meta">Kontrollera kurskod, datum och veckor. Du kan ändra dem i ansökan.</p>
+        <div class="data-grid" id="course-fields"></div>
+      </section>
+      <p class="meta">Uppgifterna stannar i webbläsaren. Sparade uppgifter och hämtade filer är okrypterade. Undvik delade enheter.</p>
+      <div class="report-row">
+        <button type="button" class="report-button" id="load-data">Läs in JSON</button>
+        <input hidden type="file" id="data-file" accept=".json,application/json">
+        <button type="button" class="report-button" id="export-data">Spara som JSON</button>
+        <button type="button" class="report-button" id="clear-data">Rensa persondata</button>
+      </div>
+      <p role="status" id="data-status"></p>
+      <h3>Personuppgifter</h3>
+      <div id="personal-fields"></div>
+      <section id="declaration">
+        <label>Övriga upplysningar<textarea name="Övrigt" rows="3" maxlength="300" autocomplete="off"></textarea></label>
+        <label><input type="checkbox" name="Kryssruta 70" required autocomplete="off"> Jag anser mig vara fullt frisk och i sådan kondition att jag kan genomföra den kurs jag sökt.</label>
+        <label><input type="checkbox" id="remember-data" checked> Spara persondata i denna webbläsare när blanketten skapas</label>
+        <p class="meta">Kursval, övriga upplysningar och friskförklaring sparas bara i PDF-filen. Kontrollera och komplettera alla fält märkta med * i PDF-filen innan du skickar den till din utbildningsgrupp.</p>
+      </section>
+      <div class="report-row">
+        <button type="submit" class="report-button primary"></button>
+        <p role="status" id="application-status"></p>
+      </div>
+    </form>
+  </dialog>
   <dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-heading">
     <div class="report-row">
       <h2 id="privacy-heading">Personuppgifter och kakor</h2>
       <button id="privacy-close" class="report-button" type="button">Stäng</button>
     </div>
-    <p>Webbplatsens kod sätter inga kakor och använder ingen analys, reklam eller annan spårning. Den sparar inte sökningar eller filter i webbläsaren och använder inte lokal lagring.</p>
+    <p>Webbplatsens kod sätter inga kakor och använder ingen analys, reklam eller annan spårning. Den sparar inte sökningar eller filter i webbläsaren.</p>
+    <h3>Kursansökningar</h3>
+    <p>Blanketten skapas i webbläsaren. Inga ansökningsuppgifter skickas till servern. Persondata, inklusive personnummer, allergier och militära uppgifter, sparas lokalt tills du rensar dem under Persondata om du låter sparalternativet vara valt. Rensning påverkar inte hämtade filer eller webbläsarens egna autofyllförslag.</p>
     <h3>Vanlig användning</h3>
     <p>Webbsidan hämtar kursdata och andra filer från webbplatsens värd. Den hanterar inga egna listor över besökare. Webbläsarens anslutningsuppgifter, till exempel IP-adress, kan behandlas tekniskt av webbplatsens och underleverantörernas tjänster enligt deras rutiner.</p>
     <h3>Felrapporter</h3>

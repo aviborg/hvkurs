@@ -126,6 +126,19 @@ input, select, .quiet {
 .entry h3 { font-size: 1.13rem; line-height: 1.35; }
 .entry p + h3, .entry h3 + p { margin-top: .25rem; }
 .entry .right { text-align: right; align-self: center; }
+.entry .right > button { margin-top: .5rem; }
+#application { width: min(42rem, 94vw); }
+#application .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 0 1rem; align-items: center; }
+#application label { min-width: 0; }
+#application input:not([type=checkbox]) { display: block; margin-top: .25rem; font-weight: 400; }
+#application input[type=checkbox] { width: 1.15rem; min-height: 0; height: 1.15rem; vertical-align: middle; margin-right: .4rem; accent-color: var(--pine); }
+#application .checks { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+#application :is(details, h3, h4, .meta) { margin-top: 1rem; }
+#application details { border-top: 1px solid #ced8d0; padding-top: .7rem; }
+#application summary { cursor: pointer; font-weight: 650; color: var(--pine); }
+#application [role=status]:not(:empty) { margin-top: .65rem; font-weight: 600; }
+#application-error { display: block; margin-top: .35rem; color: #962919; font-size: .95rem; }
+#application [aria-invalid=true] { border-color: #962919; }
 .course-code { color: var(--muted); font-size: .78rem; font-weight: 750; letter-spacing: .07em; }
 .meta { font-size: .9rem; }
 .entry details { grid-column: 1 / -1; }

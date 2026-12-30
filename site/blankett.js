@@ -56,15 +56,14 @@ export function applicationData(session, data) {
   const name = singleLine(data["Sökt kurs"]);
   const unit = singleLine(session.ansvarig_enhet);
   const start = data["Kursvecka start 1"];
-  const [primary, ...secondary] = data["Kurskod prio"].split("|").map(code => code.trim()).filter(Boolean);
-  const notes = secondary.length ? "Övriga kurskoder: " + secondary.join(", ") : "";
+  const codes = data["Kurskod prio"].split("|").map(code => code.trim()).filter(Boolean);
   return {
     pdfName: filename(start && "v" + start, name, unit, data.Förnamn, data.Efternamn) + ".pdf",
     fields: {
       ...data,
       "Sökt kurs": [name, singleLine(session.ort), unit].filter(Boolean).join(", "),
-      "Kurskod prio": primary || "",
-      Övrigt: [notes, data.Övrigt].filter(Boolean).join("\n"),
+      // Give a pair one line each. Let longer lists share lines in the narrow field.
+      "Kurskod prio": codes.join(codes.length === 2 ? "\n" : " "),
     },
   };
 }
@@ -92,15 +91,17 @@ export async function fillApplication(template, values, today, fieldLabel = name
     const field = form.getTextField(name);
     const { width, height } = field.acroField.getWidgets()[0].getRectangle();
     const available = width - 4;
+    const minSize = name === "Kurskod prio" ? 4.5 : 5;
     let size = 10;
     try {
-      if ((name === "Sökt kurs" || name === "Kurskod prio") && font.widthOfTextAtSize(value, 6) > available) {
+      if ((name === "Sökt kurs" || name === "Kurskod prio") &&
+          (value.includes("\n") || font.widthOfTextAtSize(value, 6) > available)) {
         field.enableMultiline();
       }
       if (field.isMultiline()) {
         // Use the same wrapping as pdf-lib's appearance generator.
         const bounds = { x: 0, y: 0, width: available, height: height - 2 };
-        for (size = 8; size >= 5; size -= 0.5) {
+        for (size = 8; size >= minSize; size -= 0.5) {
           const { lines, lineHeight } = layoutMultilineText(value, {
             alignment: field.getAlignment(), fontSize: size, font, bounds,
           });
@@ -110,7 +111,7 @@ export async function fillApplication(template, values, today, fieldLabel = name
       } else {
         size = Math.min(size, available / font.widthOfTextAtSize(value, 1));
       }
-      if (size < 5) throw new RangeError();
+      if (size < minSize) throw new RangeError();
     } catch (error) {
       throw new PdfFieldError(name, fieldLabel(name), error instanceof RangeError);
     }

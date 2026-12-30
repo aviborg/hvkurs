@@ -311,7 +311,7 @@ form.onsubmit = async event => {
       const pdf = await fillApplication(await response.arrayBuffer(), fields, today, fieldLabel);
       if (!dialog.open || current !== revision) return;
       download(pdfName, "application/pdf", pdf);
-      status.textContent = "Blanketten har skapats. ";
+      status.textContent = "Blanketten har skapats, du måste själv skicka in den. ";
     } catch (error) {
       if (current !== revision) return;
       if (error instanceof PdfFieldError) showFieldError(form.elements[error.field], error.message);
@@ -324,7 +324,7 @@ form.onsubmit = async event => {
   if (save) {
     try {
       localStorage.setItem(key, json);
-      status.textContent += "Persondata sparade i webbläsaren.";
+      status.textContent += "Persondata har sparats i webbläsaren.";
     } catch {
       status.textContent += "Kunde inte spara i webbläsaren. Du kan spara som JSON.";
     }

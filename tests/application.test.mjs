@@ -39,7 +39,7 @@ test("filenames and combined courses preserve the applicant's notes", async () =
     startdatum: "2027-04-05", slutdatum: "2027-04-16",
   };
   const data = {
-    ...courseData(session, "HV123456 | HV234567 | HV345678"),
+    ...courseData(session, "MAHFÖ2111564 | MAHFÖ2111565 | MAHFÖ2111566"),
     Förnamn: "Andreas", Efternamn: "Viborg", Övrigt: "Egen anteckning",
   };
   const { pdfName, fields } = applicationData(session, data);
@@ -48,10 +48,21 @@ test("filenames and combined courses preserve the applicant's notes", async () =
   const pdf = await PDFDocument.load(await fillApplication(template, fields, "2027-01-01"));
   const text = name => pdf.getForm().getTextField(name).getText();
   assert.equal(text("Sökt kurs"), "Gruppchefskurs 1, Åmål, BLG");
-  assert.equal(text("Kurskod prio"), "HV123456");
-  assert.equal(text("Övrigt"), "Övriga kurskoder: HV234567, HV345678\nEgen anteckning");
+  assert.equal(text("Kurskod prio"), "MAHFÖ2111564 MAHFÖ2111565 MAHFÖ2111566");
+  assert.ok(pdf.getForm().getTextField("Kurskod prio").isMultiline());
+  assert.equal(text("Övrigt"), "Egen anteckning");
   assert.equal(text("Kursvecka start 1"), "714");
   assert.equal(text("Kursdatum stopp 1"), "715");
+});
+
+test("two PRIO codes appear on separate lines and leave blank notes empty", async () => {
+  const { fields } = applicationData({}, { ...courseData({}, "HV123 | HV234"), Övrigt: "" });
+  const pdf = await PDFDocument.load(await fillApplication(template, fields, "2027-01-01"));
+  const form = pdf.getForm();
+  const codes = form.getTextField("Kurskod prio");
+  assert.equal(codes.getText(), "HV123\nHV234");
+  assert.ok(codes.isMultiline());
+  assert.equal(form.getTextField("Övrigt").getText(), undefined);
 });
 
 test("wrapped catalog locations fit the course field without losing Swedish letters", async () => {

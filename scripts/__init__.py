@@ -1,1 +1,1 @@
-"""Local catalog management and publishing tools."""
+"""Website build and validation commands."""

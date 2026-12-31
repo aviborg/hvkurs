@@ -2,7 +2,7 @@
 from collections import defaultdict
 from graphlib import TopologicalSorter
 
-from scripts.publication.contracts import (
+from .contracts import (
     COURSES, PUBLISHED_COURSES, RELATIONSHIPS, Reference, Requirement,
 )
 

@@ -1,12 +1,13 @@
-"""Stage one revision, publish its validated JSON pair locally and preview CSV edits."""
+"""Stage one revision, publish its validated catalog locally and preview CSV edits."""
 import csv
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.catalog.common import COURSES, SESSIONS, data_lock, file_hash, write_json
+from scripts.catalog.common import PUBLIC_FILES as FILES, RELATIONSHIPS, data_lock, file_hash, write_json
 from scripts.catalog.rules import course_group
 from scripts.publication.contracts import Session, validate
+from scripts.publication.relationships import join_courses, split_courses
 from scripts.catalog.baseline import content_digest, read_files, serialize, verify_handoff
 from scripts.catalog.sync import check_current, remember
 from scripts.publication.projection import read_public, site_catalog
@@ -14,7 +15,6 @@ from scripts.catalog.store import connection, database, load_public
 
 EDITABLE = ("ort", "ansvarig_enhet", "sista_ansokningsdag", "installd")
 COLUMNS = ("revision", "id", "kursbenamning", "region", "datum", *EDITABLE)
-FILES = (COURSES, SESSIONS)
 
 
 def published_hashes(directory):
@@ -35,7 +35,7 @@ def current(root):
 
 
 def changes(before, after):
-    left, right = ({r["id"]:r for r in rows} for rows in (before, after))
+    left, right = ({(r["id"] if "id" in r else r["course_id"]):r for r in rows} for rows in (before, after))
     return dict(added=sorted(right.keys()-left.keys()), removed=sorted(left.keys()-right.keys()),
                 changed=sorted(k for k in right.keys() & left.keys() if left[k] != right[k]))
 
@@ -48,8 +48,11 @@ def stage(root):
         rev, pair = current(root)
         work = Path(temp)
         names = FILES
-        for name, rows in zip(names, pair):
-            write_json(work / name, [r.model_dump(exclude_none=True) for r in rows])
+        courses, relationships = split_courses(pair[0])
+        sessions = [r.model_dump(exclude_none=True) for r in pair[1]]
+        for name, rows in zip(names, (courses, sessions, relationships), strict=True):
+            write_json(work / name, rows)
+        pair = join_courses(courses, relationships), pair[1]
         if read_public(work) != pair:
             raise ValueError("Export round trip failed")
         verify_handoff(pair)
@@ -60,7 +63,7 @@ def stage(root):
         for name in names:
             dest = folder / name
             expected = previous.get("files", {}).get(name)
-            if (file_hash(dest) if dest.exists() else None) != expected or (previous and not expected):
+            if (file_hash(dest) if dest.exists() else None) != expected or (previous and not expected and name != RELATIONSHIPS):
                 raise ValueError(f"Unexpected manual edits or missing file: {dest}")
             diff[name] = changes(json.loads(dest.read_bytes()) if expected else [], json.loads((work / name).read_bytes()))
         write_json(work / manifest.name, {**rev, "files":published_hashes(work),
@@ -71,13 +74,14 @@ def stage(root):
         try:
             for name in [*names, manifest.name]:
                 dest = folder / name
-                if dest.exists():
+                existed = dest.exists()
+                if existed:
                     dest.replace(saved / name)
-                moved.append(dest)
+                moved.append((dest, existed))
                 (work / name).replace(dest)
         except OSError:
-            for dest in reversed(moved):
-                if previous:
+            for dest, existed in reversed(moved):
+                if existed:
                     (saved / dest.name).replace(dest)
                 else:
                     dest.unlink(missing_ok=True)
@@ -99,6 +103,9 @@ def publish(root, *, replace=False):
         if any(manifest.get(k) != v for k, v in revision.items()):
             raise ValueError("A newer review exists. Export and preview it first.")
         work = Path(temp)
+        if set(manifest["files"]) != set(FILES):
+            raise ValueError("Export the three catalog files before publishing.")
+        pair = join_courses(*split_courses(pair[0])), pair[1]
         for name in FILES:
             (work / name).write_bytes((folder / name).read_bytes())
         if published_hashes(work) != manifest["files"] or read_public(work) != pair:
@@ -138,7 +145,8 @@ def publish(root, *, replace=False):
 def csv_rows(rev, pair):
     names = {s["session_id"]:s["kursbenamning"] for s in site_catalog(*pair)["sessions"]}
     for s in pair[1]:
-        dates = " | ".join(" – ".join([p.startdatum or "?", p.slutdatum or "?"])
+        dates = " | ".join(" – ".join([p.startdatum.datum if p.startdatum else "?",
+                                         p.slutdatum.datum if p.slutdatum else "?"])
                           if p.startdatum or p.slutdatum else p.period or p.benamning or "?" for p in s.delar)
         row = dict(revision=str(rev["rev"])+"-"+rev["digest"], id=s.id,
                    kursbenamning=names[s.id], region=s.region, datum=dates,

@@ -43,31 +43,12 @@
         "Lokala bestämmelser skjutbana/skjutterräng"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Brukarutbildning och eget kompetensprov.",
           "Särskild vikt läggs vid elevens omdöme och föregångsmannaskap.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -107,22 +88,11 @@
         "SkjutR A PEK 2, 1994 års utgåva (M7742-111012), senaste utgåva"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv",
           "Genomförd och godkänd utbildning Basförmåga Automatkarbin 4 eller motsvarande av respektive utbildningsgrupp kontrollerad utbildning."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -167,18 +137,11 @@
         "HvSS scenarion för HALVAR 2012-03-05 ,19170:50028."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Agerat som HALVAR-instruktör under minst ett år.",
           "Vara förordad av utbildningsgrupp."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Huvudinstruktör i skyddsvaktsträningsanläggning HALVAR",
-          "villkor": "Efter godkänd kurs förordnas eleven av HvSS till huvudinstruktör i fem år."
-        }
-      ]
+      }
     }
   },
   {
@@ -230,22 +193,11 @@
         "SkjutR Grtillsats ak TLG år 2000 (M7742-110411)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv.",
           "Genomförd och godkänd Basförmåga Automatkarbin 4 eller motsv."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -289,19 +241,8 @@
         "Utbildningsanvisning stridsteknik sensorer"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -352,10 +293,8 @@
         "Skrivregler för Försvarsmakten."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -384,22 +323,11 @@
       "ovrigt": "Kursen riktar sig mot de som ska verka som instruktörer för TMM.",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Verksam som instruktör",
           "Normal datamognad"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -445,42 +373,11 @@
         "FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
-              }
-            ]
-          },
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "variant_id": "v_2a7d93b755bb41b0b8b3af9b25ffa282"
-              },
-              {
-                "variant_id": "v_9322e4286f884c2caf8e2d35b6972ed2"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomförd Plutonchefskurs 1 för Troppchefer.",
           "Genomförd Gruppchefskurs X alt Gruppchefskurs 1 för Gruppchefer."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7",
-          "villkor": "Troppchefer kan söka efter Grundkurs stabstjänst."
-        },
-        {
-          "variant_id": "v_d9bf3cd3036048c09d4a8dc4a589865e",
-          "villkor": "Troppchefer kan söka efter Grundkurs stabstjänst."
-        }
-      ]
+      }
     }
   },
   {
@@ -523,12 +420,10 @@
         "Tilldelas av respektive land."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "God kunskap om nationell Hemvärnsorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -574,19 +469,8 @@
         "FM Handbok sambandstjänst"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -639,12 +523,10 @@
         "HvH, H Friv kapitel 7, KFS."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Du bör ha tjänstgjort minst sex månader vid utbildningsgrupp eller vid HvSS."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -685,12 +567,10 @@
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Eventuella förkunskapskrav enligt respektive kursarrangör inom FM eller FFO."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -733,12 +613,10 @@
         "HvSS bestämmelser för HALVAR 2013-03-23, 19170:50 054"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Skyddsvaktsutbildad"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -781,19 +659,8 @@
         "Handbok IKFN"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -807,7 +674,10 @@
         "alternativa_kurskoder": []
       }
     ],
-    "komponenter": [],
+    "komponenter": [
+      "c_ce295aa24567435f86a8b7bb8377f82f",
+      "c_5caf3cf538804f2f9f6d6df8520ca5a7"
+    ],
     "befattningstaggar": [
       "Plutonchef"
     ],
@@ -840,45 +710,13 @@
         "FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_93d52ebd240e4fbc9a53aebf00bdb858"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "VPL, GU, GMU.",
           "GU-F endast Ledningsplutonschefer.",
           "Godkänd skyddsvaktsutbildning.",
           "God fysisk status för att klara minst ett dygn i fält."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_d4aa313fe0a84e42961c82cda88d135d",
-          "villkor": "För insatsplutonschefer att söka."
-        },
-        {
-          "variant_id": "v_6967b526895e419aab52f8bbd375d01c",
-          "villkor": "För insatsplutonschefer att söka."
-        },
-        {
-          "variant_id": "v_d9bf3cd3036048c09d4a8dc4a589865e",
-          "villkor": "Kvartermästare får behörighet att söka."
-        },
-        {
-          "variant_id": "v_3fa6b9b1548e4797badb103e071feb3c",
-          "villkor": "Chef ledningspluton erhåller behörighet till."
-        },
-        {
-          "variant_id": "v_b242557c2bb24faa9edd8fad464c9623",
-          "villkor": "Chef ledningspluton erhåller behörighet till."
-        }
-      ]
+      }
     }
   },
   {
@@ -953,37 +791,13 @@
         "Pedagogiska grunder"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Instruktörskurs för aktuellt vapen"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt resultat på angivna instruktörskurser.",
           "Egen brukarutbildning och kompetensprov för aktuellt vapen.",
           "Gott omdöme, god personlig färdighet och god fysik.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Skjutinstruktör i avlyst terräng för finkalibervapen",
-          "villkor": "Organisationsenheten förordnar och ordersätter godkänd elev med en giltighet om högst 5 år. Förordnandet ska ange skjutfält och vapen."
-        }
-      ]
+      }
     }
   },
   {
@@ -1022,12 +836,10 @@
         "Handbok Skjututbildning Automatkarbin (H Skjututb Ak, senaste utgåva)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1070,22 +882,11 @@
         "Handbok Hvplut/Hvgrp del 1-2, (Grunder och Objektet), MSR, FM Handböcker och reglementen, Manual 8,4 cm granatgevär."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_9322e4286f884c2caf8e2d35b6972ed2"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Utbildad på granatgevär m/48 i lägst nivå brukare dokumenterat i PRIO.",
           "God fysisk status."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1130,33 +931,8 @@
         "Lokala bestämmelser"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "variant_id": "v_d40fbca58e7f431996450fe2df47e10d"
-              },
-              {
-                "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
-              },
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Brukarutbildning KSP58"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1218,32 +994,13 @@
         "Lokala bestämmelser (ex. skjutbana/skjutterräng"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt resultat på skjutinstruktör del 1.",
           "Eget kompetensprov.",
           "Särskild vikt läggs på att kursdeltagaren besitter ett gott omdöme, god personlig färdighet och en god fysik.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1294,10 +1051,8 @@
       "delmal": [],
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1354,12 +1109,10 @@
         "CerI FM 2010."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "God kännedom om egen Hemvärnsmusikkår."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1397,27 +1150,10 @@
       "kursansvarig": "MR M",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "Giltigt förarbevis Tlb"
-              },
-              {
-                "kursbenamning": "Giltigt förarbevis Tgb 30/40"
-              },
-              {
-                "kursbenamning": "Giltigt körkort C och giltigt militärt förarbevis för lägst PB8"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "God vana att köra lastbil."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1458,13 +1194,11 @@
         "FFS 2010:07 (Skjutvapen vid vakttjänst inom FM)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "VPL, GMU, GU, eller GU-F.",
           "Genomfört godkänt kompetensprov på eget eldhandvapen."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1506,21 +1240,10 @@
         "Metodhandbok IS Hv 2, Instruktionsbok samt reparationshandbok IS HV"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_c86949b7532c431fa2f27d7d9f6085af"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Väl förtrogen med IS HV."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1569,28 +1292,12 @@
         "Lokala bestämmelser skjutbana/skjutfält"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt resultat och eget kompetensprov.",
           "Gott omdöme, god personlig färdighet och god fysik.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Skjutinstruktör på skjutbana med finkalibriga vapen",
-          "villkor": "Organisationsenheten förordnar och ordersätter godkänd elev med en giltighet om högst 5 år. Förordnandet ska ange skjutbana, skjutfält eller skjutplats."
-        }
-      ]
+      }
     }
   },
   {
@@ -1634,13 +1341,11 @@
         "Tilldelas av respektive land."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Skall vara rutinerade kompani/plutonchefer.",
           "Engelska enligt STANAG 6001 2-2-2-2."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1683,26 +1388,8 @@
         "SkjutR PSG 90"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "Kompetensprov AK"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Brukarkompetens för PSG 90"
-        }
-      ]
+      }
     }
   },
   {
@@ -1745,31 +1432,11 @@
         "Handbok Hvplut/Hvgrp del 1-3, (Grunder och Objektet, Anvisningar), MSR, FM Handböcker och reglementen."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänd skyddsvaktsutbildning.",
           "God fysisk status."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_d4aa313fe0a84e42961c82cda88d135d",
-          "villkor": "För insatsplutonschefer att söka."
-        },
-        {
-          "variant_id": "v_6967b526895e419aab52f8bbd375d01c",
-          "villkor": "För insatsplutonschefer att söka."
-        }
-      ]
+      }
     }
   },
   {
@@ -1816,31 +1483,11 @@
         "FM Handböcker och reglementen, senaste utgåvor."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "Vpl"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "GUF motsv."
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomfört kompetensprov Ak 4B, C eller pistol m/88.",
           "Fysisk status för att klara minst tre fältdygn."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -1884,23 +1531,8 @@
         "KFS, Arméhandbok del 2, Metodhandbok ledning bataljon 2007, Handbok bataljon/kompani"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_6967b526895e419aab52f8bbd375d01c"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_ce6f16712f7543d7b8d97668206ccf92"
-        }
-      ]
+      }
     }
   },
   {
@@ -1967,17 +1599,10 @@
         "Handbok IKFN 2016"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Färdighet i att hantera programmet SitaWare HQ (IS Hv)."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "HvSS kommande kurser på kompani- och bataljonsnivå",
-          "villkor": "Kursen är ett förkunskapskrav."
-        }
-      ]
+      }
     }
   },
   {
@@ -2025,12 +1650,10 @@
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Eventuella förkunskapskrav enligt respektive kursarrangör inom FM eller FFO."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2077,27 +1700,8 @@
         "Instruktionsbok IS HV, Reparationshandbok IS Hv."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "FM AP H/R"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "TSS Signalskydd teori 1 (f.d. Sysop T)"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2144,40 +1748,13 @@
         "Lokala bestämmelser skjutbana/skjutterräng"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "För Ak 4 med kikarsikte krävs även Instruktörskurs SkjutR Ak 4B del 1 med godkänt resultat.",
           "Brukarutbildning och eget kompetensprov.",
           "Särskild vikt läggs vid elevens omdöme och föregångsmannaskap.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2223,37 +1800,10 @@
         "Manual för aktuellt eldhandvapen."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Skyddsvakt"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Skyddsvaktsinstruktör"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Giltigt kompetensprov vapen"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2294,40 +1844,8 @@
         "SkjutR A PEK 2, 1994 års utgåva (M7742-111012), senaste utgåva."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "GU Hv"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GMU Hv"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Basförmåga Kulspruta m/58"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_c61f46724d8a4db7aceb74058e73c5bd"
-        }
-      ]
+      }
     }
   },
   {
@@ -2368,32 +1886,8 @@
         "Handbok Skjututbildning Automatkarbin (H Skjututb Ak, senaste utgåva.)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "GU Hv"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GMU Hv"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_9967dd105f29462f97cd891632d6249c"
-        }
-      ]
+      }
     }
   },
   {
@@ -2438,33 +1932,11 @@
         "Handbok Hvplut/Hvgrp del 1-2, (Grunder och Objektet), MSR, FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "VPL"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GU"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomfört kompetensprov Ak 4B/C.",
           "Fysisk status för att klara minst två fältdygn."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_93d52ebd240e4fbc9a53aebf00bdb858",
-          "villkor": "Behörighet att genomföra"
-        }
-      ]
+      }
     }
   },
   {
@@ -2515,16 +1987,10 @@
         "Framtaget kursmaterial från HvSS samt HRC (Fastlagt underlag från HRC för blivande yrkesinformatörer)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Ingen"
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Yrkesinformatörsutbildning"
-        }
-      ]
+      }
     }
   },
   {
@@ -2566,12 +2032,10 @@
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Eventuella förkunskapskrav enligt respektive kursarrangör inom FM eller FFO."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2612,28 +2076,11 @@
       "ovrigt": "Målgrupp: Avsedd för dig som är eller skall placeras i befattning som gruppchef/stf inom Försvarsmakten.",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "VPL"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GU"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomfört kompetensprov Ak 4B/C.",
           "God fysisk status."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2683,19 +2130,10 @@
         "FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "VPL, GMU, GU, eller GU-F."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Alla instruktörskurser inom Hemvärnet"
-        },
-        {
-          "kursbenamning": "IK G del 2 Fvrf"
-        }
-      ]
+      }
     }
   },
   {
@@ -2734,31 +2172,12 @@
         "SkjutR Grg Tlg 2002 års utgåva (M7742-110071)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d6d1bd0ac7194693b80aa2150e8815a0"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_722d3c8571b347e7866adc985bd546c8"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv",
           "Godkänd kurs: Basförmåga 8,4 cm Granatgevär eller motsv. utbildning sen tidigare.",
           "Godkänd kurs: Tilläggsförmåga 8,4 cm Granatgevär eller motsv. utbildning sen tidigare."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2819,32 +2238,13 @@
         "Lokala bestämmelser (ex. skjutbana/skjutterräng)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt resultat på Instruktörskurs 1.",
           "Eget kompetensprov.",
           "Särskild vikt läggs på att kursdeltagaren besitter ett gott omdöme, god personlig färdighet och en god fysik.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -2888,23 +2288,8 @@
         "KFS, Logistik vid insats, Reglemente Mobilisering 2018, Sjuktransportledning, MSR, Hv Handbok bataljon/kompani."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_9c4f2a949b9147efa7f2189ba976c99a"
-        }
-      ]
+      }
     }
   },
   {
@@ -2959,46 +2344,8 @@
         "Reglemente Verksamhetssäkerhet (SäkR)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Brukarutbildning automatkarbin, lägst BAS-nivå"
-              }
-            ]
-          },
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              },
-              {
-                "kursbenamning": "GBU"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Digital Skjututbildning Grunder"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Digital Skjututbildning - Pedagogik för instruktörer"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3049,43 +2396,8 @@
         "Erhålls vid kursstart"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Crew Resource Management (CRM)"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Sjösäkerhetsutbildning"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Rakel"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "RA180"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3130,26 +2442,11 @@
         "FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänd skyddsvaktsutbildning",
           "God fysisk status"
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7"
-        }
-      ]
+      }
     }
   },
   {
@@ -3199,33 +2496,10 @@
         "Arméreglemente Taktik 2013"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Ska ha övat i befattning."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_d0c9b7f5adf64b7693e3a8aed017f422"
-        }
-      ]
+      }
     }
   },
   {
@@ -3254,12 +2528,10 @@
       "kursansvarig": "MR M",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Ingå i en sjukvårdsgrupp"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3310,23 +2582,8 @@
         "Handbok stabstjänst grunder 2016"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d0c9b7f5adf64b7693e3a8aed017f422"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Bataljonsstridskurs"
-        }
-      ]
+      }
     }
   },
   {
@@ -3413,29 +2670,10 @@
       "faststallande_datum": "2022-06-15",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "OP"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "SOU motsv."
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "yrkesofficer placerad på MR-grupp som instruktör/ utbildningsansvarig"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3477,40 +2715,8 @@
         "SkjutR PEK 2, 1994 års utgåva (M7742-111012)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "GU Hv"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GMU Hv"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_189c5e0af8874360918bc848ba39d967"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_508410e821534e7983246e2b5cba246e"
-        }
-      ]
+      }
     }
   },
   {
@@ -3546,12 +2752,10 @@
         "Handbok Skjututbildning Automatkarbin (H Skjututb AK, senaste utgåva)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3612,31 +2816,12 @@
         "Lokala bestämmelser"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Egen brukarutbildning",
           "Särskild vikt läggs på att kursdeltagaren besitter ett gott omdöme och god personlig färdighet",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3684,56 +2869,13 @@
         "Lokala bestämmelser (ex. skjutbana/skjutterräng)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_624b005990bf4e23a6314113d64fb874"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_ee05db60bdfe403a85aeb5fb3c7341b1"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Skjutinstruktör för respektive vapen"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt resultat på skjutinstruktörsutbildning för respektive vapen.",
           "Väl förtrogen med handbok Hvgrupp-pluton.",
           "Gott omdöme och god personlig färdighet.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3781,43 +2923,12 @@
       "faststallande_datum": "2020-10-19",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "SERE A, d.v.s. grundläggande överlevnadsutbildning enligt utbildningspaket \"SERE A GU\""
-              },
-              {
-                "kursbenamning": "Granen"
-              },
-              {
-                "kursbenamning": "Flotten"
-              },
-              {
-                "kursbenamning": "FV kurs \"2087 B/C\""
-              },
-              {
-                "kursbenamning": "FlygÖ Barmark och vinter"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Förberedande kurs SERE Personnel Recovery Controller/Planner"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Eleven ska ha lägst grad OR-6.",
           "Godkänd enligt FM FysS grund- och tilläggskrav.",
           "Den förberedande digitala lärresursen genomförs via EMILIA eller internet, tar mellan 4-6h att genomföra och utskriven \"skärmdump\" på genomförd kurs medtages till kursstart."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3853,21 +2964,10 @@
       "kursansvarig": "MR M",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_97bb8c565e4741218f74a54c69b0356b"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Giltigt förarbevis för PB8."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -3904,7 +3004,7 @@
       "genomforande_skola": "Hemvärnets Stridsskola",
       "examination": "Praktiskt lärande examination, där eleven aktivt deltar i seminariediskussioner, grupparbeten samt en avslutande stabsövning.",
       "urval": "Avsedd för dig som är placerad eller skall placeras som utbildningsbefäl på en MR-grupp. Även öppen för övriga som utbildar stabsmedlemmar och/eller är stabsinstruktör på stabsövningar.",
-      "ovrigt": "Nivå: Bataljon. Huvudområde: Pedagogik. Fördjupningsnivå: Grundkurs.",
+      "ovrigt": "Nivå: Bataljon. Huvudområde: Pedagogik. Fördjupningsnivå: Grundkurs.\n\nEfter godkänd kurs är eleven behörig att leda Grundkurs Stabstjänst enligt HvSS fastställda kursplan.",
       "faststallande_datum": "2022-06-15",
       "kurslitteratur": [
         "Metodhandbok ledning bataljon 2007",
@@ -3915,18 +3015,11 @@
         "Handbok Hemvärnsbataljon (remissutgåva)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Brukare ISHV",
           "Erfarenhet av stabstjänst på bataljonsnivå"
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_b242557c2bb24faa9edd8fad464c9623",
-          "villkor": "Behörig instruktör enligt HvSS fastställda kursplan."
-        }
-      ]
+      }
     }
   },
   {
@@ -3967,25 +3060,10 @@
         "Metodhandbok IS-Hv 1 & 2."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "FM AP/HR"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Skall vara krigsplacerad i bataljonsstaben"
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Utbildning på informationssystem HV (IS HV)"
-        }
-      ]
+      }
     }
   },
   {
@@ -4026,43 +3104,8 @@
         "SkjutR Grg Tlg 2002 års utgåva (M7742-110071)."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "GU Hv"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GMU Hv"
-              }
-            ]
-          },
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "variant_id": "v_d6d1bd0ac7194693b80aa2150e8815a0"
-              },
-              {
-                "kursbenamning": "motsv. utbildning sen tidigare"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_722d3c8571b347e7866adc985bd546c8"
-        }
-      ]
+      }
     }
   },
   {
@@ -4105,29 +3148,10 @@
         "FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Grundläggande pistolutbildning"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Hemvärnsintro"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "VPL, GMU, GU-F"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4174,12 +3198,10 @@
         "Enligt gällande handledarmaterial inkluderat deltagarmaterial utgivet av Försvarshögskolan."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Eventuella förkunskapskrav enligt respektive kursarrangör inom FM eller FFO."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4223,19 +3245,8 @@
         "Handbok markstrid kompani 2016"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4285,13 +3296,11 @@
         "Distribuerat lärande: Introduktion Underrättelsetjänst (A110714-1, 1.0)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Värnplikt, GMU, GU, GU-F eller motsvarande",
           "För elev avsedd att tillträda eller redan krigsplacerad i befattning på 2-funktion"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4335,12 +3344,10 @@
       "ovrigt": "Betyg: G eller IG.",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "VPL, GMU, GU, eller GU-F"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4369,40 +3376,10 @@
       "ovrigt": "Organisationsenheten förordnar och ordersätter godkänd elev med en giltighet om högst 5 år. I förordnandet ska det framgå vilken skjutbana/skjutfält/skjutplats som skjutinstruktören förordnas mot. Om instruktören ska verka utanför egen organisationsenhet ska utbildning ske på lokala instruktioner.",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d40fbca58e7f431996450fe2df47e10d"
-              }
-            ]
-          },
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "GRG18 brukarutbildning"
-              },
-              {
-                "kursbenamning": "GRG 48 brukarutbildning"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Särskild vikt läggs på att kursdeltagaren besitter ett gott omdöme och god personlig färdighet."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4456,19 +3433,8 @@
         "(Alternativt motsvarande senare utgåvor som tillkommer)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_824e5ecfe44d424e9800e6b94e59232e"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4515,28 +3481,12 @@
         "Pedagogiska grunder"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt resultat.",
           "Gott omdöme och god personlighet.",
           "Registerkontroll genomförd enligt respektive organisationsenhet och frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "kursbenamning": "Instruktör med tårgasbehörighet",
-          "villkor": "Organisationsenheten förordnar och ordersätter godkänd elev med en giltighet om högst 5 år. Förordnandet ska ange skjutfält eller övningsfält."
-        }
-      ]
+      }
     }
   },
   {
@@ -4593,30 +3543,11 @@
         "Övningshäfte StriSimPC FK."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3db775809e63494bbecb47d92304749a"
-              },
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Erforderlig kompetens att leda stridsutbildning eller annan utbildning och övning i den verksamhet som ska bedrivas med stöd av StriSimPC.",
           "För Hemvärnet: väl insatt i Hemvärnets stridsteknik på Bevakning- och Insatskompani."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_41d072c270244c9888e8eb237afca856",
-          "villkor": "Med stöd av systemoperatör från Försvarsmakten."
-        }
-      ]
+      }
     }
   },
   {
@@ -4663,31 +3594,12 @@
         "Lokala bestämmelser"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "egen brukarutbildning",
           "Särskild vikt läggs på att kursdeltagaren besitter ett gott omdöme och god personlig färdighet.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4734,32 +3646,13 @@
         "Lokala bestämmelser"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomförd Instruktörskurs Ak4 del 1 med godkänt resultat",
           "Egen brukarutbildning automatkarbin",
           "Särskild vikt läggs på att eleven besitter ett gott omdöme och god personlig färdighet",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4808,27 +3701,11 @@
         "Övningshäfte StriSimPC GK."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Erforderlig kompetens att leda stridsutbildning eller annan utbildning och övning i den verksamhet som ska bedrivas med stöd av StriSimPC.",
           "För Hemvärnet: väl insatt i Hemvärnets stridsteknik på Bevakning- och Insatskompani."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_41d072c270244c9888e8eb237afca856",
-          "villkor": "Med stöd av systemoperatör från Försvarsmakten."
-        }
-      ]
+      }
     }
   },
   {
@@ -4888,19 +3765,8 @@
         "Hv Handbok bataljon/kompani"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d9bf3cd3036048c09d4a8dc4a589865e"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -4950,54 +3816,13 @@
         "FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "Vpl"
-              },
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "GMU"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_93d52ebd240e4fbc9a53aebf00bdb858"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "GU-F gäller endast chef Ledningspluton.",
           "Genomfört skyddsvaktsutbildning.",
           "Godkänt Kompetensprov Ak 4B/C.",
           "God fysisk status för att klara minst ett dygn i fält."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_02f0f05cabfd45db8dcc82ea3ec1c0f5"
-        },
-        {
-          "variant_id": "v_d9bf3cd3036048c09d4a8dc4a589865e",
-          "villkor": "Kvartermästare"
-        },
-        {
-          "variant_id": "v_3fa6b9b1548e4797badb103e071feb3c",
-          "villkor": "Chef ledningspluton"
-        },
-        {
-          "variant_id": "v_b242557c2bb24faa9edd8fad464c9623",
-          "villkor": "Chef ledningspluton"
-        }
-      ]
+      }
     }
   },
   {
@@ -5032,12 +3857,10 @@
         "Underlag för utbildningen utgörs främst av delar av underlag för GMU. Dessa framgår av kursbeskrivningen för KombU."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Befattning i Hemvärnet eller anställd i Försvarsmakten."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5077,12 +3900,10 @@
         "SkjutR PEK 2, 1994 års utgåva (M7742-111012)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5127,32 +3948,13 @@
         "Lokala bestämmelser"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt resultat på Instruktörskurs 1.",
           "Egen brukarutbildning.",
           "Gott omdöme och god personlig färdighet.",
           "Registerkontroll genomförd enligt respektive organisationsenhet eller frivilligorganisation."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5213,21 +4015,10 @@
         "KFS, Handbok Hvkompani/pluton del 1-3, Reglemente Mobilisering 2018"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Lägst plutonchefskurs 1."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5292,22 +4083,11 @@
         "FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "VPL, GMU, GU eller GU-F.",
           "Godkänt kompetensprov Ak4 B/C."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5352,35 +4132,12 @@
         "Handbok Hvplut/Hvgrp del 1-2, (Grunder och Objektet), MSR, FM Handböcker och reglementen"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "variant_id": "v_9322e4286f884c2caf8e2d35b6972ed2"
-              },
-              {
-                "kursbenamning": "Gruppchefsutbildning under värnplikten / GU"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Godkänt kompetensprov Ak 4B/C.",
           "Bör innehaft befattningen under minst en SÖF alternativt KFÖ.",
           "God fysisk status."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c",
-          "villkor": "Behörighet att söka"
-        },
-        {
-          "variant_id": "v_34f52163d93a4dbdb74dfa425b8090e8",
-          "villkor": "Behörighet att söka"
-        }
-      ]
+      }
     }
   },
   {
@@ -5423,15 +4180,13 @@
       "faststallande_datum": "2021-05-12",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Vpl, GMU",
           "Grupp/ plutonchefsutbildning",
           "Brukarutbildning AK4",
           "Hög fysisk förmåga"
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5493,28 +4248,10 @@
         "(Alternativt motsvarande senare utgåvor som tillkommer)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "variant_id": "v_d0c9b7f5adf64b7693e3a8aed017f422"
-              },
-              {
-                "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Brukare ISHV"
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_824e5ecfe44d424e9800e6b94e59232e"
-        }
-      ]
+      }
     }
   },
   {
@@ -5554,40 +4291,8 @@
         "SkjutR Grtillsats ak TLG år 2000 (M7742-110411)."
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "GU"
-              },
-              {
-                "kursbenamning": "GU Hv"
-              },
-              {
-                "kursbenamning": "GMU"
-              },
-              {
-                "kursbenamning": "GMU Hv"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_60997f18a1824f37b22824b41d405917"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": []
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_80710cfbc6d0440684a0a491b31b6f3c"
-        }
-      ]
+      }
     }
   },
   {
@@ -5628,35 +4333,12 @@
         "SkjutR PEK 2, 1994 års utgåva (M7742-111012)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_189c5e0af8874360918bc848ba39d967"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_508410e821534e7983246e2b5cba246e"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv",
           "Godkänd kurs: Basförmåga Pansarskott m/86.",
           "Godkänd kurs: Tilläggsförmåga Pansarskott m/86."
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_2291743679874e0f95aed4543671bb2a"
-        }
-      ]
+      }
     }
   },
   {
@@ -5695,21 +4377,10 @@
         "SkjutR Grg Tlg 2002 års utgåva (M7742-110071)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Genomförd och godkänd, GU, GU Hv, GMU, GMU Hv."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5759,34 +4430,10 @@
         "Handbok IKFN"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
-              }
-            ]
-          },
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_69f00d6854f04a1ab6133fd06d286490"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Brukare IS Hv"
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_48beadfe7f3045218ac5980b34b5fbc6",
-          "villkor": "Behörighet att söka."
-        }
-      ]
+      }
     }
   },
   {
@@ -5814,7 +4461,6 @@
       "ovrigt": "Målgrupp: Personal som inte har militärgrundutbildning. För att få genomföra kursen ska du vara rekryterad mot en konkret befattning i insatsorganisationen.",
       "kurslitteratur": [],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Upprättad utbildningsplan tillsammans med den frivilliga försvarsorganisation du är medlem i.",
           "Tecknat utbildningsavtal med Försvarsmakten.",
@@ -5825,8 +4471,7 @@
           "Medlem i en frivillig försvarsorganisation.",
           "God fysik."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5875,13 +4520,11 @@
         "Handbok fordonstjänst 2017."
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "God vana att köra bil.",
           "Ansöka om körkortstillstånd för lägst C1 om man inte redan har civil körkortsbehörighet lägst C1."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5933,22 +4576,11 @@
         "Säkbest IS HV 2017"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "kursbenamning": "Grunder säkerhetstjänst"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Lägst GU-F samt genomförd kunskapskontroll omfattande Handbok UndSäktjänst vid Hemvärnsförband 2017.",
           "FM Lärportal alt It´s learning utbildning \"Grunder säkerhetstjänst\"."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -5999,24 +4631,10 @@
         "H-Friv"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "OR",
-            "alternativ": [
-              {
-                "kursbenamning": "Militär utbildning motsvarande gruppchef"
-              },
-              {
-                "kursbenamning": "Långvarig (flera år), väl vitsordad tjänst som ungdomsinstruktör"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Vara bedömd lämplig att tjänstgöra som ungdomsledare."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -6066,12 +4684,10 @@
         "Handbok Hemvärn (HvH)"
       ],
       "forkunskaper": {
-        "kurser": [],
         "ovriga_krav": [
           "Eleven skall vara placerad eller placeras i befattning som bataljonschef, stf bataljonschef, stabschef, chef eller stf chef hvkompani/hvundkompani/båtkompani och kvartermästare inom ett år."
         ]
-      },
-      "ger_behorighet_till": []
+      }
     }
   },
   {
@@ -6125,25 +4741,10 @@
         "(Alternativt motsvarande senare utgåvor som tillkommer)"
       ],
       "forkunskaper": {
-        "kurser": [
-          {
-            "typ": "AND",
-            "alternativ": [
-              {
-                "variant_id": "v_48beadfe7f3045218ac5980b34b5fbc6"
-              }
-            ]
-          }
-        ],
         "ovriga_krav": [
           "Brukare ISHV"
         ]
-      },
-      "ger_behorighet_till": [
-        {
-          "variant_id": "v_d27542e4ace24d1596a50519cb6cc27f"
-        }
-      ]
+      }
     }
   }
 ]

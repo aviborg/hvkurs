@@ -208,6 +208,7 @@ function referenceEditor(initial, choices) {
   function draw() {
     box.replaceChildren();
     if (targets) {
+      box.append(el("small", "Webbplatsen visar länkar utifrån nästa kurs förkunskapskrav. Här kan du ange villkor för länkarna."));
       draft.forEach((ref, i) => box.append(picker(draft, i)));
       box.append(button("+ Fortsättningskurs", () => {
         draft.push({kursbenamning:"", villkor:null});

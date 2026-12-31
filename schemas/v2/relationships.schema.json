@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "CourseGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "typ": {
+          "enum": [
+            "AND",
+            "OR"
+          ],
+          "title": "Typ",
+          "type": "string"
+        },
+        "alternativ": {
+          "items": {
+            "$ref": "#/$defs/CourseLink"
+          },
+          "minItems": 1,
+          "title": "Alternativ",
+          "type": "array"
+        }
+      },
+      "required": [
+        "typ",
+        "alternativ"
+      ],
+      "title": "CourseGroup",
+      "type": "object"
+    },
+    "CourseLink": {
+      "additionalProperties": false,
+      "properties": {
+        "variant_id": {
+          "minLength": 1,
+          "title": "Variant Id",
+          "type": "string"
+        },
+        "villkor": {
+          "$ref": "#/$defs/NullableNonEmptyString",
+          "default": null,
+          "title": "Villkor"
+        }
+      },
+      "required": [
+        "variant_id"
+      ],
+      "title": "CourseLink",
+      "type": "object"
+    },
+    "NullableNonEmptyString": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "Relationships": {
+      "additionalProperties": false,
+      "properties": {
+        "course_id": {
+          "minLength": 1,
+          "title": "Course Id",
+          "type": "string"
+        },
+        "forkunskaper": {
+          "items": {
+            "$ref": "#/$defs/CourseGroup"
+          },
+          "minItems": 1,
+          "title": "Forkunskaper",
+          "type": "array"
+        }
+      },
+      "required": [
+        "course_id",
+        "forkunskaper"
+      ],
+      "title": "Relationships",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Relationships"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hemvärnets kurskatalog v2 - relationships"
+}

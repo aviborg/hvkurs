@@ -1,0 +1,865 @@
+[
+  {
+    "course_id": "c_0418c6815c1d414aa95dace0773c370b",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_041a2725e3f847f89bb634440daf37d8",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_0a0273fb26c24ce3bdc619bde1d34a1f",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_0f0cc9dedbfd4688ade220e146ca400e",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_139b5b8bd2aa49dea52129e432574d78",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_13f6e7909eee4b388fd4e47942282c9c",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+          }
+        ]
+      },
+      {
+        "typ": "OR",
+        "alternativ": [
+          {
+            "variant_id": "v_2a7d93b755bb41b0b8b3af9b25ffa282"
+          },
+          {
+            "variant_id": "v_9322e4286f884c2caf8e2d35b6972ed2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_1b89718960734b658e9b6cf1dff5f65e",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c",
+            "villkor": "Chef ledningspluton"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_24d3a51038d9481ea0cd28db068b022a",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_25dce7245fe94e818b2d0bd67f47163b",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_93d52ebd240e4fbc9a53aebf00bdb858"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_2fc70cb3ccee4beeb6117600411fe281",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_32dd6a820ce1459fa173281c9fa0d8ef",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_93d52ebd240e4fbc9a53aebf00bdb858",
+            "villkor": "Behörighet att söka"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_376951ad567043c286b1bc1ef462bc90",
+    "forkunskaper": [
+      {
+        "typ": "OR",
+        "alternativ": [
+          {
+            "variant_id": "v_d40fbca58e7f431996450fe2df47e10d"
+          },
+          {
+            "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+          },
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_3bbc8dacf84b40998afc9d74be967b58",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_572f860b44394a01a4bbad3d5fc93c89",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_c86949b7532c431fa2f27d7d9f6085af"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_5a21cdd88d444655837bdabd028ce32f",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_5caf3cf538804f2f9f6d6df8520ca5a7",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_65e54054f47b472a9674fe0a41ec6f7c",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_6967b526895e419aab52f8bbd375d01c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_6d0468bee7ab43a48b104504af2502ed",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_6d621506cad44eafb906252554c5b900",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_18ed9ef1319449edb15f8e274f60d19a"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_0724bd2ba283409e9945ab593ebe2344"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_6e28f10a355d445d8aacaeb305ca7e43",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_02117dc07cc74708b5f83e45fa76243b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_6e400c1eb5194322b3646979e6db3afb",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_794a83fee3124419acee14752f912459",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_722d3c8571b347e7866adc985bd546c8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_7df3ea35e4c64e21b736e91a819d1953",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_80c4648dcd3740b7a584ca8f36d6a6e5",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_8250c8f32da949e4b3ce158baa04a33d",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_846860f87a9b449a9f3a697450a8f9ca",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_02f0f05cabfd45db8dcc82ea3ec1c0f5",
+            "villkor": "För insatsplutonschefer att söka."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_8605288e50b04eb595ae70aea807c10d",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_02f0f05cabfd45db8dcc82ea3ec1c0f5",
+            "villkor": "För insatsplutonschefer att söka."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_892a8b69af294824b682e21c27b6363a",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d0c9b7f5adf64b7693e3a8aed017f422"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_8dfb317e4e884290a022821949286156",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_189c5e0af8874360918bc848ba39d967"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_97607e49a5774d02a908448bfd099a79",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_991c6ace079d4b1da033fbb68395ee3f",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_624b005990bf4e23a6314113d64fb874"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_ee05db60bdfe403a85aeb5fb3c7341b1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_a04ab89ae1794d839436f52de432d00d",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_97bb8c565e4741218f74a54c69b0356b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_a852c44d94444b14add542d8e28b3af5",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d6d1bd0ac7194693b80aa2150e8815a0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_b11190b22806485eb21a6c12750a7558",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_b5f5c1967c6e4bcab380a44e993cc591",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d40fbca58e7f431996450fe2df47e10d"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_bbd92314116040c8abedc4404e5555ff",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_824e5ecfe44d424e9800e6b94e59232e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_bc20ed0474134655abd06c9e0f8d13ed",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_bf7419c866124efd8e62e9a6ad291f6e",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3db775809e63494bbecb47d92304749a",
+            "villkor": "Med stöd av systemoperatör från Försvarsmakten."
+          },
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_c08790e13b354e568169c57efeb42573",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_c0a319de891e4a11b72fae0154b98565",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_a0ac0e231b2140c4b0d3094a4601797c"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_c5a46193032d4a4aa87668f368c8fe1d",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_cb6b23b08dcd477da48302bbdf6b5bce",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d9bf3cd3036048c09d4a8dc4a589865e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_ce295aa24567435f86a8b7bb8377f82f",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_93d52ebd240e4fbc9a53aebf00bdb858",
+            "villkor": "Behörighet att söka"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_d3b5fb5644bf49a483041e24037208e2",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_d69d3133dea34e06993be0ff2e57b055"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_d7b9cbdd142e48b9af5ad4f0d669969a",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_797e0464ea0e4ebf915fc6de8ad49a2c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_e97d37dd57a248dfaa3713112c16ff23",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_3451f003ee804237ae8ec2a3b3e5ca41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_ea1ba8ecf18a42c199a5da34bdf6d0e4",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_9322e4286f884c2caf8e2d35b6972ed2",
+            "villkor": "Behörighet att genomföra"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_ec2769f44407431290711caeb9ebe01c",
+    "forkunskaper": [
+      {
+        "typ": "OR",
+        "alternativ": [
+          {
+            "variant_id": "v_d0c9b7f5adf64b7693e3a8aed017f422"
+          },
+          {
+            "variant_id": "v_1a0796deaf4f418bb9a67ed031cac4d7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_f06bc882b569461cacf1b8449eb3f20c",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_60997f18a1824f37b22824b41d405917"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_f400868b4b97470c91433321f23e522f",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_508410e821534e7983246e2b5cba246e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_f492a81884cf42778fd78af658c1a396",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_f10a209ee6a84208b29a9204f74af286"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_f5fd79aafd444e818bc8fc285bdd223d",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_b242557c2bb24faa9edd8fad464c9623"
+          }
+        ]
+      },
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_69f00d6854f04a1ab6133fd06d286490"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_id": "c_fbd06f69cd6446368b939dcffbe15f41",
+    "forkunskaper": [
+      {
+        "typ": "AND",
+        "alternativ": [
+          {
+            "variant_id": "v_48beadfe7f3045218ac5980b34b5fbc6"
+          }
+        ]
+      }
+    ]
+  }
+]

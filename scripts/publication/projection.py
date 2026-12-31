@@ -6,11 +6,12 @@ from zoneinfo import ZoneInfo
 from uuid import uuid4
 
 from scripts.publication.site import public_catalog
-from scripts.catalog.common import course_codes, normalize_code, parse_date
+from scripts.publication.relationships import join_courses, progressions
+from scripts.catalog.common import PUBLIC_FILES, course_codes, normalize_code, parse_date
 from scripts.catalog.models import Course as SourceCourse, Session as SourceSession
 from scripts.catalog.rules import course_group
 from scripts.catalog.validation import require_valid
-from scripts.publication.contracts import COURSES, SESSIONS, Course, Session, Syllabus, validate
+from scripts.publication.contracts import COURSES, SESSIONS, Course, Session, Syllabus, nest_dates, validate
 from scripts.catalog.dates import display_weeks, period_hint
 
 
@@ -80,6 +81,8 @@ def project(snapshot, registry, basis=None):
                                        if t not in group["befattningstaggar"] and t != audience]
         if "|" in key:
             group["komponenter"] = [active[k][0] for k in course_codes(key) if k in active]
+        elif imported.get("components"):
+            group["komponenter"] = imported["components"]
         coded = imported["coded"] if imported.get("key")==key else normalize_code(name) != key
         group["varianter"].append(dict(id=vid, kurskod=key if "|" not in key and coded else None,
                                         alternativa_kurskoder=c["alternativa_kurskoder"],
@@ -131,7 +134,7 @@ def project(snapshot, registry, basis=None):
                     part[field + "_kalla"] = origin[1]
                 elif part[field] and prior.get(field)==part[field]:
                     part[field + "_kalla"] = prior.get(field + "_kalla")
-            parts.append(part)
+            parts.append(nest_dates(part))
         public_sessions.append(Session(
             id=row.session_id, variant_ids=variants, registreringskoder=registration,
             kursbenamning=row.kursbenamning if row.kursbenamning != title else None,
@@ -144,14 +147,15 @@ def project(snapshot, registry, basis=None):
     return result
 
 
-def site_catalog(courses, sessions):
+def site_catalog(courses, sessions, *, derive_progression=True):
     """Compatibility layer for existing URLs and filters. No private database needed."""
     validate(courses, sessions)
+    onward = progressions(courses) if derive_progression else {}
     variant = {v.id:(c, v) for c in courses for v in c.varianter}
     primary = {c.id:c.varianter[0].kurskod or c.id for c in courses}
 
     def key(c, v):
-        if c.komponenter:
+        if c.komponenter and not v.kurskod:
             return " | ".join(primary[k] for k in c.komponenter)
         return v.kurskod or c.id
 
@@ -172,7 +176,7 @@ def site_catalog(courses, sessions):
                                       v.malgrupp not in c.befattningstaggar else [])],
                    har_kursplan=c.kursplan is not None and content.typ=="kursplan",
                    urval_raw=content.urval, malgrupp=v.malgrupp,
-                   ger_behorighet_till=[ref(r) for r in content.ger_behorighet_till])
+                   ger_behorighet_till=[ref(r) for r in onward.get(v.id, content.ger_behorighet_till)])
         if c.komponenter:
             row["delkurser"] = [primary[k] for k in c.komponenter]
         if v.malgrupp:
@@ -187,7 +191,7 @@ def site_catalog(courses, sessions):
     for s in sessions:
         keys = [key(*variant[k]) for k in s.variant_ids]
         linked = lookup.get(keys[0], {}) if len(keys) == 1 else {}
-        row = s.model_dump()
+        row = s.flat()
         for part in row["delar"]:
             week = display_weeks(parse_date(part["startdatum"]), parse_date(part["slutdatum"]))
             if week:
@@ -199,12 +203,12 @@ def site_catalog(courses, sessions):
                                      else "open" if s.sista_ansokningsdag else "unknown"),
                    malgrupp=s.malgrupp or linked.get("malgrupp"),
                    malgruppsalternativ=linked.get("malgruppsalternativ"))
-        scheduled = [p for p in s.delar if p.startdatum or p.slutdatum or p.period or not p.dagar]
+        scheduled = [p for p in row["delar"] if p["startdatum"] or p["slutdatum"] or p["period"] or not p["dagar"]]
         for field, choose in (("startdatum", min), ("slutdatum", max)):
-            dates = [getattr(p, field) for p in scheduled]
+            dates = [p[field] for p in scheduled]
             row[field] = choose(dates) if dates and all(dates) else None
-        anchor = next((p.startdatum or p.slutdatum or p.period for p in scheduled
-                       if p.startdatum or p.slutdatum or p.period), None)
+        anchor = next((value for p in scheduled for value in (p["startdatum"], p["slutdatum"], p["period"])
+                       if value), None)
         row["ar"] = int((row["startdatum"] or anchor)[:4]) if anchor else None
         if len(s.delar) == 1 and not (s.delar[0].benamning or s.delar[0].dagar):
             row.update(row["delar"][0])
@@ -213,11 +217,39 @@ def site_catalog(courses, sessions):
     return {"courses":website, "sessions":schedule}
 
 
+def read_files(directory):
+    paths = [directory / name for name in PUBLIC_FILES]
+    if not all(path.is_file() for path in paths[:2]):
+        raise ValueError("Both data/courses.json and data/sessions.json are required.")
+    return [path.read_bytes() for path in paths if path.is_file()]
+
+
+def decode_public(files):
+    records, sessions, *relationships = [json.loads(data) for data in files]
+    if not all(isinstance(rows, list) and all(isinstance(r, dict) for r in rows)
+               for rows in (records, sessions)):
+        raise ValueError("Expected arrays of courses and sessions.")
+    for row in sessions:
+        row.pop("ansokan", None)
+    if relationships:
+        courses = join_courses(records, relationships[0])
+    else:
+        # Legacy exports embedded both fields. Never silently lose a missing graph.
+        for record in records:
+            plan = record.get("kursplan")
+            if (isinstance(plan, dict) and "ger_behorighet_till" not in plan
+                    and "kurser" not in (plan.get("forkunskaper") or {})):
+                raise ValueError("Missing data/relationships.json")
+        courses = COURSES.validate_python(records)
+    pair = courses, SESSIONS.validate_python(sessions, context={"legacy_dates": True})
+    validate(*pair)
+    return pair
+
+
 def read_public(directory):
-    return (COURSES.validate_json((directory / "courses.json").read_bytes()),
-            SESSIONS.validate_json((directory / "sessions.json").read_bytes()))
+    return decode_public(read_files(directory))
 
 
 def read_catalog(directory):
-    """Load both published arrays and validate their cross-references."""
+    """Load the published catalog and validate its cross-references."""
     return site_catalog(*read_public(directory))

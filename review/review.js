@@ -337,7 +337,7 @@ function render() {
   const info=$("evidenceInfo");
   info.replaceChildren();
   if(catalog.shared && !current && !state.sync && !queue.length) {
-    info.append(el("p","Katalogen har lästs in från data/courses.json och data/sessions.json. Tidigare PDF-granskningar finns på den dator där de gjordes."));
+    info.append(el("p","Katalogen har lästs in från data/courses.json, data/relationships.json och data/sessions.json. Tidigare PDF-granskningar finns på den dator där de gjordes."));
   }
   if(state.backupWarning) info.append(el("p",state.backupWarning,"warning"));
   if(current?.reextract && state.package) {

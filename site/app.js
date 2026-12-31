@@ -298,7 +298,7 @@ function renderDetail(code) {
     return row;
   });
   listSection(card, "Förkunskapskrav", [...prerequisites, ...course.forkunskaper.ovriga_krav]);
-  listSection(card, "Ger behörighet till", course.ger_behorighet_till.map(ref => {
+  listSection(card, "Kurser där utbildningen kan räknas som förkunskap", course.ger_behorighet_till.map(ref => {
     const target = el("span");
     target.append(courseLink(ref.canonical_kurskod, ref.kursbenamning));
     if (ref.villkor) target.append(" – " + ref.villkor);

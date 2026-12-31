@@ -41,60 +41,24 @@
         "startdatum": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/PartDate"
             },
             {
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Startdatum"
+          "default": null
         },
         "slutdatum": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/PartDate"
             },
             {
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Slutdatum"
-        },
-        "startdatum_kalla": {
-          "anyOf": [
-            {
-              "enum": [
-                "vecka",
-                "granskad",
-                "tryckt"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Startdatum Kalla"
-        },
-        "slutdatum_kalla": {
-          "anyOf": [
-            {
-              "enum": [
-                "vecka",
-                "granskad",
-                "tryckt"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Slutdatum Kalla"
+          "default": null
         },
         "period": {
           "anyOf": [
@@ -111,6 +75,38 @@
         }
       },
       "title": "Part",
+      "type": "object"
+    },
+    "PartDate": {
+      "additionalProperties": false,
+      "properties": {
+        "datum": {
+          "format": "date",
+          "title": "Datum",
+          "type": "string"
+        },
+        "kalla": {
+          "anyOf": [
+            {
+              "enum": [
+                "vecka",
+                "granskad",
+                "tryckt"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kalla"
+        }
+      },
+      "required": [
+        "datum"
+      ],
+      "title": "PartDate",
       "type": "object"
     },
     "Session": {

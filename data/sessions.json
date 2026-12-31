@@ -8,10 +8,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-06-25",
-        "slutdatum": "2025-06-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-06-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-06-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "GÖTEBORG",
@@ -29,10 +33,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-10-01",
-        "slutdatum": "2025-10-05",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-10-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-10-05",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKILLINGARYD",
@@ -50,10 +58,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-12-01",
-        "slutdatum": "2025-12-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-12-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK P-Skott 86",
@@ -70,10 +82,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-08-29",
-        "slutdatum": "2025-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Fordonstjänst",
@@ -93,26 +109,38 @@
       {
         "benamning": "Del 1(3)",
         "form": "plats",
-        "startdatum": "2025-11-21",
-        "slutdatum": "2025-11-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-21",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-23",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2(3)",
         "form": "plats",
-        "startdatum": "2025-11-28",
-        "slutdatum": "2025-11-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-30",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 3(3)",
         "form": "plats",
-        "startdatum": "2025-12-12",
-        "slutdatum": "2025-12-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-12-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Fordonsutbildning Nyutb PB8",
@@ -131,10 +159,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-07-07",
-        "slutdatum": "2025-07-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-07-07",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-07-16",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Revingehed",
@@ -153,26 +185,38 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-08-22",
-        "slutdatum": "2025-08-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-24",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-09-12",
-        "slutdatum": "2025-09-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-09-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-09-14",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 3",
         "form": "plats",
-        "startdatum": "2025-11-12",
-        "slutdatum": "2025-11-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-16",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Kosta Ö/S",
@@ -191,18 +235,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-11-04",
-        "slutdatum": "2025-11-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-04",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-09",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2026-01-30",
-        "slutdatum": "2026-02-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-01-30",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-02-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Karlskrona",
@@ -218,10 +270,14 @@
     "delar": [
       {
         "form": "okänd",
-        "startdatum": "2025-11-17",
-        "slutdatum": "2025-11-23",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2025-11-17",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2025-11-23",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Grundkurs MRPAS",
@@ -237,10 +293,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-09-12",
-        "slutdatum": "2025-09-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-09-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-09-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -261,10 +321,14 @@
       {
         "benamning": "1+2 sammanslaget",
         "form": "plats",
-        "startdatum": "2025-08-18",
-        "slutdatum": "2025-08-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-18",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gruppchefskurs 1+2 sammanslaget",
@@ -283,10 +347,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-09-30",
-        "slutdatum": "2025-10-05",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-09-30",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-10-05",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKILLINGARYD",
@@ -302,10 +370,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-08-24",
-        "slutdatum": "2025-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -324,10 +396,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-08-28",
-        "slutdatum": "2025-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Eksjö",
@@ -347,10 +423,14 @@
       {
         "benamning": "1+2 sammanslaget",
         "form": "plats",
-        "startdatum": "2025-11-17",
-        "slutdatum": "2025-11-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gruppchefskurs 1+2 sammanslaget",
@@ -369,10 +449,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-12-08",
-        "slutdatum": "2025-12-21",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2025-12-08",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2025-12-21",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "GK TCCC CLS Stridssjukvårdare Hv",
@@ -390,10 +474,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-19",
-        "slutdatum": "2025-11-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-23",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKILLINGARYD",
@@ -412,18 +500,26 @@
       {
         "benamning": "Del 1(2)",
         "form": "plats",
-        "startdatum": "2025-08-29",
-        "slutdatum": "2025-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-31",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2(2)",
         "form": "plats",
-        "startdatum": "2025-09-05",
-        "slutdatum": "2025-09-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-09-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-09-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Fordonsutb Tung släpkärra",
@@ -442,10 +538,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-17",
-        "slutdatum": "2025-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKILLINGARYD",
@@ -463,10 +563,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-12-01",
-        "slutdatum": "2025-12-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-12-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK KSP 58 b",
@@ -486,18 +590,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-08-18",
-        "slutdatum": "2025-08-22",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-18",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-22",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-08-25",
-        "slutdatum": "2025-08-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "VILLINGSBERG",
@@ -516,18 +628,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-10-18",
-        "slutdatum": "2025-10-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-10-18",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-10-19",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-11-08",
-        "slutdatum": "2025-11-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-09",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "HALMSTAD",
@@ -545,28 +665,44 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-01-03",
-        "slutdatum": "2025-01-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-01-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-01-07",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-05-15",
-        "slutdatum": "2025-05-23"
+        "startdatum": {
+          "datum": "2025-05-15"
+        },
+        "slutdatum": {
+          "datum": "2025-05-23"
+        }
       },
       {
         "benamning": "Del 3",
         "form": "plats",
-        "startdatum": "2025-09-17",
-        "slutdatum": "2025-09-18"
+        "startdatum": {
+          "datum": "2025-09-17"
+        },
+        "slutdatum": {
+          "datum": "2025-09-18"
+        }
       },
       {
         "benamning": "Del 3",
         "form": "plats",
-        "startdatum": "2025-09-24",
-        "slutdatum": "2025-09-25"
+        "startdatum": {
+          "datum": "2025-09-24"
+        },
+        "slutdatum": {
+          "datum": "2025-09-25"
+        }
       }
     ],
     "ort": "SKREDSVIK, SÅGEBACKEN",
@@ -581,10 +717,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-10-04",
-        "slutdatum": "2025-10-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-10-04",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-10-04",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Säkerhetsprövning: behörig intervjuare (inkl. tillämpligt juridiskt ramverk, intervjuförfarandet)",
@@ -603,10 +743,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-03",
-        "slutdatum": "2025-11-12",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Kvarn",
@@ -622,10 +766,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-10-24",
-        "slutdatum": "2025-10-26",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-10-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-10-26",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -642,10 +790,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-08-25",
-        "slutdatum": "2025-08-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "FFU N8",
@@ -661,10 +813,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-06-23",
-        "slutdatum": "2025-06-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-06-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-06-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs närkamp repetition",
@@ -681,10 +837,14 @@
     "delar": [
       {
         "form": "okänd",
-        "startdatum": "2025-09-29",
-        "slutdatum": "2025-10-05",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2025-09-29",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2025-10-05",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Grundkurs MRPAS",
@@ -702,10 +862,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-09-05",
-        "slutdatum": "2025-09-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-09-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-09-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Eksjö",
@@ -723,10 +887,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-09-29",
-        "slutdatum": "2025-10-12",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2025-09-29",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2025-10-12",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "GK TCCC CLS Stridssjukvårdare Hv",
@@ -745,18 +913,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-11-04",
-        "slutdatum": "2025-11-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-04",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-09",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2026-01-30",
-        "slutdatum": "2026-02-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-01-30",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-02-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Karlskrona",
@@ -772,10 +948,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-12-05",
-        "slutdatum": "2025-12-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-12-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Fordonstjänst Förnya förarbevis",
@@ -794,10 +974,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-08-18",
-        "slutdatum": "2025-08-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-18",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "VILLINGSBERG",
@@ -814,10 +998,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-06-23",
-        "slutdatum": "2025-07-02",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-06-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-07-02",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Revingehed",
@@ -835,10 +1023,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-17",
-        "slutdatum": "2025-11-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKILLINGARYD",
@@ -856,10 +1048,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-09-29",
-        "slutdatum": "2025-10-03",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-09-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-10-03",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKILLINGARYD",
@@ -875,10 +1071,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-07",
-        "slutdatum": "2025-11-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-07",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-09",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -897,10 +1097,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-17",
-        "slutdatum": "2025-11-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-23",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Grundkurs övnled AK",
@@ -917,10 +1121,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-08-29",
-        "slutdatum": "2025-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -939,10 +1147,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-08-18",
-        "slutdatum": "2025-08-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-18",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKREDSVIK",
@@ -960,10 +1172,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-10-13",
-        "slutdatum": "2025-10-26",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2025-10-13",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2025-10-26",
+          "kalla": "vecka"
+        }
       }
     ],
     "ort": "HALMSTAD",
@@ -978,10 +1194,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-12-19",
-        "slutdatum": "2025-12-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-12-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Fordonsutbildning FG 1000p",
@@ -998,10 +1218,14 @@
     "delar": [
       {
         "form": "okänd",
-        "startdatum": "2025-08-25",
-        "slutdatum": "2025-08-31",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2025-08-25",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2025-08-31",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs MRPAS",
@@ -1020,18 +1244,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-11-17",
-        "slutdatum": "2025-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-21",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-11-24",
-        "slutdatum": "2025-11-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKREDSVIK",
@@ -1050,18 +1282,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-08-27",
-        "slutdatum": "2025-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-31",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-12-01",
-        "slutdatum": "2025-12-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-12-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK SUSA",
@@ -1081,18 +1321,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-11-17",
-        "slutdatum": "2025-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-21",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-11-24",
-        "slutdatum": "2025-11-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKREDSVIK",
@@ -1111,18 +1359,26 @@
       {
         "benamning": "Del 1(2)",
         "form": "plats",
-        "startdatum": "2025-10-31",
-        "slutdatum": "2025-11-02",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-10-31",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-02",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2(2)",
         "form": "plats",
-        "startdatum": "2025-11-07",
-        "slutdatum": "2025-11-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-07",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-09",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Fordonsutb Tung släpkärra",
@@ -1141,10 +1397,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-12-04",
-        "slutdatum": "2025-12-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-12-04",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt",
@@ -1164,26 +1424,38 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2025-08-22",
-        "slutdatum": "2025-08-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-08-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-08-24",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2025-09-12",
-        "slutdatum": "2025-09-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-09-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-09-14",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 3",
         "form": "plats",
-        "startdatum": "2025-11-12",
-        "slutdatum": "2025-11-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-16",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Kosta Ö/S",
@@ -1201,10 +1473,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-07-07",
-        "slutdatum": "2025-07-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-07-07",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-07-16",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Revingehed",
@@ -1220,10 +1496,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-20",
-        "slutdatum": "2025-11-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-20",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-11-23",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -1243,10 +1523,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-06-23",
-        "slutdatum": "2025-07-06",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-06-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-07-06",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs 1+2",
@@ -1263,10 +1547,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2025-11-30",
-        "slutdatum": "2025-12-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2025-11-30",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2025-12-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -1284,10 +1572,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-06-27",
-        "slutdatum": "2026-07-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-06-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-07-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GU-F",
@@ -1302,10 +1594,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-06-12",
-        "slutdatum": "2026-06-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-06-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-06-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -1323,10 +1619,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-06-01",
-        "slutdatum": "2026-06-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-06-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-06-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -1344,10 +1644,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-16",
-        "slutdatum": "2026-03-22",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-16",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-22",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK PB8",
@@ -1365,10 +1669,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-10",
-        "slutdatum": "2026-03-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Strängnäs",
@@ -1386,10 +1694,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-28",
-        "slutdatum": "2026-11-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gruppchefskurs 1 + 2",
@@ -1405,10 +1717,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-08-28",
-        "slutdatum": "2026-08-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-08-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-08-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -1427,10 +1743,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-05-25",
-        "slutdatum": "2026-06-03",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-05-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-06-03",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK ÖLAK",
@@ -1449,10 +1769,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-22",
-        "slutdatum": "2026-10-25",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2026-10-22",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2026-10-25",
+          "kalla": "granskad"
+        }
       }
     ],
     "ort": "Marma",
@@ -1469,10 +1793,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-25",
-        "slutdatum": "2026-03-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Tungt släp",
@@ -1490,10 +1818,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-05",
-        "slutdatum": "2026-03-08",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2026-03-05",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2026-03-08",
+          "kalla": "granskad"
+        }
       }
     ],
     "kursbenamning": "IK Skyddsvakt",
@@ -1512,10 +1844,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-28",
-        "slutdatum": "2026-11-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Strängnäs",
@@ -1530,10 +1866,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-02-27",
-        "slutdatum": "2026-03-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-02-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -1553,10 +1893,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-06-27",
-        "slutdatum": "2026-07-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-06-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-07-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs 1 + 2",
@@ -1577,18 +1921,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2026-04-24",
-        "slutdatum": "2026-04-26",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-04-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-04-26",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2026-05-08",
-        "slutdatum": "2026-05-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-05-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-05-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "F17",
@@ -1606,10 +1958,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-01-12",
-        "slutdatum": "2026-01-25",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2026-01-12",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2026-01-25",
+          "kalla": "vecka"
+        }
       }
     ],
     "ort": "Kosta",
@@ -1626,10 +1982,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-06-29",
-        "slutdatum": "2026-07-05",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-06-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-07-05",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK PB8",
@@ -1645,10 +2005,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-02-27",
-        "slutdatum": "2026-03-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-02-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -1668,10 +2032,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-14",
-        "slutdatum": "2026-03-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-14",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs 1 + 2",
@@ -1691,10 +2059,14 @@
     "delar": [
       {
         "form": "okänd",
-        "startdatum": "2026-03-02",
-        "slutdatum": "2026-03-08",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2026-03-02",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2026-03-08",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt",
@@ -1710,10 +2082,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-04-02",
-        "slutdatum": "2026-04-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-04-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-04-04",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK KSP58",
@@ -1732,10 +2108,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-13",
-        "slutdatum": "2026-10-20",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-10-20",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Strängnäs",
@@ -1752,10 +2132,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-01-12",
-        "slutdatum": "2026-01-25",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2026-01-12",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2026-01-25",
+          "kalla": "vecka"
+        }
       }
     ],
     "ort": "Kosta",
@@ -1772,10 +2156,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-14",
-        "slutdatum": "2026-03-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-14",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GU-F",
@@ -1792,10 +2180,14 @@
     "delar": [
       {
         "form": "okänd",
-        "startdatum": "2026-08-31",
-        "slutdatum": "2026-09-06",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2026-08-31",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2026-09-06",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt",
@@ -1811,10 +2203,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-24",
-        "slutdatum": "2026-11-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2026-10-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-01",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "TCCC CLS",
@@ -1832,10 +2228,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-06-27",
-        "slutdatum": "2026-07-06",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-06-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-07-06",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "ESO",
@@ -1852,10 +2252,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-07-08",
-        "slutdatum": "2026-07-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-07-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-07-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Tungt släp",
@@ -1873,10 +2277,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-07-06",
-        "slutdatum": "2026-07-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2026-07-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-07-16",
+          "kalla": "granskad"
+        }
       }
     ],
     "ort": "Revingehed",
@@ -1893,10 +2301,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-19",
-        "slutdatum": "2026-10-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-10-23",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "KombU",
@@ -1913,10 +2325,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-06",
-        "slutdatum": "2026-03-08",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2026-03-06",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2026-03-08",
+          "kalla": "granskad"
+        }
       }
     ],
     "ort": "Karlskrona",
@@ -1934,10 +2350,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-08-24",
-        "slutdatum": "2026-08-30",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2026-08-24",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2026-08-30",
+          "kalla": "vecka"
+        }
       }
     ],
     "ort": "Eksjö",
@@ -1954,10 +2374,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-10",
-        "slutdatum": "2026-03-15",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-15",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Strängnäs",
@@ -1974,10 +2398,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-24",
-        "slutdatum": "2026-11-06",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-06",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Tung lastbil",
@@ -1995,10 +2423,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-11-25",
-        "slutdatum": "2026-11-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-11-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Stabstjänst",
@@ -2016,10 +2448,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-05-13",
-        "slutdatum": "2026-05-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-05-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-05-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Stabstjänst",
@@ -2037,10 +2473,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-07-06",
-        "slutdatum": "2026-07-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2026-07-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-07-16",
+          "kalla": "granskad"
+        }
       }
     ],
     "ort": "Revingehed",
@@ -2058,10 +2498,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-24",
-        "slutdatum": "2026-11-06",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-06",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs 1 + 2",
@@ -2081,10 +2525,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-24",
-        "slutdatum": "2026-11-06",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-06",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GU-F",
@@ -2102,10 +2550,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-16",
-        "slutdatum": "2026-03-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-16",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gruppchefskurs 1 + 2",
@@ -2123,10 +2575,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-23",
-        "slutdatum": "2026-03-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Basförmåga KSP 58 Brukare Tillägg",
@@ -2146,10 +2602,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-16",
-        "slutdatum": "2026-03-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-16",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Strängnäs",
@@ -2166,10 +2626,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-10",
-        "slutdatum": "2026-03-15",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-15",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK KSP",
@@ -2187,10 +2651,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-04-02",
-        "slutdatum": "2026-04-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-04-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-04-04",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK GRG",
@@ -2209,10 +2677,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-19",
-        "slutdatum": "2026-10-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-10-23",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Förbandsplats ny",
@@ -2230,10 +2702,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-10",
-        "slutdatum": "2026-03-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Förbandsplats ny",
@@ -2252,18 +2728,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2026-01-26",
-        "slutdatum": "2026-02-01",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2026-01-26",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2026-02-01",
+          "kalla": "vecka"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2026-02-13",
-        "slutdatum": "2026-02-15",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-02-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-02-15",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "F17",
@@ -2279,10 +2763,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-11-06",
-        "slutdatum": "2026-11-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-11-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -2301,10 +2789,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-09",
-        "slutdatum": "2026-03-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-09",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Stabstjänst",
@@ -2322,10 +2814,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-26",
-        "slutdatum": "2026-11-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-26",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK PB8",
@@ -2343,10 +2839,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-02",
-        "slutdatum": "2026-03-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gruppchefsskola 2",
@@ -2365,10 +2865,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-10-19",
-        "slutdatum": "2026-10-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-10-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-10-23",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Stabstjänst",
@@ -2384,10 +2888,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-05-15",
-        "slutdatum": "2026-05-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-05-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-05-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Intro",
@@ -2406,10 +2914,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-12",
-        "slutdatum": "2026-03-15",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-15",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Marma",
@@ -2426,10 +2938,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-23",
-        "slutdatum": "2026-04-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-04-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -2448,18 +2964,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2026-11-03",
-        "slutdatum": "2026-11-08",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2026-11-03",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2026-11-08",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-02-05",
-        "slutdatum": "2027-02-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Karlskrona",
@@ -2477,18 +3001,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2026-11-03",
-        "slutdatum": "2026-11-08",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2026-11-03",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2026-11-08",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-02-05",
-        "slutdatum": "2027-02-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Karlskrona",
@@ -2506,10 +3038,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-11-04",
-        "slutdatum": "2026-11-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-11-04",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-11-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Tungt släp",
@@ -2527,10 +3063,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2026-03-23",
-        "slutdatum": "2026-03-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2026-03-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2026-03-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Basförmåga 8,4 cm GRG",
@@ -2550,10 +3090,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-17",
-        "slutdatum": "2027-04-25",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-25",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -2571,10 +3115,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-15",
-        "slutdatum": "2027-02-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-24",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Kvartermästare 1",
@@ -2592,10 +3140,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-03",
-        "slutdatum": "2027-09-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Släpkärra p tung del 1+2",
@@ -2612,10 +3164,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-13",
-        "slutdatum": "2027-03-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Förnya förarbevis",
@@ -2634,10 +3190,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-29",
-        "slutdatum": "2027-01-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Sollentuna",
@@ -2655,10 +3215,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-02",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -2677,18 +3241,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-02-09",
-        "slutdatum": "2027-02-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-09",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-09",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-06-28",
-        "slutdatum": "2027-07-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-06-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-07-04",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GC2",
@@ -2707,10 +3279,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-23",
-        "slutdatum": "2027-01-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -2730,19 +3306,27 @@
         "benamning": "Del 1",
         "form": "plats",
         "dagar": 2,
-        "startdatum": "2027-09-23",
-        "slutdatum": "2027-09-24",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-09-23",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-09-24",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Uppföljning",
         "form": "plats",
         "dagar": 2,
-        "startdatum": "2027-12-15",
-        "slutdatum": "2027-12-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-12-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-16",
+          "kalla": "tryckt"
+        }
       }
     ],
     "malgrupp": "Chef",
@@ -2761,10 +3345,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-25",
-        "slutdatum": "2027-01-25",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-25",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Sollentuna",
@@ -2797,10 +3385,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-31",
-        "slutdatum": "2027-06-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-31",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-06-04",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Sjukvårdsledning Hemvärnsbataljon",
@@ -2819,10 +3411,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-22",
-        "slutdatum": "2027-12-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "HALMSTAD",
@@ -2840,10 +3436,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-07-03",
-        "slutdatum": "2027-07-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-07-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-07-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -2859,10 +3459,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-16",
-        "slutdatum": "2027-09-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-16",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "FK MRPAS",
@@ -2880,18 +3484,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-10-10",
-        "slutdatum": "2027-10-22",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-22",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-11-20",
-        "slutdatum": "2027-11-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-20",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Bandvagn 206/208 barmark och Tung släpkärra barmark",
@@ -2910,19 +3522,27 @@
         "benamning": "Del 1",
         "form": "plats",
         "dagar": 3,
-        "startdatum": "2027-02-08",
-        "slutdatum": "2027-02-10",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-02-08",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-02-10",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Uppföljning",
         "form": "plats",
         "dagar": 1,
-        "startdatum": "2027-05-10",
-        "slutdatum": "2027-05-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Utvecklande ledarskap (UL)",
@@ -2940,10 +3560,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-10",
-        "slutdatum": "2027-05-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -2961,10 +3585,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-13",
-        "slutdatum": "2027-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -2982,10 +3610,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-27",
-        "slutdatum": "2027-01-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Revingehed/Rinkaby",
@@ -3003,10 +3635,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-17",
-        "slutdatum": "2027-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt grund",
@@ -3025,10 +3661,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-27",
-        "slutdatum": "2027-01-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -3044,10 +3684,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-08",
-        "slutdatum": "2027-03-12",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "MTR-B",
@@ -3066,10 +3710,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-15",
-        "slutdatum": "2027-11-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs P-skott m/86",
@@ -3089,18 +3737,26 @@
       {
         "benamning": "Del1",
         "form": "plats",
-        "startdatum": "2027-08-31",
-        "slutdatum": "2027-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-31",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-31",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del2",
         "form": "plats",
-        "startdatum": "2027-10-11",
-        "slutdatum": "2027-10-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK 2",
@@ -3120,10 +3776,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-11",
-        "slutdatum": "2027-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gruppchefskurs 1-2",
@@ -3142,10 +3802,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-11",
-        "slutdatum": "2027-10-22",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-22",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Plutonchefskurs 1-2",
@@ -3164,10 +3828,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-28",
-        "slutdatum": "2027-05-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Övad trupp FUSA",
@@ -3184,10 +3852,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-26",
-        "slutdatum": "2027-04-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-26",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -3206,10 +3878,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-08",
-        "slutdatum": "2027-11-12",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-08",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-11-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -3228,10 +3904,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-30",
-        "slutdatum": "2027-11-12",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-30",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs 1-2",
@@ -3251,10 +3931,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-10",
-        "slutdatum": "2027-04-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "HGR formellt kast spränghgr56D",
@@ -3273,10 +3957,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-02",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Kosta",
@@ -3293,10 +3981,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-20",
-        "slutdatum": "2027-02-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-20",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -3315,18 +4007,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-04-02",
-        "slutdatum": "2027-04-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-04",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-04-26",
-        "slutdatum": "2027-05-02",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2027-04-26",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2027-05-02",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Släpkärra p tung",
@@ -3343,10 +4043,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-15",
-        "slutdatum": "2028-04-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2028-04-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Hv Musik HDU Högre dirigentutbildning",
@@ -3363,10 +4067,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-11",
-        "slutdatum": "2027-11-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -3385,10 +4093,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-27",
-        "slutdatum": "2027-10-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK Skyddsvakt",
@@ -3407,10 +4119,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-05",
-        "slutdatum": "2027-09-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -3428,10 +4144,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-12-06",
-        "slutdatum": "2027-12-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-12-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Kvartermästare 2",
@@ -3449,10 +4169,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-13",
-        "slutdatum": "2027-11-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Tgb 30/40 förarbevis barmark",
@@ -3469,10 +4193,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-25",
-        "slutdatum": "2027-01-25",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-25",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Sollentuna",
@@ -3490,10 +4218,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-13",
-        "slutdatum": "2027-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -3511,10 +4243,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-10",
-        "slutdatum": "2027-03-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt grund",
@@ -3533,10 +4269,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-08",
-        "slutdatum": "2027-09-12",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt grund",
@@ -3555,10 +4295,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-06",
-        "slutdatum": "2027-04-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -3576,10 +4320,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-08",
-        "slutdatum": "2027-02-18",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-18",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "VILLINGSBERG",
@@ -3597,10 +4345,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-01",
-        "slutdatum": "2027-03-05",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-05",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Utveckling grupp ledare (UGL)",
@@ -3633,10 +4385,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-07",
-        "slutdatum": "2027-09-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-07",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-09",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Spräng brukare + fl",
@@ -3655,10 +4411,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-22",
-        "slutdatum": "2027-05-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -3676,10 +4436,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-12-11",
-        "slutdatum": "2027-12-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-12-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -3697,10 +4461,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-13",
-        "slutdatum": "2027-11-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -3716,10 +4484,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-11",
-        "slutdatum": "2027-09-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "KU P-skott",
@@ -3738,10 +4510,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-27",
-        "slutdatum": "2027-01-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Sollentuna",
@@ -3759,10 +4535,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-14",
-        "slutdatum": "2027-11-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-14",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -3778,10 +4558,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-05",
-        "slutdatum": "2027-02-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK MONO-T/IRV",
@@ -3802,19 +4586,27 @@
         "benamning": "Del 1",
         "form": "plats",
         "dagar": 3,
-        "startdatum": "2027-09-20",
-        "slutdatum": "2027-09-22",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-09-20",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-09-22",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Uppföljning",
         "form": "plats",
         "dagar": 1,
-        "startdatum": "2027-12-13",
-        "slutdatum": "2027-12-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-12-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Utvecklande ledarskap (UL)",
@@ -3834,10 +4626,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-22",
-        "slutdatum": "2027-05-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -3855,10 +4651,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-22",
-        "slutdatum": "2027-12-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "malgrupp": "Chef/Kompani",
@@ -3878,10 +4678,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-07",
-        "slutdatum": "2027-05-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-07",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs del 1 + 2",
@@ -3899,10 +4703,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-22",
-        "slutdatum": "2027-11-26",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-26",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Utveckling grupp ledare (UGL)",
@@ -3922,10 +4730,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-17",
-        "slutdatum": "2027-11-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "PC1 + PC2",
@@ -3944,10 +4756,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-23",
-        "slutdatum": "2027-01-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -3965,10 +4781,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-13",
-        "slutdatum": "2027-03-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -3986,10 +4806,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-04",
-        "slutdatum": "2027-04-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-04",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -4005,10 +4829,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-03",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2027-04-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs FIK MRPAS",
@@ -4027,10 +4855,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-15",
-        "slutdatum": "2027-11-22",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-22",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gkölak",
@@ -4049,10 +4881,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-03",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -4068,10 +4904,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-27",
-        "slutdatum": "2027-05-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-27",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -4088,10 +4928,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-13",
-        "slutdatum": "2027-11-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Förnya förarbevis",
@@ -4108,10 +4952,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-11",
-        "slutdatum": "2027-09-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "HGR formellt kast spränghgr56D",
@@ -4130,10 +4978,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-02",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -4151,10 +5003,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-18",
-        "slutdatum": "2027-09-26",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-18",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-26",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -4189,10 +5045,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-06-06",
-        "slutdatum": "2027-06-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-06-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-06-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Danmark",
@@ -4211,18 +5071,26 @@
       {
         "benamning": "Del1",
         "form": "plats",
-        "startdatum": "2027-08-31",
-        "slutdatum": "2027-08-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-31",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-31",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del2",
         "form": "plats",
-        "startdatum": "2027-10-11",
-        "slutdatum": "2027-10-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK 1",
@@ -4241,10 +5109,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-12",
-        "slutdatum": "2027-04-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-16",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKREDSVIK",
@@ -4260,10 +5132,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-06",
-        "slutdatum": "2027-09-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -4280,10 +5156,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-05",
-        "slutdatum": "2027-04-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-09",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -4302,10 +5182,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-15",
-        "slutdatum": "2027-11-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-24",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK 2",
@@ -4323,18 +5207,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-06-28",
-        "slutdatum": "2027-07-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-06-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-07-17",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-07-19",
-        "slutdatum": "2027-07-25",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-07-19",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-07-25",
+          "kalla": "granskad"
+        }
       }
     ],
     "kursbenamning": "GK Bandvagn 206/208 barmark och Tung släpkärra barmark",
@@ -4351,10 +5243,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-07",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-07",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt grund",
@@ -4373,10 +5269,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-13",
-        "slutdatum": "2027-09-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "PC2",
@@ -4395,10 +5295,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-01",
-        "slutdatum": "2027-11-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKREDSVIK",
@@ -4416,10 +5320,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-12-06",
-        "slutdatum": "2027-12-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-12-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "malgrupp": "Bataljon",
@@ -4436,10 +5344,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-24",
-        "slutdatum": "2027-04-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-24",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Pb/Llb",
@@ -4456,10 +5368,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-06-02",
-        "slutdatum": "2027-06-06",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-06-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-06-06",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -4476,10 +5392,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-09",
-        "slutdatum": "2027-09-12",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-09",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -4496,10 +5416,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-11",
-        "slutdatum": "2027-11-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "FLI MRPAS",
@@ -4518,10 +5442,14 @@
     "delar": [
       {
         "form": "okänd",
-        "startdatum": "2027-08-02",
-        "slutdatum": "2027-08-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ansvarig_enhet": "Försvarsmusiken",
@@ -4538,10 +5466,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-29",
-        "slutdatum": "2027-12-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Härnösand",
@@ -4557,10 +5489,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-06-14",
-        "slutdatum": "2027-06-18",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-06-14",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-06-18",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Sjukvårdsledning Hemvärnsbataljon",
@@ -4579,10 +5515,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-12",
-        "slutdatum": "2027-10-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Nässjö & Halmstad",
@@ -4600,10 +5540,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-26",
-        "slutdatum": "2027-05-02",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-26",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-02",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs FUSA",
@@ -4622,10 +5566,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-23",
-        "slutdatum": "2027-10-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -4643,10 +5591,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-13",
-        "slutdatum": "2027-03-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -4665,10 +5617,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-11",
-        "slutdatum": "2027-03-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gruppchefskurs 1-2",
@@ -4687,10 +5643,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-01",
-        "slutdatum": "2027-03-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Härnösand",
@@ -4708,10 +5668,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-19",
-        "slutdatum": "2027-03-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK GRG",
@@ -4729,10 +5693,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-03",
-        "slutdatum": "2027-03-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs TMM",
@@ -4751,10 +5719,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-18",
-        "slutdatum": "2027-09-26",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-18",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-26",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -4772,10 +5744,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-19",
-        "slutdatum": "2027-03-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK KSP",
@@ -4793,10 +5769,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-17",
-        "slutdatum": "2027-04-25",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-25",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -4814,10 +5794,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-20",
-        "slutdatum": "2027-10-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-20",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-24",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Sensortaktik HV",
@@ -4834,10 +5818,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-11",
-        "slutdatum": "2027-02-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-14",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -4854,10 +5842,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-26",
-        "slutdatum": "2027-04-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-26",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs ATAK",
@@ -4876,10 +5868,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-12-11",
-        "slutdatum": "2027-12-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-12-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -4899,19 +5895,27 @@
         "benamning": "Del 1 · HvSS",
         "form": "plats",
         "dagar": 4,
-        "startdatum": "2027-04-09",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-09",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2 · HvSS",
         "form": "plats",
         "dagar": 3,
-        "startdatum": "2027-05-21",
-        "slutdatum": "2027-05-23",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-05-21",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-05-23",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Distansstudier",
@@ -4934,10 +5938,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-01",
-        "slutdatum": "2027-02-05",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-05",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -4954,10 +5962,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-28",
-        "slutdatum": "2027-01-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Sollentuna",
@@ -4975,10 +5987,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-13",
-        "slutdatum": "2027-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Personbil 8 barmark",
@@ -4993,10 +6009,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-13",
-        "slutdatum": "2027-03-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Pb/Llb",
@@ -5017,19 +6037,27 @@
         "benamning": "Del 1",
         "form": "plats",
         "dagar": 2,
-        "startdatum": "2027-02-11",
-        "slutdatum": "2027-02-12",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-02-11",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-02-12",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Uppföljning",
         "form": "plats",
         "dagar": 2,
-        "startdatum": "2027-05-12",
-        "slutdatum": "2027-05-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -5045,10 +6073,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-06",
-        "slutdatum": "2027-04-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Spräng brukare + fl",
@@ -5067,10 +6099,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-19",
-        "slutdatum": "2027-04-23",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-23",
+          "kalla": "tryckt"
+        }
       }
     ],
     "malgrupp": "Bataljon",
@@ -5089,10 +6125,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-09",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-09",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -5108,10 +6148,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-06-10",
-        "slutdatum": "2027-06-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-06-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-06-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "FFU N8",
@@ -5128,10 +6172,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-11",
-        "slutdatum": "2027-09-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2027-09-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-19",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs FIK MRPAS",
@@ -5150,10 +6198,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-03",
-        "slutdatum": "2027-09-12",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Tung personbil del 1-4 (Pb8)",
@@ -5172,10 +6224,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-15",
-        "slutdatum": "2027-11-18",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-18",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -5193,10 +6249,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-01",
-        "slutdatum": "2027-03-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Gkölak",
@@ -5215,10 +6275,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-25",
-        "slutdatum": "2027-04-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -5236,10 +6300,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-20",
-        "slutdatum": "2027-02-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-20",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -5258,10 +6326,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-07-03",
-        "slutdatum": "2027-07-16",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-07-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-07-16",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs 1-2",
@@ -5284,16 +6356,24 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-04-01",
-        "slutdatum": "2027-04-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-04",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-04-23",
-        "slutdatum": "2027-04-25"
+        "startdatum": {
+          "datum": "2027-04-23"
+        },
+        "slutdatum": {
+          "datum": "2027-04-25"
+        }
       }
     ],
     "kursbenamning": "Anpassad tung personbil (Pb8)",
@@ -5310,10 +6390,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-06",
-        "slutdatum": "2027-04-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -5330,10 +6414,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-08-15",
-        "slutdatum": "2027-08-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK TLB/Buss förarbevis barmark",
@@ -5348,10 +6436,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-01",
-        "slutdatum": "2027-05-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "KU GRG18",
@@ -5370,10 +6462,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-25",
-        "slutdatum": "2027-10-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Stridsteknik sensorer",
@@ -5392,10 +6488,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-08",
-        "slutdatum": "2027-03-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Bataljonchefskurs 2",
@@ -5415,10 +6515,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-28",
-        "slutdatum": "2027-05-02",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-28",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-02",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Skyddsvakt grund",
@@ -5437,10 +6541,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-23",
-        "slutdatum": "2027-02-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "LANDVETTER",
@@ -5456,10 +6564,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-01",
-        "slutdatum": "2027-05-01",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-01",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "HGR formellt kast spränghgr56D",
@@ -5493,10 +6605,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-14",
-        "slutdatum": "2027-09-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-14",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -5516,10 +6632,14 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-11-15",
-        "slutdatum": "2027-11-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-19",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
@@ -5541,10 +6661,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-17",
-        "slutdatum": "2027-11-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK MRPAS",
@@ -5563,10 +6687,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-07-30",
-        "slutdatum": "2027-08-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-07-30",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKÖVDE",
@@ -5586,10 +6714,14 @@
         "benamning": "Del 1",
         "form": "plats",
         "dagar": 3,
-        "startdatum": "2027-09-24",
-        "slutdatum": "2027-09-26",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-09-24",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-09-26",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Uppföljning",
@@ -5614,10 +6746,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-06",
-        "slutdatum": "2027-03-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs 1-2",
@@ -5637,10 +6773,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-24",
-        "slutdatum": "2027-04-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-24",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Förnya förarbevis",
@@ -5659,10 +6799,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-13",
-        "slutdatum": "2027-09-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -5682,10 +6826,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-19",
-        "slutdatum": "2027-05-26",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-05-26",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -5703,10 +6851,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-08",
-        "slutdatum": "2027-03-17",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-17",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -5721,10 +6873,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-25",
-        "slutdatum": "2027-01-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Stridsteknik sensorer",
@@ -5743,10 +6899,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-22",
-        "slutdatum": "2027-10-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Gävle",
@@ -5764,10 +6924,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-14",
-        "slutdatum": "2027-04-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-14",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -5785,10 +6949,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-10",
-        "slutdatum": "2027-09-12",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-12",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Rinkaby",
@@ -5807,18 +6975,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-02-17",
-        "slutdatum": "2027-02-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-02-21",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-03-17",
-        "slutdatum": "2027-03-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-17",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK 2",
@@ -5837,10 +7013,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-13",
-        "slutdatum": "2027-03-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -5856,10 +7036,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-05",
-        "slutdatum": "2027-03-07",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-05",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-07",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Eldobservatörsutbildning 1",
@@ -5876,10 +7060,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-06-01",
-        "slutdatum": "2027-06-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-06-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-06-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "MTR-B",
@@ -5897,10 +7085,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-06",
-        "slutdatum": "2027-09-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Handmotorsåg del 1+2",
@@ -5921,19 +7113,27 @@
         "benamning": "Del 1",
         "form": "plats",
         "dagar": 3,
-        "startdatum": "2027-06-28",
-        "slutdatum": "2027-06-30",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-06-28",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-06-30",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Uppföljning",
         "form": "plats",
         "dagar": 1,
-        "startdatum": "2027-12-02",
-        "slutdatum": "2027-12-03",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-12-02",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-03",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -5949,10 +7149,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-11",
-        "slutdatum": "2027-09-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-11",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "KU GRG18",
@@ -5971,10 +7175,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-29",
-        "slutdatum": "2027-12-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Härnösand",
@@ -5992,10 +7200,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-15",
-        "slutdatum": "2027-03-21",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-21",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK ÖLAK",
@@ -6014,10 +7226,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-15",
-        "slutdatum": "2027-11-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-24",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "IK 2",
@@ -6036,10 +7252,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-15",
-        "slutdatum": "2027-03-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-15",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKÖVDE",
@@ -6057,10 +7277,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-01",
-        "slutdatum": "2027-11-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "malgrupp": "Chef/Bataljon",
@@ -6080,18 +7304,26 @@
       {
         "benamning": "Del 1",
         "form": "plats",
-        "startdatum": "2027-03-12",
-        "slutdatum": "2027-03-14",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-12",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-14",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 2",
         "form": "plats",
-        "startdatum": "2027-04-26",
-        "slutdatum": "2027-05-02",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2027-04-26",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2027-05-02",
+          "kalla": "vecka"
+        }
       }
     ],
     "kursbenamning": "Skarpskytt PSG 90 HV",
@@ -6110,10 +7342,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-05-31",
-        "slutdatum": "2027-06-09",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-05-31",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-06-09",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Vällinge",
@@ -6131,10 +7367,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-24",
-        "slutdatum": "2027-04-25",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-24",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-25",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -6152,10 +7392,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-07-03",
-        "slutdatum": "2027-07-11",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-07-03",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-07-11",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -6173,10 +7417,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-01-26",
-        "slutdatum": "2027-01-26",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-01-26",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-01-26",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Sollentuna",
@@ -6194,10 +7442,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-23",
-        "slutdatum": "2027-10-31",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-31",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -6215,10 +7467,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-08",
-        "slutdatum": "2027-03-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-08",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Plutonchefskurs 1-2",
@@ -6237,10 +7493,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-08-01",
-        "slutdatum": "2028-01-30",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2028-01-30",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Lunnevad",
@@ -6258,10 +7518,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-02-22",
-        "slutdatum": "2027-03-03",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-02-22",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-03",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "LANDVETTER",
@@ -6277,10 +7541,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-19",
-        "slutdatum": "2027-11-19",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-19",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "HGR formellt kast spränghgr56D",
@@ -6297,10 +7565,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-13",
-        "slutdatum": "2027-03-13",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-13",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Eldobservatörsutbildning 2",
@@ -6319,10 +7591,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-29",
-        "slutdatum": "2027-12-08",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-29",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-12-08",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Härnösand",
@@ -6338,10 +7614,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-04-10",
-        "slutdatum": "2027-04-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-04-10",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "KU P-skott",
@@ -6360,10 +7640,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-08-21",
-        "slutdatum": "2027-08-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-21",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -6381,10 +7665,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-06",
-        "slutdatum": "2027-09-10",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-09-06",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-09-10",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Bataljonchefskurs 3",
@@ -6404,10 +7692,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-08-21",
-        "slutdatum": "2027-08-29",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-21",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-29",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "Boden",
@@ -6423,10 +7715,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-20",
-        "slutdatum": "2027-10-24",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-20",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-10-24",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GK Stab/LSS Mark",
@@ -6446,18 +7742,26 @@
       {
         "benamning": "Del 1+2",
         "form": "plats",
-        "startdatum": "2027-03-31",
-        "slutdatum": "2027-04-04",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-31",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-04-04",
+          "kalla": "tryckt"
+        }
       },
       {
         "benamning": "Del 3+4",
         "form": "plats",
-        "startdatum": "2027-04-21",
-        "slutdatum": "2027-04-25",
-        "startdatum_kalla": "granskad",
-        "slutdatum_kalla": "granskad"
+        "startdatum": {
+          "datum": "2027-04-21",
+          "kalla": "granskad"
+        },
+        "slutdatum": {
+          "datum": "2027-04-25",
+          "kalla": "granskad"
+        }
       },
       {
         "benamning": "Del 4",
@@ -6481,10 +7785,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-08-23",
-        "slutdatum": "2027-08-27",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-08-23",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-08-27",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "SKILLINGARYD",
@@ -6503,10 +7811,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-11-19",
-        "slutdatum": "2027-11-28",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-11-19",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-28",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "GC1 + GC2",
@@ -6525,10 +7837,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-09-06",
-        "slutdatum": "2028-04-23",
-        "startdatum_kalla": "vecka",
-        "slutdatum_kalla": "vecka"
+        "startdatum": {
+          "datum": "2027-09-06",
+          "kalla": "vecka"
+        },
+        "slutdatum": {
+          "datum": "2028-04-23",
+          "kalla": "vecka"
+        }
       }
     ],
     "ort": "Malmö",
@@ -6546,10 +7862,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-03-01",
-        "slutdatum": "2027-03-05",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-03-01",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-03-05",
+          "kalla": "tryckt"
+        }
       }
     ],
     "ort": "HALMSTAD",
@@ -6565,10 +7885,14 @@
     "delar": [
       {
         "form": "plats",
-        "startdatum": "2027-10-25",
-        "slutdatum": "2027-11-05",
-        "startdatum_kalla": "tryckt",
-        "slutdatum_kalla": "tryckt"
+        "startdatum": {
+          "datum": "2027-10-25",
+          "kalla": "tryckt"
+        },
+        "slutdatum": {
+          "datum": "2027-11-05",
+          "kalla": "tryckt"
+        }
       }
     ],
     "kursbenamning": "Instruktörskurs Motorsåg",

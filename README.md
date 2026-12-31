@@ -64,7 +64,7 @@ python -m scripts.review_server
 
 **Granskad katalog** shows completed reviews. Stop the server with Ctrl+C.
 Starting it again resumes your local workspace. A new checkout starts from
-the two published files in `data/`.
+the three published files in `data/`.
 
 For an existing PDF, **Granska igen** opens saved decisions. **Läs in på nytt**
 runs the current extractor again and makes fresh AI requests.
@@ -93,7 +93,7 @@ python -m scripts.validate --reviewed
 python -m scripts.catalog audit --serve
 ```
 
-Stage both files and [preview the proposed publication](http://127.0.0.1:8000/).
+Stage all three files and [preview the proposed publication](http://127.0.0.1:8000/).
 
 ```powershell
 python -m scripts.catalog export
@@ -109,8 +109,9 @@ python -m scripts.validate
 git diff --stat -- data
 ```
 
-Review and commit [courses.json](data/courses.json) and
-[sessions.json](data/sessions.json) together. A push to `main` triggers the
+Review and commit [courses.json](data/courses.json),
+[relationships.json](data/relationships.json) and [sessions.json](data/sessions.json)
+together. A push to `main` triggers the
 [Pages workflow](.github/workflows/pages.yml). Keep PDFs, `.review/`,
 `reports/` and `.env` private.
 

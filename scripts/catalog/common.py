@@ -8,6 +8,8 @@ from pathlib import Path
 
 COURSES = "courses.json"
 SESSIONS = "sessions.json"
+RELATIONSHIPS = "relationships.json"
+PUBLIC_FILES = (COURSES, SESSIONS, RELATIONSHIPS)
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 

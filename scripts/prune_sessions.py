@@ -47,6 +47,8 @@ def session_end_date(session):
         if not isinstance(part, dict):
             return None
         value = part.get("slutdatum")
+        if isinstance(value, dict):
+            value = value.get("datum")
         if not isinstance(value, str):
             return None
         try:

@@ -62,7 +62,7 @@ def main():
     review.add_argument("--no-browser", action="store_true")
     review.add_argument("--port", type=int, default=8766)
     commands.add_parser("export", help="Stage public JSON in reports/v2 for preview")
-    publish_cmd = commands.add_parser("publish", help="Update the two local data/ files with the staged revision")
+    publish_cmd = commands.add_parser("publish", help="Update the three local data/ files with the staged revision")
     publish_cmd.add_argument("--replace", action="store_true", help="Confirm first publication from an --empty workspace")
     for cmd in ("csv-export", "csv-preview", "verify-backup"):
         commands.add_parser(cmd).add_argument("path", type=Path)

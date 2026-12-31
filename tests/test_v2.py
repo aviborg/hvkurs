@@ -14,6 +14,7 @@ import pypdfium2 as pdfium
 from scripts import build_site
 from scripts.review import preview_marks
 from scripts.catalog.rules import schedule_heading
+from scripts.catalog.baseline import deserialize, serialize
 from scripts.catalog.common import fingerprint, write_json
 from scripts.catalog.models import Course, Session
 from scripts.catalog.__main__ import audit
@@ -137,9 +138,33 @@ class Contracts(unittest.TestCase):
         self.assertEqual(prepared["sessions"][0]["startdatum"],"2027-04-05")
         self.assertIn("missing_syllabus",[flag["kind"] for flag in flags])
 
+    def test_nested_dates_and_legacy_reader(self):
+        old = dict(startdatum="2027-04-05", startdatum_kalla="vecka", slutdatum="2027-04-11")
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            write_json(folder / "courses.json", [])
+            write_json(folder / "sessions.json", [dict(id="s", variant_ids=[], region="M",
+                                                       kursbenamning="Test", delar=[old])])
+            pair = read_public(folder)
+        part = pair[1][0].delar[0]
+        self.assertEqual(part.model_dump(exclude_none=True, exclude_defaults=True), {
+            "startdatum": {"datum":"2027-04-05", "kalla":"vecka"},
+            "slutdatum": {"datum":"2027-04-11"},
+        })
+        row = site_catalog(*pair)["sessions"][0]
+        self.assertEqual({key: row[key] for key in old}, old)
+        baseline = serialize(pair)
+        saved = baseline["sessions"]["s"]["delar"][0]
+        self.assertEqual({key: saved[key] for key in old}, old)
+        self.assertEqual(deserialize(baseline), pair)
+
     def test_public_validation(self):
-        for invalid in [dict(startdatum="2027-04-10",slutdatum="2027-04-08"),
-                        dict(startdatum="2027-11-01",period="2027-11"),
+        for invalid in [dict(startdatum={"datum":"2027-04-10"},slutdatum={"datum":"2027-04-08"}),
+                        dict(startdatum={"datum":"2027-11-01"},period="2027-11"),
+                        dict(startdatum="2027-04-10"),
+                        dict(startdatum={"kalla":"vecka"}),
+                        dict(startdatum={"datum":"2027-02-29"}),
+                        dict(startdatum={"datum":"2027-04-10","kalla":"other"}),
                         dict(startdatum_kalla="vecka"),dict(vecka="714")]:
             with self.assertRaises(ValueError):
                 Part(**invalid)
@@ -163,7 +188,7 @@ class Contracts(unittest.TestCase):
     def test_schemas_current(self):
         with tempfile.TemporaryDirectory() as temp:
             schemas(Path(temp))
-            for name in ("courses.schema.json","sessions.schema.json"):
+            for name in ("courses.schema.json","sessions.schema.json","relationships.schema.json"):
                 saved = Path(__file__).resolve().parents[1] / "schemas/v2" / name
                 self.assertEqual(json.loads((Path(temp)/name).read_bytes()),json.loads(saved.read_bytes()))
 
@@ -197,8 +222,8 @@ class ReviewRoundTrip(unittest.TestCase):
             self.change("save",id=item["id"],decision=dict(decision,confirmed=True))
         self.change("finish")
         for event in current(self.root)[1][1]:
-            self.assertEqual(event.delar[0].startdatum_kalla,"tryckt")
-            self.assertEqual(event.delar[0].slutdatum_kalla,"vecka")
+            self.assertEqual(event.delar[0].startdatum.kalla,"tryckt")
+            self.assertEqual(event.delar[0].slutdatum.kalla,"vecka")
 
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -242,7 +267,7 @@ class ReviewRoundTrip(unittest.TestCase):
         with self.assertRaises(ValueError):
             commit(self.review.path,self.review.base(),{},fingerprint(EMPTY))
         pair = current(self.root)[1]
-        self.assertEqual(pair[1][0].delar[0].startdatum_kalla,"vecka")
+        self.assertEqual(pair[1][0].delar[0].startdatum.kalla,"vecka")
         self.assertEqual(self.review.preview()["sessions"][0]["startdatum"],"2027-04-05")
         backup, = self.review.backups.glob("*.sqlite3")
         self.assertEqual(verify_backup(backup,self.root/"copy.sqlite3"),pair)
@@ -377,7 +402,7 @@ class ReviewRoundTrip(unittest.TestCase):
         plan = self.mark("edit-preview",**request)
         self.mark("edit-save",**request,token=plan["token"],confirmed=True)
         part = current(self.root)[1][1][0].delar[0]
-        self.assertEqual((part.startdatum,part.startdatum_kalla),("2027-04-06","granskad"))
+        self.assertEqual((part.startdatum.datum,part.startdatum.kalla),("2027-04-06","granskad"))
         with self.assertRaisesRegex(ValueError,"Ladda om"):
             preview_marks.change(self.review,dict(action="edit-form",target=target,revision=state["revision"]))
 
@@ -465,19 +490,19 @@ class ReviewRoundTrip(unittest.TestCase):
             publish(self.root)
         self.assertEqual(len(read_public(data)[0]), 2)
 
-    def test_publish_rolls_back_both_files_on_failure(self):
+    def test_publish_rolls_back_on_third_file_failure(self):
         self.complete()
         data = self.root / "data"
-        for name in ("courses.json","sessions.json"):
+        for name in ("courses.json","sessions.json","relationships.json"):
             write_json(data / name, [])
         self.review = SQLiteReview(self.root)
         stage(self.root)
         replace = Path.replace
-        def fail_second(source, dest):
-            if dest == data / "sessions.json":
+        def fail_third(source, dest):
+            if dest == data / "relationships.json":
                 raise OSError("locked")
             return replace(source, dest)
-        with patch.object(Path, "replace", fail_second), self.assertRaisesRegex(OSError, "locked"):
+        with patch.object(Path, "replace", fail_third), self.assertRaisesRegex(OSError, "locked"):
             publish(self.root)
         self.assertEqual(read_public(data), ([], []))
 

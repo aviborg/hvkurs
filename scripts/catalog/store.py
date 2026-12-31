@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from scripts.catalog.common import file_hash, fingerprint, write_json
 from scripts.review.audit import findings
-from scripts.publication.contracts import Course, Session, validate
+from scripts.publication.contracts import Course, Session, nest_dates, validate
 from scripts.publication.projection import new_id, project
 
 MIGRATIONS = sorted(Path(__file__).with_name("migrations").glob("*.sql"))
@@ -161,9 +161,11 @@ def save_public(db, rev, courses, sessions):
                        (rev, s.id, vid, n, s.registreringskoder.get(vid)))
         for n, part in enumerate(s.delar):
             pid = old.get((s.id,n)) or new_id("p")
-            details = part.model_dump_json(exclude={"startdatum","slutdatum","dagar"})
+            details = part.flat()
+            start, end = details.pop("startdatum"), details.pop("slutdatum")
+            days = details.pop("dagar")
             db.execute("INSERT INTO session_part VALUES(?,?,?,?,?,?,?,?)",
-                       (rev,pid,s.id,n,part.startdatum,part.slutdatum,part.dagar,details))
+                       (rev,pid,s.id,n,start,end,days,encode(details)))
 
 
 def load_public(db, rev=None):
@@ -198,7 +200,7 @@ def load_public(db, rev=None):
         if registered:
             sessions[sid]["registreringskoder"][vid] = registered
     for _, _, sid, _, a, b, days, details in db.execute("SELECT * FROM session_part WHERE rev=? ORDER BY position", (rev,)):
-        sessions[sid]["delar"].append(dict(json.loads(details), startdatum=a, slutdatum=b, dagar=days))
+        sessions[sid]["delar"].append(nest_dates(dict(json.loads(details), startdatum=a, slutdatum=b, dagar=days)))
     result = ([Course.model_validate(c) for c in courses.values()], [Session.model_validate(s) for s in sessions.values()])
     validate(*result)
     return result

@@ -2,7 +2,7 @@
 
 [Start the review server](README.md#import-and-review) to process one PDF.
 Each completed review updates a private SQLite catalog. Publishing is a
-separate operation that produces two public JSON files. Removing a local PDF
+separate operation that produces three public JSON files. Removing a local PDF
 doesn't remove the courses or cancel the sessions it described.
 
 [Import](#from-pdf-to-proposals) · [Retrieval](#retrieval-and-ai-comparison) ·
@@ -379,7 +379,8 @@ erDiagram
 The diagram shows relationships within one revision. The
 [SQL migration](scripts/catalog/migrations/001_catalog.sql) defines the
 tables, keys and views. The [public models](scripts/publication/contracts.py)
-define the JSON fields allowed in [courses.json](data/courses.json) and
+define the JSON fields allowed in [courses.json](data/courses.json),
+[relationships.json](data/relationships.json) and
 [sessions.json](data/sessions.json).
 
 | Question | How the catalog represents it |
@@ -388,7 +389,7 @@ define the JSON fields allowed in [courses.json](data/courses.json) and
 | Are the audiences different? | A shared course can offer multiple variants. Each independently bookable audience gets a separate session. |
 | Are two levels taught together? | `komponenter` links the combined syllabus to the separate courses. A session can link to several variants. |
 | Does the course lack a syllabus? | The optional `kursplan` can be absent. Its `typ` distinguishes a full syllabus from a description. |
-| Does a prerequisite lack a known code? | A reference can retain a name or point to a variant. The syllabus stores requirement groups and follow-on courses. |
+| Does a prerequisite lack a known code? | Review records can retain names. Published prerequisites point to catalog variants. |
 | Is the schedule incomplete? | A part can have exact dates, an approximate period or only a stated duration. An unlinked session needs a display name. |
 
 The working models preserve source fields and uncertainty. The public
@@ -397,6 +398,37 @@ private identity map. The website derives display names, course codes,
 weeks and date ranges. It determines application status from the deadline
 and current date. Private source cells, contact details, filenames and
 review notes stay out of the public arrays.
+
+### Course relationships
+
+Each row in [relationships.json](data/relationships.json) identifies the target
+by `course_id`. Each group under `forkunskaper` must be satisfied. Within a group,
+`AND` requires all variants and `OR` accepts any one. An optional `villkor` on
+a link qualifies the progression shown on the prerequisite course. For example,
+the following course requires either variant.
+
+```json
+[
+  {
+    "course_id": "c_003",
+    "forkunskaper": [
+      {"typ": "OR", "alternativ": [{"variant_id": "v_001"}, {"variant_id": "v_002"}]}
+    ]
+  }
+]
+```
+
+The target's prerequisites determine the links. A source's
+`ger_behorighet_till` can supply a condition on an existing link. The site
+derives follow-on courses from these groups and credits combined courses
+for their `komponenter` while keeping their own registration codes.
+A follow-on course can have additional requirements. Text in
+`forkunskaper.ovriga_krav` stays in the syllabus. Review mixed groups
+containing both catalog and unlinked OR alternatives before export.
+
+Older exports with embedded links are readable. Publish all three files
+together. The reader rejects missing targets, duplicate links, self-links
+and prerequisite cycles.
 
 ### Dates and weeks
 
@@ -459,14 +491,14 @@ illustrates a possible confirmed decision.
     "variant_ids": ["v_101"],
     "region": "RHS",
     "ort": "Boden",
-    "delar": [{"startdatum": "2027-01-23", "slutdatum": "2027-01-31"}]
+    "delar": [{"startdatum": {"datum": "2027-01-23"}, "slutdatum": {"datum": "2027-01-31"}}]
   },
   {
     "id": "s_202",
     "variant_ids": ["v_102"],
     "region": "RHS",
     "ort": "Boden",
-    "delar": [{"startdatum": "2027-01-23", "slutdatum": "2027-01-31"}]
+    "delar": [{"startdatum": {"datum": "2027-01-23"}, "slutdatum": {"datum": "2027-01-31"}}]
   },
   {
     "id": "s_203",
@@ -475,16 +507,22 @@ illustrates a possible confirmed decision.
     "ort": "Vällinge",
     "sista_ansokningsdag": "2026-11-27",
     "delar": [
-      {"benamning": "Del 1", "form": "plats", "dagar": 4, "startdatum": "2027-04-08", "slutdatum": "2027-04-11"},
-      {"benamning": "Del 2", "form": "plats", "dagar": 3, "startdatum": "2027-05-21", "slutdatum": "2027-05-23"},
+      {"benamning": "Del 1", "form": "plats", "dagar": 4, "startdatum": {"datum": "2027-04-08"}, "slutdatum": {"datum": "2027-04-11"}},
+      {"benamning": "Del 2", "form": "plats", "dagar": 3, "startdatum": {"datum": "2027-05-21"}, "slutdatum": {"datum": "2027-05-23"}},
       {"benamning": "Distansstudier", "form": "distans", "dagar": 8}
     ]
   }
 ]
 ```
 
-Use a per-boundary annotation such as `"startdatum_kalla": "vecka"` for
-inferred dates. Derive audience links from sibling variants. Keep existing
+Each part's `startdatum` and `slutdatum` use the same `PartDate` object.
+Supply `datum` in YYYY-MM-DD format and omit `kalla` when the source is unknown.
+For example, `"startdatum": {"datum": "2027-04-05", "kalla": "vecka"}` is
+inferred from a week. Other sources are `tryckt` and `granskad`. Omit unknown
+dates. Older flat dates are accepted on read. New exports omit the separate
+`startdatum_kalla` and `slutdatum_kalla` fields.
+
+Derive audience links from sibling variants. Keep existing
 course-code URLs working through the approved code lookup, including aliases.
 Do not use a slash, pipe or plus sign in free text as proof of a relationship.
 
@@ -498,7 +536,7 @@ Do not use a slash, pipe or plus sign in free text as proof of a relationship.
 | `.review/v2/embeddings.sqlite3` | Rebuildable vectors for semantic matching | Populated during search |
 | `.review/v2/backups/` | Database copies with matching JSON manifests | Created after a completed revision |
 | `reports/v2/` | Staged files and private reports | Run `python -m scripts.catalog export` |
-| [data/courses.json](data/courses.json), [data/sessions.json](data/sessions.json) | Published courses, variants and sessions | Run `python -m scripts.catalog publish` after checking the preview |
+| [data/courses.json](data/courses.json), [data/sessions.json](data/sessions.json), [data/relationships.json](data/relationships.json) | Published courses, variants, prerequisites and sessions | Run `python -m scripts.catalog publish` after checking the preview |
 | `_site/` | Generated website | Run `python -m scripts.build_site` |
 
 Under `.review/v2/extraction/<version>/.cache/`, `catalog/<pdf-hash>.md`
@@ -533,20 +571,20 @@ unpublished work and original evidence.
 
 ### Continue on another computer
 
-**A new checkout starts from both files in `data/`.** The review server
-validates `courses.json` and `sessions.json` together, then loads them into
+**A new checkout starts from all three files in `data/`.** The review server
+validates `courses.json`, `relationships.json` and `sessions.json` together, then loads them into
 local SQLite. They supply the earlier courses, aliases, prerequisites,
 variants and sessions for matching and AI comparison. A new clone has no
 local PDF history, so **Granskade dokument** is empty until you complete a
 local review. Check **Granskad katalog** to see the imported records.
 
 1. On the first computer, finish the review, [export, preview and publish](README.md#audit-and-publish).
-   Commit and push the code and **both** files in `data/` together. Staging
+   Commit and push the code and **all three** files in `data/` together. Staging
    under `reports/v2/` alone does not update the files in Git.
 2. Clone or pull that commit on the next computer, install the dependencies
    and configure the API key locally. Run `python -m scripts.review_server`.
    Check the preview and upload the next PDF. Earlier PDFs are unnecessary.
-3. Before continuing on the first computer, pull the updated pair and start
+3. Before continuing on the first computer, pull the updated catalog and start
    the server normally. Each checkout keeps its own SQLite database.
 
 The server compares changes on disk with your local work and the last shared
@@ -559,7 +597,7 @@ changes if the files changed while the server was running.
 
 Export and publication stop if the on-disk files changed since synchronization.
 The server reads the local checkout. It never fetches new commits from GitHub.
-Resolve Git conflicts and keep the JSON pair consistent before restarting.
+Resolve Git conflicts and keep the three JSON files consistent before restarting.
 Only published facts travel between machines. Source excerpts, PDFs, drafts,
 review history and private error reports stay local.
 
@@ -567,15 +605,15 @@ review history and private error reports stay local.
 
 ```mermaid
 flowchart TD
-    DB[(Completed SQLite revision)] --> Export[Export both public arrays]
+    DB[(Completed SQLite revision)] --> Export[Export three public arrays]
     Export --> Staged[reports/v2]
     Staged --> Preview[Build a private preview]
     Preview --> Decision{Ready to publish?}
     Decision -->|Revise| Review[Correct the local catalog]
     Review --> DB
     Decision -->|Yes| Guard[Check revision and file hashes]
-    Guard --> Files[data/courses.json and data/sessions.json]
-    Files --> Git[Commit both files and push to main]
+    Guard --> Files[Courses, relationships and sessions in data/]
+    Files --> Git[Commit all three files and push to main]
     Git --> Actions[Validate and build in GitHub Actions]
     Actions --> Pages[GitHub Pages]
     Files --> Clone[Baseline for another checkout]
@@ -583,7 +621,7 @@ flowchart TD
 
 Follow the [publication commands](README.md#audit-and-publish). The
 [exporter](scripts/publication/exchange.py) reads a completed revision,
-checks both schemas and cross-references, and verifies that the pair can
+checks all three schemas and cross-references, and verifies that the files can
 reconstruct a catalog on another machine. It writes a manifest and reports
 differences from the previous staging run.
 
@@ -592,14 +630,14 @@ differences from the previous staging run.
 | `python -m scripts.validate --reviewed` | Checks the completed revision. |
 | `python -m scripts.catalog audit --serve` | Serves a read-only report at [port 8766](http://127.0.0.1:8766/). |
 | `python -m scripts.catalog export` | Stages files and a manifest in `reports/v2/`. |
-| `python -m scripts.catalog publish` | Checks the revision and hashes, saves the previous pair under `reports/v2/before-publish/` and replaces the local files in `data/`. |
-| `python -m scripts.validate` | Reads and validates the published pair. |
+| `python -m scripts.catalog publish` | Checks the revision and hashes, saves the previous catalog under `reports/v2/before-publish/` and replaces the local files in `data/`. |
+| `python -m scripts.validate` | Reads and validates the published catalog. |
 | `python -m scripts.build_site` | Builds `_site/` from `data/` by default. Use `--data-dir` and `--output` to preview a staged export. |
 
 A newer review requires another export. If the published files have changed,
 synchronize first. Resolve unexpected edits in the staged files before
 exporting again. Publication leaves Git operations to the maintainer.
-The [Pages workflow](.github/workflows/pages.yml) builds from the two
+The [Pages workflow](.github/workflows/pages.yml) builds from the three
 committed arrays. It requires no private review workspace.
 
 ### Optional CSV review
@@ -699,7 +737,7 @@ so previous decisions do not influence the new extraction. Keep the
 published files unchanged until you have verified the new catalog.
 If the run intentionally replaces an existing catalog, its first publication
 requires `python -m scripts.catalog publish --replace` after export and preview.
-This replaces the entire previous pair, even if you reviewed only a few PDFs.
+This replaces the entire previous catalog, even if you reviewed only a few PDFs.
 It cannot bypass a change to the files since synchronization. Use ordinary
 `publish` on subsequent runs and on the second computer.
 

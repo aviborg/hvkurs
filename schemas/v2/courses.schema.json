@@ -1,6 +1,49 @@
 {
   "$defs": {
-    "Course": {
+    "NullableNonEmptyString": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullablePositiveNumber": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableString": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "OtherRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "ovriga_krav": {
+          "$ref": "#/$defs/StringList",
+          "title": "Ovriga Krav"
+        }
+      },
+      "title": "OtherRequirements",
+      "type": "object"
+    },
+    "PublishedCourse": {
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -35,16 +78,13 @@
           "type": "array"
         },
         "befattningstaggar": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Befattningstaggar",
-          "type": "array"
+          "$ref": "#/$defs/StringList",
+          "title": "Befattningstaggar"
         },
         "kursplan": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Syllabus"
+              "$ref": "#/$defs/PublishedSyllabus"
             },
             {
               "type": "null"
@@ -58,103 +98,10 @@
         "kursbenamning",
         "varianter"
       ],
-      "title": "Course",
+      "title": "PublishedCourse",
       "type": "object"
     },
-    "Prerequisites": {
-      "additionalProperties": false,
-      "properties": {
-        "kurser": {
-          "items": {
-            "$ref": "#/$defs/Requirement"
-          },
-          "title": "Kurser",
-          "type": "array"
-        },
-        "ovriga_krav": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Ovriga Krav",
-          "type": "array"
-        }
-      },
-      "title": "Prerequisites",
-      "type": "object"
-    },
-    "Reference": {
-      "additionalProperties": false,
-      "properties": {
-        "variant_id": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Variant Id"
-        },
-        "kursbenamning": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Kursbenamning"
-        },
-        "villkor": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Villkor"
-        }
-      },
-      "title": "Reference",
-      "type": "object"
-    },
-    "Requirement": {
-      "additionalProperties": false,
-      "properties": {
-        "typ": {
-          "enum": [
-            "AND",
-            "OR"
-          ],
-          "title": "Typ",
-          "type": "string"
-        },
-        "alternativ": {
-          "items": {
-            "$ref": "#/$defs/Reference"
-          },
-          "minItems": 1,
-          "title": "Alternativ",
-          "type": "array"
-        }
-      },
-      "required": [
-        "typ",
-        "alternativ"
-      ],
-      "title": "Requirement",
-      "type": "object"
-    },
-    "Syllabus": {
+    "PublishedSyllabus": {
       "additionalProperties": false,
       "properties": {
         "typ": {
@@ -170,140 +117,70 @@
           "$ref": "#/$defs/Workload"
         },
         "syfte": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Syfte"
         },
         "innehall": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Innehall"
         },
         "slutmal": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Slutmal"
         },
         "delmal": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Delmal",
-          "type": "array"
+          "$ref": "#/$defs/StringList",
+          "title": "Delmal"
         },
         "kursansvarig": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Kursansvarig"
         },
         "genomforande_skola": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Genomforande Skola"
         },
         "examination": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Examination"
         },
         "urval": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Urval"
         },
         "ovrigt": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Ovrigt"
         },
         "faststallande_datum": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableString",
           "default": null,
           "title": "Faststallande Datum"
         },
         "kurslitteratur": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Kurslitteratur",
-          "type": "array"
+          "$ref": "#/$defs/StringList",
+          "title": "Kurslitteratur"
         },
         "forkunskaper": {
-          "$ref": "#/$defs/Prerequisites"
-        },
-        "ger_behorighet_till": {
-          "items": {
-            "$ref": "#/$defs/Reference"
-          },
-          "title": "Ger Behorighet Till",
-          "type": "array"
+          "$ref": "#/$defs/OtherRequirements"
         }
       },
-      "title": "Syllabus",
+      "title": "PublishedSyllabus",
       "type": "object"
+    },
+    "StringList": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
     "Variant": {
       "additionalProperties": false,
@@ -314,15 +191,7 @@
           "type": "string"
         },
         "kurskod": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableNonEmptyString",
           "default": null,
           "title": "Kurskod"
         },
@@ -335,15 +204,7 @@
           "type": "array"
         },
         "malgrupp": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullableNonEmptyString",
           "default": null,
           "title": "Malgrupp"
         }
@@ -358,28 +219,12 @@
       "additionalProperties": false,
       "properties": {
         "dagar": {
-          "anyOf": [
-            {
-              "exclusiveMinimum": 0,
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullablePositiveNumber",
           "default": null,
           "title": "Dagar"
         },
         "timmar": {
-          "anyOf": [
-            {
-              "exclusiveMinimum": 0,
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ],
+          "$ref": "#/$defs/NullablePositiveNumber",
           "default": null,
           "title": "Timmar"
         }
@@ -389,7 +234,7 @@
     }
   },
   "items": {
-    "$ref": "#/$defs/Course"
+    "$ref": "#/$defs/PublishedCourse"
   },
   "type": "array",
   "$schema": "https://json-schema.org/draft/2020-12/schema",

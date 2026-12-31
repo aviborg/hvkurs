@@ -1,4 +1,4 @@
-"""Three-way comparison against the last published pair known to this workspace."""
+"""Three-way comparison against the last published catalog known to this workspace."""
 from copy import deepcopy
 import json
 
@@ -121,7 +121,7 @@ def pending(review, choices=None):
         if state and state["digest"] == digest:
             return None
         if state and state["digest"] and not files:
-            raise ValueError("Both published catalog files disappeared. Restore the pair before continuing.")
+            raise ValueError("All published catalog files disappeared. Restore the catalog before continuing.")
         snapshot = latest(db)
         local = load_public(db) if db.execute("SELECT 1 FROM revision LIMIT 1").fetchone() else ([],[])
         ids = registry(db)

@@ -1,9 +1,1 @@
-transformers>=4.41
-numpy
-torch
-docling
-openai
-pydantic
-python-dotenv
-pypdfium2
-Pillow
+.

@@ -2,9 +2,11 @@ import argparse
 import shutil
 from pathlib import Path
 
-from scripts.catalog.common import DATA, ROOT, write_json
-from scripts.publication.site import ASSETS
-from scripts.publication.projection import read_catalog
+from hvkurs_public.common import write_json
+from hvkurs_public.catalog import ASSETS, read_catalog
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
 
 
 def main():

@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationInfo, field_validator, model_validator
 
-from scripts.catalog.common import parse_date, write_json
+from .common import parse_date, write_json
 
 Text = Annotated[str, Field(min_length=1)]
 type NullableString = str | None

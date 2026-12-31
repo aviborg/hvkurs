@@ -2,11 +2,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.catalog.baseline import verify_handoff
-from scripts.catalog.common import write_json
-from scripts.publication.contracts import Course, Reference
-from scripts.publication.projection import read_public, site_catalog
-from scripts.publication.relationships import join_courses, split_courses
+from hvkurs_public.common import write_json
+from hvkurs_public.contracts import Course, Reference
+from hvkurs_public.catalog import read_public, site_catalog
+from hvkurs_public.relationships import join_courses, split_courses
 
 
 def course(key, parts=()):
@@ -29,7 +28,6 @@ class RelationshipsTest(unittest.TestCase):
         rows = [requirement("2", "1"), requirement("3", "2", "4")]
         rows[1]["forkunskaper"][0]["alternativ"][0]["villkor"] = "Specialist"
         courses = join_courses(self.records, rows)
-        verify_handoff((courses, []))
         view = site_catalog(courses, [])["courses"]
         self.assertEqual(view[4]["canonical_kurskod"], "ABC123456785")
         self.assertEqual(view[4]["delkurser"], ["ABC123456781", "ABC123456782"])

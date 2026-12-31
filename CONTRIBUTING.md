@@ -40,7 +40,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
 Öppna `http://127.0.0.1:8000/` i webbläsaren. Se [README](README.md) för
-mer information om katalogens data, import, konfigurering och publicering.
+mer information om webbplatsen och publicering. Import och granskning finns i
+[hvkurs-import](https://github.com/aviborg/hvkurs-import).
 Validering och tester kräver inte ursprungliga PDF-filer eller API-nycklar.
 
 ## Skicka en pull request
